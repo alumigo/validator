@@ -2,8 +2,12 @@ package translation
 
 import (
 	"embed"
+	"fmt"
+	"github.com/aeralia/errors/errors"
 	"github.com/aeralia/errors/handler"
 	handler2 "github.com/aeralia/errors/handler"
+	"github.com/aeralia/errors/handlers"
+	"github.com/aeralia/i18n/i18n2"
 	validator_error "github.com/aeralia/validator/errors"
 	"github.com/aeralia/validator/result"
 	"github.com/aeralia/validator/validator"
@@ -11,6 +15,7 @@ import (
 	"sort"
 	"strings"
 	"testing"
+	template2 "text/template"
 )
 
 //go:embed en.tpl
@@ -562,9 +567,50 @@ func TestNewEnTpl(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 
-			handler.NewType(func(e validator_error.Std, i []handler2.Handler[map[string][]string]) (map[string][]string, bool) {
+			tmpl, err := template2.ParseFS(typeEn)
+			assert.Nil(t, err)
 
-				e.Validator.(validator.Base[])
+			template := i18n2.NewTemplate(tmpl, func(err error) {
+				panic(err)
+			})
+
+			handler.NewType(func(e *validator_error.Std, i []handler2.Handler[map[string][]string]) (map[string][]string, bool) {
+
+				message := template.Translate(e.Validator.Name(), e)
+
+				result := map[string][]string{}
+				result["key"] = append(result["key"], e.Keys...)
+				result["error"] = append(result["error"], message)
+
+				if e.Previous != nil {
+
+					translated, ok := handlers.Handlers[any](i).Handle(e, i)
+					if ok {
+
+						switch asert := translated.(type) {
+						case map[string][]string:
+							for k, v := range asert {
+								result[k] = append(result[k], v...)
+							}
+
+						case map[string]string:
+							for k, v := range asert {
+								result[k] = append(result[k], v)
+							}
+						case string:
+							result["error"] = append(result["error"], asert)
+						case any:
+							result["error"] = append(result["error"], fmt.Sprint(asert))
+						}
+
+					} else {
+
+						result["error"] = append(result["error"], e.Previous.Error())
+					}
+
+				}
+
+				return result
 
 			})
 

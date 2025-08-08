@@ -3,7 +3,9 @@ package errors
 import (
 	"github.com/aeralia/errors/errors"
 	"github.com/aeralia/i18n/i18n"
+	"github.com/aeralia/i18n/i18n2"
 	"github.com/aeralia/validator/result"
+	"github.com/aeralia/validator/validator"
 )
 
 type Std struct {
@@ -12,7 +14,7 @@ type Std struct {
 	Keys      []string
 	Value     any
 	Expect    any
-	Validator any
+	Validator validator.Base
 }
 
 func NewStd(
@@ -62,23 +64,55 @@ func (receiver *Std) PrependKey(key string) {
 	receiver.Keys = keys
 }
 
-func (receiver *Std) Translate(translator i18n.I18n[Code]) []*result.Result {
+//func (receiver *Std) Translate(translator i18n.I18n[Code]) []*result.Result {
+//
+//	msg := translator.Translate(receiver.Code, receiver)
+//
+//	if len(msg) > 0 {
+//		return []*result.Result{
+//			{
+//				Keys:     receiver.Keys,
+//				Messages: []string{msg},
+//			},
+//		}
+//	}
+//
+//	return nil
+//
+//}
 
-	msg := translator.Translate(receiver.Code, receiver)
+func (receiver *Std) Translate(translator i18n2.I18n) any {
 
-	if len(msg) > 0 {
-		return []*result.Result{
-			{
-				Keys:     receiver.Keys,
-				Messages: []string{msg},
-			},
+	message := translator.Translate(receiver.Validator.Name(), receiver)
+
+	result := map[string][]string{}
+	result["key"] = append(result["key"], receiver.Keys...)
+	result["message"] = append(result["key"], message)
+
+	if receiver.Previous != nil {
+
+		translatable, ok := receiver.Previous.(errors.Translatable)
+		if ok {
+
+			translated := translatable.Translate(translator)
+			switch t := translated.(type) {
+			case map[string][]string:
+				for k, v := range t {
+					result[k] = append(result[k], v...)
+				}
+
+			case map[string]string:
+				for k, v := range t {
+					result[k] = append(result[k], v)
+				}
+			}
+
+		} else {
+
+			result["message"] = append(result["message"], receiver.Previous.Error())
 		}
+
 	}
 
-	return nil
-
-}
-
-func (receiver *Std) Translate2(translator i18n.I18n[Code]) map[string][]string {
-
+	return result
 }
