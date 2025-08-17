@@ -5,7 +5,7 @@ import (
 	validator_error "github.com/aeralia/validator/errors"
 )
 
-type Validators[Type any] []Base[Type]
+type Validators[Type any] []Validator[Type]
 
 func (receiver Validators[Type]) Name() string {
 	return "Validators"
@@ -13,7 +13,7 @@ func (receiver Validators[Type]) Name() string {
 
 func (receiver Validators[Type]) Validate(value Type) error {
 
-	errs := make(validator_error.Errors, 0, len(receiver))
+	errs := make(validator_error.Validators, 0, len(receiver))
 
 	for _, validator := range receiver {
 
@@ -23,7 +23,7 @@ func (receiver Validators[Type]) Validate(value Type) error {
 			continue
 		}
 
-		validatorError, ok := errors.As[*validator_error.Std](Err)
+		validatorError, ok := errors.As[*validator_error.Validator](Err)
 
 		if ok {
 
@@ -31,10 +31,16 @@ func (receiver Validators[Type]) Validate(value Type) error {
 
 		} else {
 
-			errs = append(errs, validator_error.NewStd(
-				validator_error.OptValue(value),
-				validator_error.OptPrevious(Err),
-			).(*validator_error.Std))
+			errs = append(errs, validator_error.NewValidator(func(v *validator_error.Validator) {
+				v.Validator = validator_error.NewName("error")
+				v.Value = value
+				v.Previous = Err
+			}))
+
+			//errs = append(errs, validator_error.NewValidator(
+			//	validator_error.OptValue(value),
+			//	validator_error.OptPrevious(Err),
+			//))
 		}
 
 	}

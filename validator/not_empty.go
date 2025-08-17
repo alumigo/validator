@@ -29,9 +29,13 @@ func (receiver *NotEmpty[Type]) Validate(data Type) error {
 		return nil
 	}
 
-	return validator_error.NewStd(
-		validator_error.OptCode(validator_error.CodeNotEmpty),
-		validator_error.OptValidator(receiver),
-		validator_error.OptValue(data),
-	)
+	return validator_error.NewValidator(func(v *validator_error.Validator) {
+		v.Validator = receiver
+		v.Value = data
+	})
+	//return validator_error.NewValidator(
+	//	//validator_error.OptCode(validator_error.CodeNotEmpty),
+	//	validator_error.OptValidator(receiver),
+	//	validator_error.OptValue(data),
+	//)
 }

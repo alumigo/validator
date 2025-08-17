@@ -6,12 +6,12 @@ import (
 
 type Key[Type any] struct {
 	key       string
-	Validator Base[Type]
+	Validator Validator[Type]
 }
 
 func NewKey[Type any](
 	key string,
-	validator Base[Type],
+	validator Validator[Type],
 ) *Key[Type] {
 	return &Key[Type]{
 		key:       key,
@@ -37,18 +37,23 @@ func (receiver *Key[Type]) Validate(value Type) error {
 
 	err := receiver.Validator.Validate(value)
 	if err == nil {
+
 		return nil
 	}
 
-	validatorError, ok := err.(validator_error.Error)
-	if ok {
-		validatorError.PrependKey(receiver.key)
-		return validatorError
-	}
+	//validatorError, ok := err.(validator_error.Error)
+	//if ok {
+	//	validatorError.PrependKey(receiver.key)
+	//	return validatorError
+	//}
 
-	return validator_error.NewStd(
-		validator_error.OptKey(receiver.key),
-		validator_error.OptPrevious(err),
-	)
+	return validator_error.NewValidator(func(validator *validator_error.Validator) {
+		validator.Previous = err
+	})
+
+	//return validator_error.NewValidator(
+	//	//validator_error.OptKey(receiver.key),
+	//	validator_error.OptPrevious(err),
+	//)
 
 }

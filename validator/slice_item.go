@@ -1,17 +1,18 @@
 package validator
 
 import (
-	validator_error "github.com/aeralia/validator/errors"
 	"strconv"
+
+	validator_error "github.com/aeralia/validator/errors"
 )
 
 //const SliceLengthErrorCodeInvalidLength SliceLengthErrorCode = "SLICE_LENGTH:INVALID_LENGTH"
 
 type SliceItem[Type any] struct {
-	Length Base[Type]
+	Length Validator[Type]
 }
 
-func NewSliceItem[Type any](validator Base[Type]) *SliceItem[Type] {
+func NewSliceItem[Type any](validator Validator[Type]) *SliceItem[Type] {
 
 	return &SliceItem[Type]{
 		Length: validator,
@@ -38,11 +39,18 @@ func (receiver *SliceItem[Type]) Validate(data []Type) error {
 
 	if len(errs) > 0 {
 
-		err := validator_error.NewStd(
-			validator_error.OptCode(validator_error.CodeSliceItem),
-			validator_error.OptValidator(receiver),
+		//err := validator_error.NewValidator(
+		//	//validator_error.OptCode(validator_error.CodeSliceItem),
+		//	validator_error.OptValidator(receiver),
+		//)
+		err := validator_error.NewValidator(func(v *validator_error.Validator) {
+			v.Validator = receiver
+		})
+
+		return append(
+			validator_error.Validators{err},
+			validator_error.Map(errs),
 		)
-		return append(validator_error.Errors{err}, validator_error.Mapped(errs).(validator_error.Errors)...)
 	}
 
 	return nil

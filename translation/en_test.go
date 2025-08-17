@@ -3,22 +3,23 @@ package translation
 import (
 	"embed"
 	"fmt"
-	"github.com/aeralia/errors/errors"
-	"github.com/aeralia/errors/handler"
-	handler2 "github.com/aeralia/errors/handler"
-	"github.com/aeralia/errors/handlers"
-	"github.com/aeralia/i18n/i18n2"
-	validator_error "github.com/aeralia/validator/errors"
-	"github.com/aeralia/validator/result"
-	"github.com/aeralia/validator/validator"
-	"github.com/stretchr/testify/assert"
 	"sort"
 	"strings"
 	"testing"
 	template2 "text/template"
+
+	"github.com/aeralia/errors/handler"
+	handler2 "github.com/aeralia/errors/handler"
+	"github.com/aeralia/errors/handlers"
+	"github.com/aeralia/errors/key_message"
+	"github.com/aeralia/errors/result"
+	"github.com/aeralia/i18n/translatable"
+	validator_error "github.com/aeralia/validator/errors"
+	"github.com/aeralia/validator/validator"
+	"github.com/stretchr/testify/assert"
 )
 
-//go:embed en.tpl
+//go:embed tpl/en.tpl
 var typeEn embed.FS
 
 // TestNewEn tests the behavior of the NewEn template's Translate method with various validation error scenarios.
@@ -33,7 +34,7 @@ func TestNewEn(t *testing.T) {
 		name           string
 		onExecuteError func(err error)
 		error          error
-		results        []*result.Result
+		results        []*key_message.Single
 	}{
 		{
 			name: "boolean",
@@ -41,10 +42,10 @@ func TestNewEn(t *testing.T) {
 				assert.Fail(t, err.Error())
 			},
 			error: validator.NewBoolean(true).Validate(false),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{"must a boolean false"},
+					Keys:   []string{},
+					Errors: []string{"must a boolean false"},
 				},
 			},
 		},
@@ -55,10 +56,10 @@ func TestNewEn(t *testing.T) {
 			},
 			error: validator.NewSlicesLength[int](validator.NewMinimum[int](5, false)).
 				Validate([]int{0, 1}),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{"list length is invalid, must greater or equal than 5"},
+					Keys:   []string{},
+					Errors: []string{"list length is invalid, must greater or equal than 5"},
 				},
 				//{
 				//	Keys:   []string{},
@@ -73,10 +74,10 @@ func TestNewEn(t *testing.T) {
 			},
 			error: validator.NewStringsLength(validator.NewMinimum[int](5, false)).
 				Validate("AB"),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{"length is invalid, must greater or equal than 5"},
+					Keys:   []string{},
+					Errors: []string{"length is invalid, must greater or equal than 5"},
 				},
 				//{
 				//	Keys:   []string{},
@@ -90,10 +91,10 @@ func TestNewEn(t *testing.T) {
 				assert.Fail(t, err.Error())
 			},
 			error: validator.NewInList[string]([]string{"A", "B", "C"}).Validate("D"),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{"must one of A, B, C"},
+					Keys:   []string{},
+					Errors: []string{"must one of A, B, C"},
 				},
 			},
 		},
@@ -108,18 +109,18 @@ func TestNewEn(t *testing.T) {
 				"B",
 				"",
 			}),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{`list item is invalid`},
+					Keys:   []string{},
+					Errors: []string{`list item is invalid`},
 				},
 				{
-					Keys:     []string{"1"},
-					Messages: []string{`must not empty`},
+					Keys:   []string{"1"},
+					Errors: []string{`must not empty`},
 				},
 				{
-					Keys:     []string{"3"},
-					Messages: []string{`must not empty`},
+					Keys:   []string{"3"},
+					Errors: []string{`must not empty`},
 				},
 			},
 		},
@@ -129,10 +130,10 @@ func TestNewEn(t *testing.T) {
 				assert.Fail(t, err.Error())
 			},
 			error: validator.NewNotEmpty[string]().Validate(""),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{`must not empty`},
+					Keys:   []string{},
+					Errors: []string{`must not empty`},
 				},
 			},
 		},
@@ -142,10 +143,10 @@ func TestNewEn(t *testing.T) {
 				assert.Fail(t, err.Error())
 			},
 			error: validator.NewMinimum[int](20, false).Validate(19),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{"must greater or equal than 20"},
+					Keys:   []string{},
+					Errors: []string{"must greater or equal than 20"},
 				},
 			},
 		},
@@ -155,10 +156,10 @@ func TestNewEn(t *testing.T) {
 				assert.Fail(t, err.Error())
 			},
 			error: validator.NewMaximum[int](100, false).Validate(110),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{"must lower or equal than 100"},
+					Keys:   []string{},
+					Errors: []string{"must lower or equal than 100"},
 				},
 			},
 		},
@@ -170,10 +171,10 @@ func TestNewEn(t *testing.T) {
 			error: validator_error.Mapped(map[string]error{
 				"name": validator.NewNotEmpty[string]().Validate(""),
 			}),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{"name"},
-					Messages: []string{`must not empty`},
+					Keys:   []string{"name"},
+					Errors: []string{`must not empty`},
 				},
 			},
 		},
@@ -182,18 +183,18 @@ func TestNewEn(t *testing.T) {
 			onExecuteError: func(err error) {
 				assert.Fail(t, err.Error())
 			},
-			error: validator_error.Errors{
+			error: validator_error.Validators{
 				validator.NewKey("name", validator.NewNotEmpty[string]()).Validate(""),
 				validator.NewKey("age", validator.NewMinimum[int](20, false)).Validate(19),
 			},
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{"name"},
-					Messages: []string{`must not empty`},
+					Keys:   []string{"name"},
+					Errors: []string{`must not empty`},
 				},
 				{
-					Keys:     []string{"age"},
-					Messages: []string{"must greater or equal than 20"},
+					Keys:   []string{"age"},
+					Errors: []string{"must greater or equal than 20"},
 				},
 			},
 		},
@@ -206,14 +207,14 @@ func TestNewEn(t *testing.T) {
 				"name": validator.NewNotEmpty[string]().Validate(""),
 				"age":  validator.NewMinimum[int](20, false).Validate(19),
 			}),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{"name"},
-					Messages: []string{`must not empty`},
+					Keys:   []string{"name"},
+					Errors: []string{`must not empty`},
 				},
 				{
-					Keys:     []string{"age"},
-					Messages: []string{"must greater or equal than 20"},
+					Keys:   []string{"age"},
+					Errors: []string{"must greater or equal than 20"},
 				},
 			},
 		},
@@ -231,18 +232,18 @@ func TestNewEn(t *testing.T) {
 				Name: "",
 				Age:  0,
 			}),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{"object is invalid"},
+					Keys:   []string{},
+					Errors: []string{"object is invalid"},
 				},
 				{
-					Keys:     []string{"name"},
-					Messages: []string{`must not empty`},
+					Keys:   []string{"name"},
+					Errors: []string{`must not empty`},
 				},
 				{
-					Keys:     []string{"age"},
-					Messages: []string{"must greater or equal than 5"},
+					Keys:   []string{"age"},
+					Errors: []string{"must greater or equal than 5"},
 				},
 			},
 		},
@@ -263,21 +264,21 @@ func TestNewEn(t *testing.T) {
 				Name: "",
 				Age:  0,
 			}),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{"object is invalid"},
+					Keys:   []string{},
+					Errors: []string{"object is invalid"},
 				},
 				{
 					Keys: []string{"name"},
-					Messages: []string{
+					Errors: []string{
 						`must not empty`,
 						"length is invalid, must greater or equal than 5",
 					},
 				},
 				{
-					Keys:     []string{"age"},
-					Messages: []string{"must greater or equal than 5"},
+					Keys:   []string{"age"},
+					Errors: []string{"must greater or equal than 5"},
 				},
 			},
 		},
@@ -314,7 +315,7 @@ func TestNewEnTpl(t *testing.T) {
 		name           string
 		onExecuteError func(err error)
 		error          error
-		results        []*result.Result
+		results        []*key_message.Single
 	}{
 		{
 			name: "boolean",
@@ -322,10 +323,10 @@ func TestNewEnTpl(t *testing.T) {
 				assert.Fail(t, err.Error())
 			},
 			error: validator.NewBoolean(true).Validate(false),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{"must a boolean false"},
+					Keys:   []string{},
+					Errors: []string{"must a boolean false"},
 				},
 			},
 		},
@@ -336,10 +337,10 @@ func TestNewEnTpl(t *testing.T) {
 			},
 			error: validator.NewSlicesLength[int](validator.NewMinimum[int](5, false)).
 				Validate([]int{0, 1}),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{"list length is invalid, must greater or equal than 5"},
+					Keys:   []string{},
+					Errors: []string{"list length is invalid, must greater or equal than 5"},
 				},
 				//{
 				//	Keys:   []string{},
@@ -354,10 +355,10 @@ func TestNewEnTpl(t *testing.T) {
 			},
 			error: validator.NewStringsLength(validator.NewMinimum[int](5, false)).
 				Validate("AB"),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{"length is invalid, must greater or equal than 5"},
+					Keys:   []string{},
+					Errors: []string{"length is invalid, must greater or equal than 5"},
 				},
 				//{
 				//	Keys:   []string{},
@@ -371,10 +372,10 @@ func TestNewEnTpl(t *testing.T) {
 				assert.Fail(t, err.Error())
 			},
 			error: validator.NewInList[string]([]string{"A", "B", "C"}).Validate("D"),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{"must one of A, B, C"},
+					Keys:   []string{},
+					Errors: []string{"must one of A, B, C"},
 				},
 			},
 		},
@@ -389,18 +390,18 @@ func TestNewEnTpl(t *testing.T) {
 				"B",
 				"",
 			}),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{`list item is invalid`},
+					Keys:   []string{},
+					Errors: []string{`list item is invalid`},
 				},
 				{
-					Keys:     []string{"1"},
-					Messages: []string{`must not empty`},
+					Keys:   []string{"1"},
+					Errors: []string{`must not empty`},
 				},
 				{
-					Keys:     []string{"3"},
-					Messages: []string{`must not empty`},
+					Keys:   []string{"3"},
+					Errors: []string{`must not empty`},
 				},
 			},
 		},
@@ -410,10 +411,10 @@ func TestNewEnTpl(t *testing.T) {
 				assert.Fail(t, err.Error())
 			},
 			error: validator.NewNotEmpty[string]().Validate(""),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{`must not empty`},
+					Keys:   []string{},
+					Errors: []string{`must not empty`},
 				},
 			},
 		},
@@ -423,10 +424,10 @@ func TestNewEnTpl(t *testing.T) {
 				assert.Fail(t, err.Error())
 			},
 			error: validator.NewMinimum[int](20, false).Validate(19),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{"must greater or equal than 20"},
+					Keys:   []string{},
+					Errors: []string{"must greater or equal than 20"},
 				},
 			},
 		},
@@ -436,10 +437,10 @@ func TestNewEnTpl(t *testing.T) {
 				assert.Fail(t, err.Error())
 			},
 			error: validator.NewMaximum[int](100, false).Validate(110),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{"must lower or equal than 100"},
+					Keys:   []string{},
+					Errors: []string{"must lower or equal than 100"},
 				},
 			},
 		},
@@ -451,10 +452,10 @@ func TestNewEnTpl(t *testing.T) {
 			error: validator_error.Mapped(map[string]error{
 				"name": validator.NewNotEmpty[string]().Validate(""),
 			}),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{"name"},
-					Messages: []string{`must not empty`},
+					Keys:   []string{"name"},
+					Errors: []string{`must not empty`},
 				},
 			},
 		},
@@ -463,18 +464,18 @@ func TestNewEnTpl(t *testing.T) {
 			onExecuteError: func(err error) {
 				assert.Fail(t, err.Error())
 			},
-			error: validator_error.Errors{
+			error: validator_error.Validators{
 				validator.NewKey("name", validator.NewNotEmpty[string]()).Validate(""),
 				validator.NewKey("age", validator.NewMinimum[int](20, false)).Validate(19),
 			},
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{"name"},
-					Messages: []string{`must not empty`},
+					Keys:   []string{"name"},
+					Errors: []string{`must not empty`},
 				},
 				{
-					Keys:     []string{"age"},
-					Messages: []string{"must greater or equal than 20"},
+					Keys:   []string{"age"},
+					Errors: []string{"must greater or equal than 20"},
 				},
 			},
 		},
@@ -487,14 +488,14 @@ func TestNewEnTpl(t *testing.T) {
 				"name": validator.NewNotEmpty[string]().Validate(""),
 				"age":  validator.NewMinimum[int](20, false).Validate(19),
 			}),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{"name"},
-					Messages: []string{`must not empty`},
+					Keys:   []string{"name"},
+					Errors: []string{`must not empty`},
 				},
 				{
-					Keys:     []string{"age"},
-					Messages: []string{"must greater or equal than 20"},
+					Keys:   []string{"age"},
+					Errors: []string{"must greater or equal than 20"},
 				},
 			},
 		},
@@ -512,18 +513,18 @@ func TestNewEnTpl(t *testing.T) {
 				Name: "",
 				Age:  0,
 			}),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{"object is invalid"},
+					Keys:   []string{},
+					Errors: []string{"object is invalid"},
 				},
 				{
-					Keys:     []string{"name"},
-					Messages: []string{`must not empty`},
+					Keys:   []string{"name"},
+					Errors: []string{`must not empty`},
 				},
 				{
-					Keys:     []string{"age"},
-					Messages: []string{"must greater or equal than 5"},
+					Keys:   []string{"age"},
+					Errors: []string{"must greater or equal than 5"},
 				},
 			},
 		},
@@ -544,21 +545,21 @@ func TestNewEnTpl(t *testing.T) {
 				Name: "",
 				Age:  0,
 			}),
-			results: []*result.Result{
+			results: []*key_message.Single{
 				{
-					Keys:     []string{},
-					Messages: []string{"object is invalid"},
+					Keys:   []string{},
+					Errors: []string{"object is invalid"},
 				},
 				{
 					Keys: []string{"name"},
-					Messages: []string{
+					Errors: []string{
 						`must not empty`,
 						"length is invalid, must greater or equal than 5",
 					},
 				},
 				{
-					Keys:     []string{"age"},
-					Messages: []string{"must greater or equal than 5"},
+					Keys:   []string{"age"},
+					Errors: []string{"must greater or equal than 5"},
 				},
 			},
 		},
@@ -570,11 +571,11 @@ func TestNewEnTpl(t *testing.T) {
 			tmpl, err := template2.ParseFS(typeEn)
 			assert.Nil(t, err)
 
-			template := i18n2.NewTemplate(tmpl, func(err error) {
+			template := translatable.NewTemplate(tmpl, func(err error) {
 				panic(err)
 			})
 
-			handler.NewType(func(e *validator_error.Std, i []handler2.Handler[map[string][]string]) (map[string][]string, bool) {
+			handler.NewType(func(e *validator_error.Validator, i []handler2.Handler[map[string][]string]) (map[string][]string, bool) {
 
 				message := template.Translate(e.Validator.Name(), e)
 

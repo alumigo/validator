@@ -1,8 +1,8 @@
 
 
-{{define "NotEmpty"}}
+{{define "NotEmpty" -}}
     must not empty
-{{end}}
+{{- end}}
 
 
 {{define "Maximum"}}
@@ -23,32 +23,32 @@
 {{end}}
 
 
-{{define "InList"}}
-    must one of {{join .Validator.List ", "}}
+{{define "InList" -}}
+    must one of {{join .Validator.List ", " -}}
 {{end}}
 
 {{define "NotInList"}}
     must not one of {{join .Validator.List ", "}}
 {{end}}
 
-{{define "Boolean"}}
-    must a {{type .Get}}
+{{define "Boolean"}} {{- "" -}}
+    must a {{value .Validator.Boolean -}}
 {{end}}
 
 {{define "Type"}}
-    must a {{type .Get}}
+     must a {{type .Get -}}
 {{end}}
 
-{{define "SliceItem"}}
+{{define "SliceItem" -}}
     list item is invalid
+{{- end}}
+
+{{define "SliceLength"}}  {{- /*gotype: github.com/aeralia/validator/errors.Validator*/ -}}
+    list length is invalid, {{translate .Previous.Validator.Name .Previous -}}
 {{end}}
 
-{{define "SliceLength"}}
-    list length is invalid, {{translate (.Previous).Code (.Previous)}}
-{{end}}
-
-{{define "StringLength"}}
-    length is invalid, {{translate (.Previous).Code (.Previous)}}
+{{define "StringLength"}} {{- /*gotype: github.com/aeralia/validator/errors.Validator*/ -}}
+    length is invalid, {{translate .Previous.Validator.Name .Previous -}}
 {{end}}
 
 {{define "FileHeaderLength"}}
@@ -56,14 +56,14 @@
 {{end}}
 
 {{define "Group"}}
-    {{type .Get}} is invalid
-{{end}}
+    {{- type .Value}} is invalid
+{{- end}}
 
 {{define "GroupMap"}}
     {{type .Get}} is invalid
 {{end}}
 
-{{define "Undefined"}}
+{{define "error"}}
     {{.Error}}
 {{end}}
 

@@ -45,7 +45,7 @@ func b() error {
 	return a()
 }
 
-func a() *Std {
+func a() *Validator {
 
 	return nil
 }

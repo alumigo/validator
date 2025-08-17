@@ -21,15 +21,21 @@ func (receiver *InList[Type]) Name() string {
 func (receiver *InList[Type]) Validate(data Type) error {
 
 	for _, list := range receiver.List {
+
 		if list == data {
+
 			return nil
 		}
 	}
 
-	return validator_error.NewStd(
-		validator_error.OptCode(validator_error.CodeInList),
-		validator_error.OptValidator(receiver),
-		validator_error.OptValue(data),
-	)
+	return validator_error.NewValidator(func(v *validator_error.Validator) {
+		v.Validator = receiver
+		v.Value = data
+	})
+	//return validator_error.NewValidator(
+	//	//validator_error.OptCode(validator_error.CodeInList),
+	//	validator_error.OptValidator(receiver),
+	//	validator_error.OptValue(data),
+	//)
 
 }

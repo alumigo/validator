@@ -1,38 +1,20 @@
 package errors
 
 import (
-	"github.com/aeralia/errors/errorss"
+	"fmt"
+	"strings"
+
+	"github.com/samber/lo"
 )
 
-func Mapped(maps map[string]error) error {
+type Map map[string]error
 
-	errors := make(Errors, 0, len(maps))
+func (receiver Map) Error() string {
 
-	for key, value := range maps {
+	messages := lo.MapToSlice(receiver, func(key string, value error) string {
+		return fmt.Sprintf("%s: %s", key, value.Error())
+	})
 
-		switch asserted := value.(type) {
+	return strings.Join(messages, ",")
 
-		case nil:
-			continue
-
-		case Error:
-			asserted.PrependKey(key)
-			errors = append(errors, asserted)
-
-		case errorss.ErrorsMap:
-			if results, ok := Mapped(asserted).(Errors); ok {
-				errors = append(errors, results...)
-			}
-
-		default:
-			err := NewStd(OptPrevious(value), OptKey(key))
-			errors = append(errors, err)
-		}
-	}
-
-	if len(errors) > 0 {
-		return errors
-	}
-
-	return nil
 }

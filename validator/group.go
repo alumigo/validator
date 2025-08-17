@@ -25,18 +25,24 @@ func (this *Group[Type]) Validate(value Type) error {
 		return nil
 	}
 
-	validatorErr, ok := errors.(validator_error.Error)
-	if !ok {
-		validatorErr = validator_error.NewStd(
-			validator_error.OptPrevious(errors),
-		).(validator_error.Error)
-	}
+	//validatorErr, ok := errors.(validator_error.Error)
+	//if !ok {
+	//	validatorErr = validator_error.NewValidator(
+	//		validator_error.OptPrevious(errors),
+	//		validator_error.OptValidator(validator_error.NewName("error")),
+	//	).(validator_error.Error)
+	//}
 
-	err := validator_error.NewStd(
-		validator_error.OptCode(validator_error.CodeGroupMap),
-		validator_error.OptValue(value),
-	)
+	err := validator_error.NewValidator(func(v *validator_error.Validator) {
+		v.Validator = this
+		v.Value = value
+	})
+	//err := validator_error.NewValidator(
+	//	validator_error.OptValidator(this),
+	//	validator_error.OptValue(value),
+	//)
 
-	return validatorErr.Prepend(err)
+	//return validatorErr.Prepend(err)
+	return validator_error.Validators{err, errors}
 
 }

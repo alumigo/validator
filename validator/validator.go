@@ -1,10 +1,9 @@
 package validator
 
-type Base interface {
-	Name() string
-}
+import "github.com/aeralia/validator/errors"
+
 type Validator[Result any] interface {
-	Base
+	errors.Named
 	Validate(data Result) error
 }
 

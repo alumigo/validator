@@ -6,17 +6,21 @@ import (
 
 type Any[Type any] struct {
 	Expected  Type
-	Validator Base[Type]
+	Validator Validator[Type]
 }
 
 func NewAny[Type any](
-	validator Base[Type],
+	validator Validator[Type],
 ) *Any[Type] {
 	return &Any[Type]{
 		Validator: validator,
 	}
 }
 
+func (this *Any[Type]) Name() string {
+
+	return this.Validator.Name()
+}
 func (this *Any[Type]) Unwrap() any {
 
 	return this.Validator
@@ -29,10 +33,15 @@ func (this *Any[Type]) Validate(value any) error {
 		return this.Validator.Validate(asserted)
 	}
 
-	return validator_error.NewStd(
-		validator_error.OptCode(validator_error.CodeType),
-		validator_error.OptValidator(this),
-		validator_error.OptValue(value),
-	)
+	return &validator_error.Validator{
+		Validator: this,
+		Value:     value,
+	}
+
+	//return& validator_error.Validator(
+	//	//validator_error.OptCode(validator_error.CodeType),
+	//	validator_error.OptValidator(this),
+	//	validator_error.OptValue(value),
+	//)
 
 }
