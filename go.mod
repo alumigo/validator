@@ -16,7 +16,7 @@ replace (
 require (
 	github.com/aeralia/i18n v1.0.0
 	github.com/aeralia/number v1.0.0
-	github.com/gookit/goutil v0.7.1
+	github.com/gookit/goutil v0.7.1 // indirect
 	github.com/stretchr/testify v1.10.0
 )
 

@@ -7,7 +7,7 @@ import (
 	"github.com/aeralia/validator/translation/tpl"
 )
 
-func En(
+func NewEn(
 	tmpl *template.Template,
 	Type func(any) (string, error),
 	value func(any) (string, error),

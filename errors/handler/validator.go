@@ -22,8 +22,8 @@ func NewValidator(translator *language_mapped.LanguageMapped[translatable.Transl
 
 func (this *Validator) Handle(err *errors2.Validator, lang language.Tag, handlers []handler.Handler) (any, error) {
 
-	return key_message.NewResultAnyOrError(
-		this.translator.Translate(lang).Translate(err.Validator.Name(), err),
-	), nil
+	name := err.Validator.Name()
+	translated, e := this.translator.Translate(lang).Translate(name, err)
+	return key_message.NewResultAnyOrError(translated, e), nil
 
 }

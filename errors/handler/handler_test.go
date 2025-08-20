@@ -356,7 +356,7 @@ func TestHandler(t *testing.T) {
 			Types := translatable.NewTypeEn().TranslateValue
 
 			var err error
-			_, err = translation.En(
+			_, err = translation.NewEn(
 				tmpl,
 				Types,
 				translatable.NewValueEn(Types).TranslateValue,

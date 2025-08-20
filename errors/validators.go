@@ -8,6 +8,23 @@ import (
 
 type Validators []error
 
+func NewValidators(errs []error) error {
+
+	return Validators(errs).ToError()
+}
+
+func (receiver Validators) ToError() error {
+
+	errs := lo.Filter(receiver, func(item error, _ int) bool {
+		return item != nil
+	})
+
+	if len(errs) == 0 {
+		return nil
+	}
+	return errs
+}
+
 //
 //func (receiver Messages) Prepend(err error) error {
 //

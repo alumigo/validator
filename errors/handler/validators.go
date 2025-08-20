@@ -37,7 +37,7 @@ func (this *Validators) Handle(receiver errors2.Validators, lang language.Tag, h
 	//	return errors2.NewValidator(errors2.OptPrevious(item)).(*errors2.Validator)
 	//})
 
-	results := lo.Map(errs, func(item error, index int) key_message.Result {
+	results := lo.Map(errs, func(item error, _ int) key_message.Result {
 
 		res, err := handlers2.Handlers(handlers).Handle(item, lang, handlers)
 		result := key_message.NewResultAnyOrError(

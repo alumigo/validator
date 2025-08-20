@@ -26,9 +26,8 @@ func (this *ValidatorMap) Handle(err errors2.Map, lang language.Tag, handlers []
 	results := make(key_message.Map, len(handlers))
 	for key, result := range err {
 
-		res := key_message.NewResultAnyOrError(
-			handlers2.Handlers(handlers).Handle(result, lang, handlers),
-		)
+		resH, e := handlers2.Handlers(handlers).Handle(result, lang, handlers)
+		res := key_message.NewResultAnyOrError(resH, e)
 
 		results[key] = res
 	}
