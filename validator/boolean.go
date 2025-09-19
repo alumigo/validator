@@ -31,7 +31,7 @@ func (receiver *Boolean) Validate(data bool) error {
 
 	//return &validator_error.Validator{
 	//	Validator: receiver,
-	//	Value:     data,
+	//	reflectValue:     data,
 	//}
 	//(
 	//	//validator_error.OptCode(validator_error.CodeBoolean),

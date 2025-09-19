@@ -67,20 +67,20 @@ func NewEn(
 //		return "number"
 //	}
 //
-//	Type := reflect.TypeOf(val)
+//	reflectType := reflect.TypeOf(val)
 //
-//	if Type == nil {
+//	if reflectType == nil {
 //		return ""
 //	}
 //
-//	switch Type.Kind() {
+//	switch reflectType.Kind() {
 //
 //	case reflect.Invalid:
 //		return ""
 //
 //	case reflect.Array, reflect.Slice:
 //
-//		valueType := EnType(Type.Elem())
+//		valueType := EnType(reflectType.Elem())
 //		return fmt.Sprintf("list of %s", valueType)
 //
 //	case reflect.Struct, reflect.Map:

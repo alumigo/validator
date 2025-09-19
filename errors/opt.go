@@ -5,7 +5,7 @@ package errors
 //
 //func OptValue(value any) Option {
 //	return func(receiver *Validator) {
-//		receiver.Value = value
+//		receiver.reflectValue = value
 //	}
 //}
 //

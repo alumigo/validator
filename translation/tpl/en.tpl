@@ -35,7 +35,7 @@
     must a {{value .Validator.Boolean -}}
 {{end}}
 
-{{define "Type"}}
+{{define "reflectType"}}
      must a {{type .Get -}}
 {{end}}
 
