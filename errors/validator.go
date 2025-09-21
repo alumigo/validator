@@ -13,7 +13,7 @@ type Validator struct {
 
 func NewValidator(
 	option func(*Validator),
-	// options ...Option,
+	// options ...Config,
 ) error {
 
 	result := &Validator{}
