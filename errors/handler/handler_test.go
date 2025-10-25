@@ -12,7 +12,7 @@ import (
 	error2 "github.com/aeralia/validator/errors"
 	"github.com/aeralia/validator/translation"
 	"github.com/aeralia/validator/validator"
-	"github.com/aeralia/value/value"
+	"github.com/aeralia/value/container"
 	"github.com/stretchr/testify/assert"
 	"golang.org/x/text/language"
 )
@@ -378,7 +378,7 @@ func TestHandler(t *testing.T) {
 			assert.Equal(t, tc.result, res)
 			assert.Equal(t, tc.resultError, err)
 
-			serialized, err := res.(value.Serializable).Serialized()
+			serialized, err := res.(container.Serializable).Serialized()
 			assert.Nil(t, err)
 			assert.Equal(t, tc.resultSerialize, serialized)
 
