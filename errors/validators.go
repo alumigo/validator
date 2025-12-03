@@ -99,7 +99,7 @@ func (receiver Validators) Error() string {
 //		}
 //	}
 //
-//	return arrutil.Filter(params, func(item *result.Result) bool {
+//	return arrutil.TypeFilter(params, func(item *result.Result) bool {
 //		return item != nil
 //	})
 //
@@ -107,7 +107,7 @@ func (receiver Validators) Error() string {
 
 //func (receiver Messages) Translate(translator i18n.I18n[Code]) []result.Result {
 //
-//	errs := lo.Filter(receiver, func(item error, index int) bool {
+//	errs := lo.TypeFilter(receiver, func(item error, index int) bool {
 //		return item != nil
 //	})
 //
