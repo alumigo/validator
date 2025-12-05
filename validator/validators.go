@@ -13,7 +13,12 @@ func (receiver Validators[Type]) Name() string {
 
 func (receiver Validators[Type]) Validate(value Type) error {
 
-	errs := make(validator_error.Validators, 0, len(receiver))
+	length := len(receiver)
+	if length == 0 {
+		return nil
+	}
+
+	errs := make(validator_error.Validators, 0, length)
 
 	for _, validator := range receiver {
 
