@@ -193,7 +193,7 @@ package translation
 //			onExecuteError: func(err error) {
 //				assert.Fail(t, err.Error())
 //			},
-//			error: validator_error.Validators{
+//			error: validator_error.GetValidators{
 //				validator.NewKey("name", validator.NewNotEmpty[string]()).Validate(""),
 //				validator.NewKey("age", validator.NewMinimum[int](20, false)).Validate(19),
 //			},
@@ -274,7 +274,7 @@ package translation
 //			},
 //			error: validator.NewGroup(func(t Test) error {
 //				return validator_error.Mapped(map[string]error{
-//					"name": validator.Validators[string]{
+//					"name": validator.GetValidators[string]{
 //						validator.NewNotEmpty[string](),
 //						validator.NewStringsLength(validator.NewMinimum[int](5, false)),
 //					}.Validate(t.Name),
@@ -495,7 +495,7 @@ package translation
 //			onExecuteError: func(err error) {
 //				assert.Fail(t, err.Error())
 //			},
-//			error: validator_error.Validators{
+//			error: validator_error.GetValidators{
 //				validator.NewKey("name", validator.NewNotEmpty[string]()).Validate(""),
 //				validator.NewKey("age", validator.NewMinimum[int](20, false)).Validate(19),
 //			},
@@ -566,7 +566,7 @@ package translation
 //			},
 //			error: validator.NewGroup(func(t Test) error {
 //				return validator_error.Mapped(map[string]error{
-//					"name": validator.Validators[string]{
+//					"name": validator.GetValidators[string]{
 //						validator.NewNotEmpty[string](),
 //						validator.NewStringsLength(validator.NewMinimum[int](5, false)),
 //					}.Validate(t.Name),

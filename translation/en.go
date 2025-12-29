@@ -78,7 +78,7 @@ func NewEn(
 //	case reflect.Invalid:
 //		return ""
 //
-//	case reflect.Array, reflect.Slice:
+//	case reflect.Array, reflect.slice:
 //
 //		valueType := EnType(reflectType.Elem())
 //		return fmt.Sprintf("list of %s", valueType)

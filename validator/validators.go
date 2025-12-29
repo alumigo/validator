@@ -8,7 +8,7 @@ import (
 type Validators[Type any] []Validator[Type]
 
 func (receiver Validators[Type]) Name() string {
-	return "Validators"
+	return "GetValidators"
 }
 
 func (receiver Validators[Type]) Validate(value Type) error {

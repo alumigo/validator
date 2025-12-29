@@ -20,7 +20,7 @@ func NewKey[Type any](
 }
 
 func (receiver *Key[Type]) Name() string {
-	return "Key"
+	return "GetKey"
 }
 
 func (receiver *Key[Type]) Unwrap() any {
