@@ -12,7 +12,7 @@ type SliceLength[Type any] struct {
 	Length Validator[int]
 }
 
-func NewSlicesLength[Type any](validator Validator[int]) *SliceLength[Type] {
+func NewSliceLength[Type any](validator Validator[int]) *SliceLength[Type] {
 	return &SliceLength[Type]{
 		Length: validator,
 	}
@@ -30,11 +30,12 @@ func (receiver *SliceLength[Type]) Validate(data []Type) (err error) {
 		return nil
 	}
 
-	return validator_error.NewValidator(func(v *validator_error.Validator) {
-		v.Validator = receiver
-		v.Previous = err
-		v.Value = data
-	})
+	return validator_error.NewValidator(
+		receiver,
+		data,
+		nil,
+		err,
+	)
 	//return validator_error.NewValidator(
 	//	//validator_error.OptCode(validator_error.CodeSliceLength),
 	//	validator_error.OptValidator(receiver),

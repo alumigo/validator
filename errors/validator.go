@@ -12,12 +12,22 @@ type Validator struct {
 }
 
 func NewValidator(
-	option func(*Validator),
+	validator Named,
+	value any,
+	expect any,
+	previous error,
 	// options ...Config,
 ) error {
 
-	result := &Validator{}
-	option(result)
+	result := &Validator{
+		Validator: validator,
+		Value:     value,
+		Expect:    expect,
+		PreviousError: errors.PreviousError{
+			Previous: previous,
+		},
+	}
+	//option(result)
 
 	//for _, option := range options {
 	//	option(result)

@@ -33,10 +33,12 @@ func (this *Group[Type]) Validate(value Type) error {
 	//	).(validator_error.Error)
 	//}
 
-	err := validator_error.NewValidator(func(v *validator_error.Validator) {
-		v.Validator = this
-		v.Value = value
-	})
+	err := validator_error.NewValidator(
+		this,
+		value,
+		nil,
+		nil,
+	)
 	//err := validator_error.NewValidator(
 	//	validator_error.OptValidator(this),
 	//	validator_error.OptValue(value),

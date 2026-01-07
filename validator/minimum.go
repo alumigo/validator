@@ -38,10 +38,12 @@ func (receiver *Minimum[Type]) Validate(value Type) error {
 		return nil
 	}
 
-	return validator_error.NewValidator(func(v *validator_error.Validator) {
-		v.Validator = receiver
-		v.Value = value
-	})
+	return validator_error.NewValidator(
+		receiver,
+		value,
+		nil,
+		nil,
+	)
 	//return validator_error.NewValidator(
 	//	//validator_error.OptCode(validator_error.CodeMinimum),
 	//	validator_error.OptValidator(receiver),

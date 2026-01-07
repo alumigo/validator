@@ -9,13 +9,13 @@ import (
 //const SliceLengthErrorCodeInvalidLength SliceLengthErrorCode = "SLICE_LENGTH:INVALID_LENGTH"
 
 type SliceItem[Type any] struct {
-	Length Validator[Type]
+	Value Validator[Type]
 }
 
 func NewSliceItem[Type any](validator Validator[Type]) *SliceItem[Type] {
 
 	return &SliceItem[Type]{
-		Length: validator,
+		Value: validator,
 	}
 }
 
@@ -29,7 +29,7 @@ func (receiver *SliceItem[Type]) Validate(data []Type) error {
 
 	for i, element := range data {
 
-		e := receiver.Length.Validate(element)
+		e := receiver.Value.Validate(element)
 		if e == nil {
 			continue
 		}
@@ -39,13 +39,7 @@ func (receiver *SliceItem[Type]) Validate(data []Type) error {
 
 	if len(errs) > 0 {
 
-		//err := validator_error.NewValidator(
-		//	//validator_error.OptCode(validator_error.CodeSliceItem),
-		//	validator_error.OptValidator(receiver),
-		//)
-		err := validator_error.NewValidator(func(v *validator_error.Validator) {
-			v.Validator = receiver
-		})
+		err := validator_error.NewValidator(receiver, nil, nil, nil)
 
 		return append(
 			validator_error.Validators{err},

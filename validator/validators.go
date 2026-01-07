@@ -1,14 +1,13 @@
 package validator
 
 import (
-	"github.com/aeralia/errors/errors"
-	validator_error "github.com/aeralia/validator/errors"
+	errorss2 "github.com/aeralia/errors/errorss"
 )
 
 type Validators[Type any] []Validator[Type]
 
 func (receiver Validators[Type]) Name() string {
-	return "GetValidators"
+	return "Validators"
 }
 
 func (receiver Validators[Type]) Validate(value Type) error {
@@ -18,35 +17,38 @@ func (receiver Validators[Type]) Validate(value Type) error {
 		return nil
 	}
 
-	errs := make(validator_error.Validators, 0, length)
+	//errs := make(validator_error.Validators, 0, length)
+	errs := make(errorss2.Errors, 0, length)
 
 	for _, validator := range receiver {
 
-		Err := validator.Validate(value)
+		err := validator.Validate(value)
 
-		if Err == nil {
-			continue
+		if err != nil {
+			errs = append(errs, err)
 		}
 
-		validatorError, ok := errors.As[*validator_error.Validator](Err)
-
-		if ok {
-
-			errs = append(errs, validatorError)
-
-		} else {
-
-			errs = append(errs, validator_error.NewValidator(func(v *validator_error.Validator) {
-				v.Validator = validator_error.NewName("error")
-				v.Value = value
-				v.Previous = Err
-			}))
-
-			//errs = append(errs, validator_error.NewValidator(
-			//	validator_error.OptValue(value),
-			//	validator_error.OptPrevious(Err),
-			//))
-		}
+		//
+		//validatorError, ok := errors.As[*validator_error.Validator](Err)
+		//
+		//if ok {
+		//
+		//	errs = append(errs, validatorError)
+		//
+		//} else {
+		//
+		//	errs = append(errs, validator_error.NewValidator(
+		//		validator_error.NewName("error"),
+		//		value,
+		//		nil,
+		//		Err,
+		//	))
+		//
+		//	//errs = append(errs, validator_error.NewValidator(
+		//	//	validator_error.OptValue(value),
+		//	//	validator_error.OptPrevious(Err),
+		//	//))
+		//}
 
 	}
 

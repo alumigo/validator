@@ -47,9 +47,12 @@ func (receiver *Key[Type]) Validate(value Type) error {
 	//	return validatorError
 	//}
 
-	return validator_error.NewValidator(func(validator *validator_error.Validator) {
-		validator.Previous = err
-	})
+	return validator_error.NewValidator(
+		receiver,
+		nil,
+		nil,
+		err,
+	)
 
 	//return validator_error.NewValidator(
 	//	//validator_error.OptKey(receiver.key),

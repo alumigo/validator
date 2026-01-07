@@ -24,10 +24,12 @@ func (receiver *NotInList[Type]) Validate(data Type) error {
 		}
 	}
 
-	return validator_error.NewValidator(func(v *validator_error.Validator) {
-		v.Validator = receiver
-		v.Value = data
-	})
+	return validator_error.NewValidator(
+		receiver,
+		data,
+		nil,
+		nil,
+	)
 	//return validator_error.NewValidator(
 	//	//validator_error.OptCode(validator_error.CodeNotInList),
 	//	validator_error.OptValidator(receiver),

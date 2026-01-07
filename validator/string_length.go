@@ -28,11 +28,12 @@ func (receiver *StringLength) Validate(data string) (err error) {
 		return nil
 	}
 
-	return validator_error.NewValidator(func(v *validator_error.Validator) {
-		v.Validator = receiver
-		v.Value = data
-		v.Previous = err
-	})
+	return validator_error.NewValidator(
+		receiver,
+		data,
+		nil,
+		err,
+	)
 	//return validator_error.NewValidator(
 	//	validator_error.OptValidator(receiver),
 	//	validator_error.OptValue(data),

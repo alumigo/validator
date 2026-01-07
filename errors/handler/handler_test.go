@@ -54,7 +54,7 @@ func TestHandler(t *testing.T) {
 			onExecuteError: func(err error) {
 				assert.Fail(t, err.Error())
 			},
-			error: validator.NewSlicesLength[int](validator.NewMinimum[int](5, false)).
+			error: validator.NewSliceLength[int](validator.NewMinimum[int](5, false)).
 				Validate([]int{0, 1}),
 			result: key_message.NewResult(nil, []string{"list length is invalid, must greater or equal than 5"}),
 			resultSerialize: []map[string]any{
