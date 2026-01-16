@@ -1,14 +1,20 @@
 package validator
 
-import "github.com/aeralia/validator/errors"
+type ValidatorT[Result any] interface {
+	ComposeValidatorT[Result]
+	Validator
+}
 
-type Validator[Result any] interface {
-	Validate(data Result) error
-	errors.Named
+type ComposeValidatorT[Result any] interface {
+	ValidateT(data Result) error
+}
+
+type Validator interface {
+	Validate(data any) error
 }
 
 //type Named[Result any] interface {
-//	Validator[Result]
+//	ValidatorT[Result]
 //}
 
 type Assertable interface {

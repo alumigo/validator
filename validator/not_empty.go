@@ -5,14 +5,20 @@ import (
 )
 
 type NotEmpty[Type comparable] struct {
-	empty Type
+	Empty Type
+
+	ComposeValidator[Type]
 }
 
 func NewNotEmpty[Type comparable]() *NotEmpty[Type] {
 
-	return &NotEmpty[Type]{
-		empty: *new(Type),
+	result := &NotEmpty[Type]{}
+
+	result.ComposeValidator = ComposeValidator[Type]{
+		ComposeValidatorT: result,
 	}
+
+	return result
 }
 
 func (receiver *NotEmpty[Type]) Name() string {
@@ -20,12 +26,12 @@ func (receiver *NotEmpty[Type]) Name() string {
 }
 
 func (receiver *NotEmpty[Type]) Zero() Type {
-	return receiver.empty
+	return receiver.Empty
 }
 
-func (receiver *NotEmpty[Type]) Validate(data Type) error {
+func (receiver *NotEmpty[Type]) ValidateT(data Type) error {
 
-	if receiver.empty != data {
+	if receiver.Empty != data {
 		return nil
 	}
 

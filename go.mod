@@ -30,7 +30,6 @@ require (
 require (
 	github.com/aeralia/conversion v1.0.0 // indirect
 	github.com/aeralia/function v1.0.0 // indirect
-	github.com/aeralia/wrapper v1.0.0 // indirect
 	github.com/bytedance/sonic v1.14.0 // indirect
 	github.com/bytedance/sonic/loader v0.3.0 // indirect
 	github.com/cloudwego/base64x v0.1.5 // indirect

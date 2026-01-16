@@ -8,6 +8,8 @@ import (
 type Minimum[Type number.Number] struct {
 	Minimum   Type
 	Exclusive bool
+
+	ComposeValidator[Type]
 }
 
 func NewMinimum[Type number.Number](
@@ -15,11 +17,18 @@ func NewMinimum[Type number.Number](
 	exclusive bool,
 ) *Minimum[Type] {
 
-	return &Minimum[Type]{
+	result := &Minimum[Type]{
 		Minimum:   minimum,
 		Exclusive: exclusive,
 	}
+
+	result.ComposeValidator = ComposeValidator[Type]{
+		ComposeValidatorT: result,
+	}
+
+	return result
 }
+
 func (receiver *Minimum[Type]) Name() string {
 	return "Minimum"
 }
@@ -28,7 +37,7 @@ func (receiver *Minimum[Type]) Zero() Type {
 	return 0
 }
 
-func (receiver *Minimum[Type]) Validate(value Type) error {
+func (receiver *Minimum[Type]) ValidateT(value Type) error {
 
 	if value > receiver.Minimum {
 		return nil

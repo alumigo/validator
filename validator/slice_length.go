@@ -9,22 +9,31 @@ type SliceLengthErrorCode string
 //const SliceLengthErrorCodeInvalidLength SliceLengthErrorCode = "SLICE_LENGTH:INVALID_LENGTH"
 
 type SliceLength[Type any] struct {
-	Length Validator[int]
+	Length ValidatorT[int]
+
+	ComposeValidator[[]Type]
 }
 
-func NewSliceLength[Type any](validator Validator[int]) *SliceLength[Type] {
-	return &SliceLength[Type]{
+func NewSliceLength[Type any](validator ValidatorT[int]) *SliceLength[Type] {
+
+	result := &SliceLength[Type]{
 		Length: validator,
 	}
+
+	result.ComposeValidator = ComposeValidator[[]Type]{
+		ComposeValidatorT: result,
+	}
+
+	return result
 }
 
 func (receiver *SliceLength[Type]) Name() string {
 	return "SliceLength"
 }
 
-func (receiver *SliceLength[Type]) Validate(data []Type) (err error) {
+func (receiver *SliceLength[Type]) ValidateT(data []Type) (err error) {
 
-	err = receiver.Length.Validate(len(data))
+	err = receiver.Length.ValidateT(len(data))
 	if err == nil {
 
 		return nil
@@ -49,7 +58,7 @@ func (receiver *SliceLength[Type]) Validate(data []Type) (err error) {
 	//	err2.OptPrevious(err),
 	//)
 
-	//e := &err2.Validator{}
+	//e := &err2.ValidatorT{}
 	//e.PreviousError = []error{err}
 	//return e
 }

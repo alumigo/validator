@@ -8,6 +8,7 @@ import (
 type Maximum[Type number.Number] struct {
 	Maximum   Type
 	Exclusive bool
+	ComposeValidator[Type]
 }
 
 func NewMaximum[Type number.Number](
@@ -15,10 +16,15 @@ func NewMaximum[Type number.Number](
 	exclusive bool,
 ) *Maximum[Type] {
 
-	return &Maximum[Type]{
+	result := &Maximum[Type]{
 		Maximum:   maximum,
 		Exclusive: exclusive,
 	}
+	result.ComposeValidator = ComposeValidator[Type]{
+		ComposeValidatorT: result,
+	}
+
+	return result
 }
 
 func (receiver *Maximum[Type]) Name() string {
@@ -29,7 +35,7 @@ func (receiver *Maximum[Type]) Zero() Type {
 	return 0
 }
 
-func (receiver *Maximum[Type]) Validate(value Type) error {
+func (receiver *Maximum[Type]) ValidateT(value Type) error {
 
 	if value < receiver.Maximum {
 		return nil

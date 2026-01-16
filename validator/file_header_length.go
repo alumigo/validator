@@ -7,22 +7,29 @@ import (
 )
 
 type FileHeaderLength struct {
-	Length Validator[int64]
+	Length ValidatorT[int64]
+	ComposeValidator[*multipart.FileHeader]
 }
 
-func NewFileHeaderLength(validator Validator[int64]) *FileHeaderLength {
-	return &FileHeaderLength{
+func NewFileHeaderLength(validator ValidatorT[int64]) *FileHeaderLength {
+
+	result := &FileHeaderLength{
 		Length: validator,
 	}
+	result.ComposeValidator = ComposeValidator[*multipart.FileHeader]{
+		ComposeValidatorT: result,
+	}
+
+	return result
 }
 
 func (receiver *FileHeaderLength) Name() string {
 	return "FileHeaderLength"
 }
 
-func (receiver *FileHeaderLength) Validate(data *multipart.FileHeader) (err error) {
+func (receiver *FileHeaderLength) ValidateT(data *multipart.FileHeader) (err error) {
 
-	err = receiver.Length.Validate(data.Size)
+	err = receiver.Length.ValidateT(data.Size)
 	if err == nil {
 
 		return nil
@@ -47,7 +54,7 @@ func (receiver *FileHeaderLength) Validate(data *multipart.FileHeader) (err erro
 	//	err2.OptPrevious(err),
 	//)
 
-	//e := &err2.Validator{}
+	//e := &err2.ValidatorT{}
 	//e.PreviousError = []error{err}
 	//return e
 }

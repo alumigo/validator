@@ -1,16 +1,23 @@
 package validator
 
 import (
-	errorss2 "github.com/aeralia/errors/errorss"
+	"github.com/aeralia/errors/errors"
 )
 
-type Validators[Type any] []Validator[Type]
+type Validators[Type any] []ValidatorT[Type]
 
 func (receiver Validators[Type]) Name() string {
 	return "Validators"
 }
 
-func (receiver Validators[Type]) Validate(value Type) error {
+func (receiver Validators[Type]) Validate(value any) error {
+
+	return (&ComposeValidator[Type]{
+		ComposeValidatorT: receiver,
+	}).Validate(value)
+}
+
+func (receiver Validators[Type]) ValidateT(value Type) error {
 
 	length := len(receiver)
 	if length == 0 {
@@ -18,18 +25,18 @@ func (receiver Validators[Type]) Validate(value Type) error {
 	}
 
 	//errs := make(validator_error.Validators, 0, length)
-	errs := make(errorss2.Errors, 0, length)
+	errs := make(errors.Errors, 0, length)
 
 	for _, validator := range receiver {
 
-		err := validator.Validate(value)
+		err := validator.ValidateT(value)
 
 		if err != nil {
 			errs = append(errs, err)
 		}
 
 		//
-		//validatorError, ok := errors.As[*validator_error.Validator](Err)
+		//validatorError, ok := errors.As[*validator_error.ValidatorT](Err)
 		//
 		//if ok {
 		//

@@ -110,7 +110,7 @@ func (receiver *Validator) Error() string {
 //
 //func (receiver *Validator) Translate(
 //	translator i18n.I18n[string],
-//	handlers []handler.Handler,
+//	handlers []handler.HandlerT,
 //) []result.Result {
 //
 //	msg := translator.Translate(receiver.Validator.Named(), receiver)
@@ -125,7 +125,7 @@ func (receiver *Validator) Error() string {
 //		Messages: []string{msg},
 //	}
 //
-//	prevResults, ok := handlers2.Handlers(handlers).Handle(receiver.Previous, lang, handlers)
+//	prevResults, ok := handlers2.Handlers(handlers).HandleT(receiver.Previous, lang, handlers)
 //
 //	if !ok {
 //

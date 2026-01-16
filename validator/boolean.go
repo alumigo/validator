@@ -6,19 +6,25 @@ import (
 
 type Boolean struct {
 	Boolean bool
+	ComposeValidator[bool]
 }
 
 func NewBoolean(boolean bool) *Boolean {
-	return &Boolean{
+
+	result := &Boolean{
 		Boolean: boolean,
 	}
+	result.ComposeValidator = ComposeValidator[bool]{
+		ComposeValidatorT: result,
+	}
+	return result
 }
 
 func (receiver *Boolean) Name() string {
 	return "Boolean"
 }
 
-func (receiver *Boolean) Validate(data bool) error {
+func (receiver *Boolean) ValidateT(data bool) error {
 
 	if receiver.Boolean == data {
 
@@ -32,8 +38,8 @@ func (receiver *Boolean) Validate(data bool) error {
 		nil,
 	)
 
-	//return &validator_error.Validator{
-	//	Validator: receiver,
+	//return &validator_error.ValidatorT{
+	//	ValidatorT: receiver,
 	//	reflectValue:     data,
 	//}
 	//(

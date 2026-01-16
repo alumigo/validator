@@ -7,22 +7,31 @@ import (
 type StringLengthErrorCode string
 
 type StringLength struct {
-	Length Validator[int]
+	Length ValidatorT[int]
+
+	ComposeValidator[string]
 }
 
-func NewStringsLength(validator Validator[int]) *StringLength {
-	return &StringLength{
+func NewStringsLength(validator ValidatorT[int]) *StringLength {
+
+	result := &StringLength{
 		Length: validator,
 	}
+
+	result.ComposeValidator = ComposeValidator[string]{
+		ComposeValidatorT: result,
+	}
+
+	return result
 }
 
 func (receiver *StringLength) Name() string {
 	return "StringLength"
 }
 
-func (receiver *StringLength) Validate(data string) (err error) {
+func (receiver *StringLength) ValidateT(data string) (err error) {
 
-	err = receiver.Length.Validate(len(data))
+	err = receiver.Length.ValidateT(len(data))
 	if err == nil {
 
 		return nil

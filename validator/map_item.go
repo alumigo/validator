@@ -3,33 +3,39 @@ package validator
 import (
 	"fmt"
 
-	validator_error "github.com/aeralia/validator/errors"
+	"github.com/aeralia/errors/errors"
 )
 
 //const SliceLengthErrorCodeInvalidLength SliceLengthErrorCode = "SLICE_LENGTH:INVALID_LENGTH"
 
 type MapItem[K comparable, V any] struct {
-	Value Validator[V]
+	Value ValidatorT[V]
+	ComposeValidator[map[K]V]
 }
 
-func NewMapItem[K comparable, V any](validator Validator[V]) *MapItem[K, V] {
+func NewMapItem[K comparable, V any](validator ValidatorT[V]) *MapItem[K, V] {
 
-	return &MapItem[K, V]{
+	result := &MapItem[K, V]{
 		Value: validator,
 	}
+	result.ComposeValidator = ComposeValidator[map[K]V]{
+		ComposeValidatorT: result,
+	}
+
+	return result
 }
 
 func (receiver *MapItem[K, V]) Name() string {
 	return "MapItem"
 }
 
-func (receiver *MapItem[K, V]) Validate(data map[K]V) error {
+func (receiver *MapItem[K, V]) ValidateT(data map[K]V) error {
 
-	errs := make(map[string]error, len(data))
+	errs := make(errors.Map, len(data))
 
 	for i, element := range data {
 
-		e := receiver.Value.Validate(element)
+		e := receiver.Value.ValidateT(element)
 		if e == nil {
 			continue
 		}
@@ -39,12 +45,7 @@ func (receiver *MapItem[K, V]) Validate(data map[K]V) error {
 
 	if len(errs) > 0 {
 
-		err := validator_error.NewValidator(receiver, nil, nil, nil)
-
-		return append(
-			validator_error.Validators{err},
-			validator_error.Map(errs),
-		)
+		return errs
 	}
 
 	return nil

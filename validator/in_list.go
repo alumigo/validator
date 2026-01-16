@@ -6,19 +6,27 @@ import (
 
 type InList[Type ~string] struct {
 	List []Type
+	ComposeValidator[Type]
 }
 
 func NewInList[Type ~string](list []Type) *InList[Type] {
-	return &InList[Type]{
+
+	result := &InList[Type]{
 		List: list,
 	}
+
+	result.ComposeValidator = ComposeValidator[Type]{
+		ComposeValidatorT: result,
+	}
+
+	return result
 }
 
 func (receiver *InList[Type]) Name() string {
 	return "InList"
 }
 
-func (receiver *InList[Type]) Validate(data Type) error {
+func (receiver *InList[Type]) ValidateT(data Type) error {
 
 	for _, list := range receiver.List {
 
