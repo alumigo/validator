@@ -10,6 +10,7 @@ type StringLength struct {
 	Length ValidatorT[int]
 
 	ComposeValidator[string]
+	ComposeValidatable[string]
 }
 
 func NewStringsLength(validator ValidatorT[int]) *StringLength {
@@ -19,6 +20,9 @@ func NewStringsLength(validator ValidatorT[int]) *StringLength {
 	}
 
 	result.ComposeValidator = ComposeValidator[string]{
+		ComposeValidatorT: result,
+	}
+	result.ComposeValidatable = ComposeValidatable[string]{
 		ComposeValidatorT: result,
 	}
 

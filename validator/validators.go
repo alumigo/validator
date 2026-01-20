@@ -4,59 +4,51 @@ import (
 	"github.com/aeralia/errors/errors"
 )
 
-type Validators[Type any] []ValidatorT[Type]
+type Validators []Validator
 
-func (receiver Validators[Type]) Name() string {
+func (receiver Validators) Name() string {
 	return "Validators"
 }
 
-func (receiver Validators[Type]) Validate(value any) error {
+func (this *Validators) AddValidators(convertibles []Validator) {
 
-	return (&ComposeValidator[Type]{
-		ComposeValidatorT: receiver,
-	}).Validate(value)
+	*this = append(*this, convertibles...)
 }
 
-func (receiver Validators[Type]) ValidateT(value Type) error {
+func (this *Validators) SetValidators(convertibles []Validator) {
 
-	length := len(receiver)
-	if length == 0 {
-		return nil
-	}
+	*this = convertibles
 
-	//errs := make(validator_error.Validators, 0, length)
-	errs := make(errors.Errors, 0, length)
+}
+
+func (receiver Validators) Validatable(data any) (ok bool) {
 
 	for _, validator := range receiver {
 
-		err := validator.ValidateT(value)
+		ok = validator.Validatable(data)
+		if ok {
+			return
+		}
+	}
 
+	return
+}
+
+func (this Validators) Validate(value any) error {
+
+	errs := make(errors.Errors, 0, len(this))
+
+	for _, validator := range this {
+
+		ok := validator.Validatable(value)
+		if !ok {
+			continue
+		}
+
+		err := validator.Validate(value)
 		if err != nil {
 			errs = append(errs, err)
 		}
-
-		//
-		//validatorError, ok := errors.As[*validator_error.ValidatorT](Err)
-		//
-		//if ok {
-		//
-		//	errs = append(errs, validatorError)
-		//
-		//} else {
-		//
-		//	errs = append(errs, validator_error.NewValidator(
-		//		validator_error.NewName("error"),
-		//		value,
-		//		nil,
-		//		Err,
-		//	))
-		//
-		//	//errs = append(errs, validator_error.NewValidator(
-		//	//	validator_error.OptValue(value),
-		//	//	validator_error.OptPrevious(Err),
-		//	//))
-		//}
-
 	}
 
 	if len(errs) > 0 {
@@ -64,4 +56,33 @@ func (receiver Validators[Type]) ValidateT(value Type) error {
 	}
 
 	return nil
+
 }
+
+//
+//func (receiver Validators) ValidateT(value Type) error {
+//
+//	length := len(receiver)
+//	if length == 0 {
+//		return nil
+//	}
+//
+//	//errs := make(validator_error.Validators, 0, length)
+//	errs := make(errors.Errors, 0, length)
+//
+//	for _, validator := range receiver {
+//
+//		err := validator.ValidateT(value)
+//
+//		if err != nil {
+//			errs = append(errs, err)
+//		}
+//
+//	}
+//
+//	if len(errs) > 0 {
+//		return errs
+//	}
+//
+//	return nil
+//}

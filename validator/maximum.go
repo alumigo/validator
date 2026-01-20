@@ -8,7 +8,9 @@ import (
 type Maximum[Type number.Number] struct {
 	Maximum   Type
 	Exclusive bool
+
 	ComposeValidator[Type]
+	ComposeValidatable[Type]
 }
 
 func NewMaximum[Type number.Number](
@@ -21,6 +23,9 @@ func NewMaximum[Type number.Number](
 		Exclusive: exclusive,
 	}
 	result.ComposeValidator = ComposeValidator[Type]{
+		ComposeValidatorT: result,
+	}
+	result.ComposeValidatable = ComposeValidatable[Type]{
 		ComposeValidatorT: result,
 	}
 

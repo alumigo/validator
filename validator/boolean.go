@@ -7,6 +7,7 @@ import (
 type Boolean struct {
 	Boolean bool
 	ComposeValidator[bool]
+	ComposeValidatable[bool]
 }
 
 func NewBoolean(boolean bool) *Boolean {
@@ -15,6 +16,9 @@ func NewBoolean(boolean bool) *Boolean {
 		Boolean: boolean,
 	}
 	result.ComposeValidator = ComposeValidator[bool]{
+		ComposeValidatorT: result,
+	}
+	result.ComposeValidatable = ComposeValidatable[bool]{
 		ComposeValidatorT: result,
 	}
 	return result

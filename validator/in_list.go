@@ -7,6 +7,7 @@ import (
 type InList[Type ~string] struct {
 	List []Type
 	ComposeValidator[Type]
+	ComposeValidatable[Type]
 }
 
 func NewInList[Type ~string](list []Type) *InList[Type] {
@@ -16,6 +17,9 @@ func NewInList[Type ~string](list []Type) *InList[Type] {
 	}
 
 	result.ComposeValidator = ComposeValidator[Type]{
+		ComposeValidatorT: result,
+	}
+	result.ComposeValidatable = ComposeValidatable[Type]{
 		ComposeValidatorT: result,
 	}
 

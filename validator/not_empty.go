@@ -8,6 +8,7 @@ type NotEmpty[Type comparable] struct {
 	Empty Type
 
 	ComposeValidator[Type]
+	ComposeValidatable[Type]
 }
 
 func NewNotEmpty[Type comparable]() *NotEmpty[Type] {
@@ -15,6 +16,9 @@ func NewNotEmpty[Type comparable]() *NotEmpty[Type] {
 	result := &NotEmpty[Type]{}
 
 	result.ComposeValidator = ComposeValidator[Type]{
+		ComposeValidatorT: result,
+	}
+	result.ComposeValidatable = ComposeValidatable[Type]{
 		ComposeValidatorT: result,
 	}
 

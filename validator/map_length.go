@@ -10,7 +10,9 @@ type MapLengthErrorCode string
 
 type MapLength[K comparable, V any] struct {
 	Length ValidatorT[int]
+
 	ComposeValidator[map[K]V]
+	ComposeValidatable[map[K]V]
 }
 
 func NewMapLength[K comparable, V any](validator ValidatorT[int]) *MapLength[K, V] {
@@ -19,6 +21,9 @@ func NewMapLength[K comparable, V any](validator ValidatorT[int]) *MapLength[K, 
 		Length: validator,
 	}
 	result.ComposeValidator = ComposeValidator[map[K]V]{
+		ComposeValidatorT: result,
+	}
+	result.ComposeValidatable = ComposeValidatable[map[K]V]{
 		ComposeValidatorT: result,
 	}
 	return result

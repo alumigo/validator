@@ -10,6 +10,7 @@ type Minimum[Type number.Number] struct {
 	Exclusive bool
 
 	ComposeValidator[Type]
+	ComposeValidatable[Type]
 }
 
 func NewMinimum[Type number.Number](
@@ -23,6 +24,9 @@ func NewMinimum[Type number.Number](
 	}
 
 	result.ComposeValidator = ComposeValidator[Type]{
+		ComposeValidatorT: result,
+	}
+	result.ComposeValidatable = ComposeValidatable[Type]{
 		ComposeValidatorT: result,
 	}
 

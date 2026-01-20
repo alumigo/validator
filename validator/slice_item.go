@@ -12,6 +12,7 @@ type SliceItem[Type any] struct {
 	Value ValidatorT[Type]
 
 	ComposeValidator[[]Type]
+	ComposeValidatable[[]Type]
 }
 
 func NewSliceItem[Type any](validator ValidatorT[Type]) *SliceItem[Type] {
@@ -21,6 +22,9 @@ func NewSliceItem[Type any](validator ValidatorT[Type]) *SliceItem[Type] {
 	}
 
 	result.ComposeValidator = ComposeValidator[[]Type]{
+		ComposeValidatorT: result,
+	}
+	result.ComposeValidatable = ComposeValidatable[[]Type]{
 		ComposeValidatorT: result,
 	}
 
@@ -52,7 +56,7 @@ func (receiver *SliceItem[Type]) ValidateT(data []Type) error {
 		//err := validator_error.NewValidator(receiver, nil, nil, nil)
 		//
 		//return append(
-		//	validator_error.Validators{err},
+		//	validator_error.ValidatorsT{err},
 		//	validator_error.Map(errs),
 		//)
 	}

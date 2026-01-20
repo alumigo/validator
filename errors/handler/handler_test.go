@@ -312,7 +312,7 @@ func TestHandler(t *testing.T) {
 			onExecuteError: func(err error) {
 				assert.Fail(t, err.Error())
 			},
-			error: validator.Validators[string]{
+			error: validator.ValidatorsT[string]{
 				validator.NewNotEmpty[string](),
 				validator.NewStringsLength(validator.NewMinimum[int](5, false)),
 			}.ValidateT(""),
@@ -345,7 +345,7 @@ func TestHandler(t *testing.T) {
 		//	},
 		//	error: validator.NewGroup(func(t Test) error {
 		//		return error2.Map{
-		//			"name": validator.Validators[string]{
+		//			"name": validator.ValidatorsT[string]{
 		//				validator.NewNotEmpty[string](),
 		//				validator.NewStringsLength(validator.NewMinimum[int](5, false)),
 		//			}.ValidateT(t.Name),

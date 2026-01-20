@@ -6,12 +6,12 @@ package validator
 //)
 //
 //type Group[Type any] struct {
-//	Validators func(Type) error
+//	ValidatorsT func(Type) error
 //}
 //
 //func NewGroup[Type any](validators func(Type) error) *Group[Type] {
 //	return &Group[Type]{
-//		Validators: validators,
+//		ValidatorsT: validators,
 //	}
 //}
 //
@@ -21,7 +21,7 @@ package validator
 //
 //func (this *Group[Type]) ValidateT(value Type) error {
 //
-//	errors := this.Validators(value)
+//	errors := this.ValidatorsT(value)
 //	if errors == nil {
 //		return nil
 //	}
@@ -46,6 +46,6 @@ package validator
 //	//)
 //
 //	//return validatorErr.Prepend(err)
-//	return validator_error.Validators{err, errors}
+//	return validator_error.ValidatorsT{err, errors}
 //
 //}

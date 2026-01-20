@@ -12,6 +12,7 @@ type SliceLength[Type any] struct {
 	Length ValidatorT[int]
 
 	ComposeValidator[[]Type]
+	ComposeValidatable[[]Type]
 }
 
 func NewSliceLength[Type any](validator ValidatorT[int]) *SliceLength[Type] {
@@ -21,6 +22,9 @@ func NewSliceLength[Type any](validator ValidatorT[int]) *SliceLength[Type] {
 	}
 
 	result.ComposeValidator = ComposeValidator[[]Type]{
+		ComposeValidatorT: result,
+	}
+	result.ComposeValidatable = ComposeValidatable[[]Type]{
 		ComposeValidatorT: result,
 	}
 

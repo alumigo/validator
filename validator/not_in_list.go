@@ -6,6 +6,7 @@ type NotInList[Type ~string] struct {
 	List []Type
 
 	ComposeValidator[Type]
+	ComposeValidatable[Type]
 }
 
 func NewNotInList[Type ~string](list []Type) *NotInList[Type] {
@@ -15,6 +16,9 @@ func NewNotInList[Type ~string](list []Type) *NotInList[Type] {
 	}
 
 	result.ComposeValidator = ComposeValidator[Type]{
+		ComposeValidatorT: result,
+	}
+	result.ComposeValidatable = ComposeValidatable[Type]{
 		ComposeValidatorT: result,
 	}
 
