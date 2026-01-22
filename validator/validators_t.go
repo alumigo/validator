@@ -2,6 +2,7 @@ package validator
 
 import (
 	"github.com/aeralia/errors/errors"
+	"github.com/samber/lo"
 )
 
 type ValidatorsT[Type any] []ValidatorT[Type]
@@ -27,6 +28,13 @@ func (receiver ValidatorsT[Type]) Validate(value any) error {
 //	})
 //
 //}
+
+func (this ValidatorsT[Type]) Validators() []Validator {
+
+	return lo.Map(this, func(item ValidatorT[Type], _ int) Validator {
+		return item
+	})
+}
 
 func (this *ValidatorsT[Type]) AddValidators(convertibles []Validator) {
 
