@@ -12,6 +12,10 @@ func (receiver ValidatorsT[Type]) Name() string {
 
 func (receiver ValidatorsT[Type]) Validate(value any) error {
 
+	if len(receiver) == 0 {
+		return nil
+	}
+
 	return CallValidatorT[Type](receiver, value)
 }
 

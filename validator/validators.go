@@ -36,7 +36,12 @@ func (receiver Validators) Validatable(data any) (ok bool) {
 
 func (this Validators) Validate(value any) error {
 
-	errs := make(errors.Errors, 0, len(this))
+	length := len(this)
+	if length == 0 {
+		return nil
+	}
+
+	errs := make(errors.Errors, 0, length)
 
 	for _, validator := range this {
 
