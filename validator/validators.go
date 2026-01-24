@@ -2,6 +2,7 @@ package validator
 
 import (
 	"github.com/aeralia/errors/errors"
+	"github.com/samber/lo"
 )
 
 type Validators []Validator
@@ -12,7 +13,12 @@ func (receiver Validators) Name() string {
 
 func (this *Validators) AddValidators(convertibles []Validator) {
 
-	*this = append(*this, convertibles...)
+	*this = lo.Uniq(append(*this, convertibles...))
+}
+
+func (receiver Validators) Length() int {
+
+	return len(receiver)
 }
 
 func (this *Validators) SetValidators(convertibles []Validator) {

@@ -36,6 +36,16 @@ func (receiver *NotNil[Type]) Name() string {
 	return "NotNil"
 }
 
+func (receiver *NotNil[Type]) Validate(value any) error {
+
+	if value == nil {
+		return receiver.ValidateT(nil)
+	}
+
+	return CallValidatorT[*Type](receiver, value)
+
+}
+
 func (receiver *NotNil[Type]) ValidateT(data *Type) error {
 
 	if data == nil {

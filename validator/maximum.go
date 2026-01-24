@@ -57,10 +57,4 @@ func (receiver *Maximum[Type]) ValidateT(value Type) error {
 		nil,
 	)
 
-	//return validator_error.NewValidator(
-	//	//validator_error.OptCode(validator_error.CodeMaximum),
-	//	validator_error.OptValidator(receiver),
-	//	validator_error.OptValue(value),
-	//)
-
 }

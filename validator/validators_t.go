@@ -11,6 +11,11 @@ func (receiver ValidatorsT[Type]) Name() string {
 	return "ValidatorsT"
 }
 
+func (receiver ValidatorsT[Type]) ValidatorLength() int {
+
+	return len(receiver)
+}
+
 func (receiver ValidatorsT[Type]) Validate(value any) error {
 
 	if len(receiver) == 0 {
@@ -38,7 +43,12 @@ func (this ValidatorsT[Type]) Validators() []Validator {
 
 func (this *ValidatorsT[Type]) AddValidators(convertibles []Validator) {
 
-	*this = append(*this, FilterValidators[Type](convertibles)...)
+	*this = lo.Uniq(append(*this, FilterValidators[Type](convertibles)...))
+}
+
+func (this *ValidatorsT[Type]) AddValidatorsT(convertibles []ValidatorT[Type]) {
+
+	*this = lo.Uniq(append(*this, convertibles...))
 }
 
 func (this *ValidatorsT[Type]) SetValidators(convertibles []Validator) {

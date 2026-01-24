@@ -42,19 +42,4 @@ func (receiver *Boolean) ValidateT(data bool) error {
 		nil,
 	)
 
-	//return &validator_error.ValidatorT{
-	//	ValidatorT: receiver,
-	//	reflectValue:     data,
-	//}
-	//(
-	//	//validator_error.OptCode(validator_error.CodeBoolean),
-	//	validator_error.OptValidator(receiver),
-	//	validator_error.OptValue(data),
-	//)
-	//return validator_error.NewValidator(
-	//	//validator_error.OptCode(validator_error.CodeBoolean),
-	//	validator_error.OptValidator(receiver),
-	//	validator_error.OptValue(data),
-	//)
-
 }

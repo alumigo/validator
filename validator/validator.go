@@ -12,6 +12,7 @@ type ComposeValidatorT[Result any] interface {
 type Validator interface {
 	Validate(data any) error
 	Validatable(data any) bool
+	Target() any
 }
 
 //type Named[Result any] interface {
