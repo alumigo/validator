@@ -8,7 +8,6 @@ type NotNil[Type any] struct {
 	Value ValidatorT[Type]
 
 	ComposeValidator[*Type]
-	ComposeValidatable[*Type]
 }
 
 func NewNotNil[Type any]() *NotNil[Type] {
@@ -25,15 +24,28 @@ func NewNotNilWithValue[Type any](value ValidatorT[Type]) *NotNil[Type] {
 	result.ComposeValidator = ComposeValidator[*Type]{
 		ComposeValidatorT: result,
 	}
-	result.ComposeValidatable = ComposeValidatable[*Type]{
-		ComposeValidatorT: result,
-	}
+	//result.ComposeValidatable = ComposeValidatable[*Type]{
+	//	ComposeValidatorT: result,
+	//}
 
 	return result
 }
 
 func (receiver *NotNil[Type]) Name() string {
 	return "NotNil"
+}
+
+func (receiver *NotNil[Type]) Validatable(value any) bool {
+
+	if value == nil {
+		return true
+	}
+
+	_, ok := value.(Type)
+	return ok
+
+	//return CallValidatorT[*Type](receiver, value)
+
 }
 
 func (receiver *NotNil[Type]) Validate(value any) error {
