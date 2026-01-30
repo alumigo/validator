@@ -413,7 +413,7 @@ func TestHandler(t *testing.T) {
 			h := handler.Handlers{
 				/*handler.NewToAny(*/ NewValidator(tMap), /*)*/
 				/*handler.NewToAny(*/ handler.NewValidatorMap(), /*)*/
-				/*handler.NewToAny(*/ handler.NewValidators(), /*)*/
+				/*handler.NewToAny(*/ handler.NewErrors(), /*)*/
 			}
 
 			res, ok := h.Handle(tc.error, tc.paramLang, nil)

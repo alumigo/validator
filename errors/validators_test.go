@@ -1,7 +1,7 @@
 package errors
 
 import (
-	"github.com/aeralia/errors/errorss"
+	"github.com/aeralia/errors/errors"
 	"github.com/stretchr/testify/assert"
 
 	"testing"
@@ -18,7 +18,7 @@ func TestAssertValidator(t *testing.T) {
 	IsNil := errz == nil
 
 	errors222 := ValidatorErrors2{}
-	errors22 := errorss.Errors{}
+	errors22 := errors.Errors{}
 	errors := []error{}
 
 	errorsValidator, ok := any(errors).(ValidatorErrors2)
