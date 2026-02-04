@@ -22,14 +22,12 @@ require (
 
 require (
 	github.com/aeralia/errors v1.0.0
-	github.com/aeralia/reflection v1.0.0
 	github.com/samber/lo v1.51.0
 	golang.org/x/text v0.28.0
 )
 
 require (
 	github.com/aeralia/conversion v1.0.0 // indirect
-	github.com/aeralia/function v1.0.0 // indirect
 	github.com/aeralia/value v1.0.0 // indirect
 	github.com/bytedance/sonic v1.14.0 // indirect
 	github.com/bytedance/sonic/loader v0.3.0 // indirect
