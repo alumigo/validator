@@ -11,14 +11,19 @@ func (receiver Validators) Name() string {
 	return "Validators"
 }
 
+func (receiver Validators) Length() int {
+
+	return len(receiver)
+}
+
 func (this *Validators) AddValidators(convertibles []Validator) {
 
 	*this = lo.Uniq(append(*this, convertibles...))
 }
 
-func (receiver Validators) Length() int {
+func (this Validators) Validators() []Validator {
 
-	return len(receiver)
+	return this
 }
 
 func (this *Validators) SetValidators(convertibles []Validator) {

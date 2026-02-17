@@ -11,18 +11,9 @@ func (receiver ValidatorsT[Type]) Name() string {
 	return "ValidatorsT"
 }
 
-func (receiver ValidatorsT[Type]) ValidatorLength() int {
+func (receiver ValidatorsT[Type]) Length() int {
 
 	return len(receiver)
-}
-
-func (receiver ValidatorsT[Type]) Validate(value any) error {
-
-	if len(receiver) == 0 {
-		return nil
-	}
-
-	return CallValidatorT[Type](receiver, value)
 }
 
 //func (this ValidatorsT[Type]) FilterValidators(validators []Validator) []ValidatorT[Type] {
@@ -34,6 +25,11 @@ func (receiver ValidatorsT[Type]) Validate(value any) error {
 //
 //}
 
+func (this *ValidatorsT[Type]) AddValidators(convertibles []Validator) {
+
+	*this = lo.Uniq(append(*this, FilterValidators[Type](convertibles)...))
+}
+
 func (this ValidatorsT[Type]) Validators() []Validator {
 
 	return lo.Map(this, func(item ValidatorT[Type], _ int) Validator {
@@ -41,20 +37,15 @@ func (this ValidatorsT[Type]) Validators() []Validator {
 	})
 }
 
-func (this *ValidatorsT[Type]) AddValidators(convertibles []Validator) {
+func (this *ValidatorsT[Type]) SetValidators(convertibles []Validator) {
 
-	*this = lo.Uniq(append(*this, FilterValidators[Type](convertibles)...))
+	*this = FilterValidators[Type](convertibles)
+
 }
 
 func (this *ValidatorsT[Type]) AddValidatorsT(convertibles []ValidatorT[Type]) {
 
 	*this = lo.Uniq(append(*this, convertibles...))
-}
-
-func (this *ValidatorsT[Type]) SetValidators(convertibles []Validator) {
-
-	*this = FilterValidators[Type](convertibles)
-
 }
 
 func (receiver ValidatorsT[Type]) Validatable(data any) (ok bool) {
@@ -110,4 +101,13 @@ func (receiver ValidatorsT[Type]) ValidateT(value Type) error {
 	}
 
 	return nil
+}
+
+func (receiver ValidatorsT[Type]) Validate(value any) error {
+
+	if len(receiver) == 0 {
+		return nil
+	}
+
+	return CallValidatorT[Type](receiver, value)
 }
