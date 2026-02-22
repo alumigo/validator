@@ -27,7 +27,6 @@ require (
 )
 
 require (
-	github.com/aeralia/conversion v1.0.0 // indirect
 	github.com/aeralia/value v1.0.0 // indirect
 	github.com/bytedance/sonic v1.14.0 // indirect
 	github.com/bytedance/sonic/loader v0.3.0 // indirect
