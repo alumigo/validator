@@ -73,7 +73,7 @@ func NewEn(
 //		return ""
 //	}
 //
-//	switch reflectType.Kind() {
+//	switch reflectType.ComposeTypeKind() {
 //
 //	case reflect.Invalid:
 //		return ""

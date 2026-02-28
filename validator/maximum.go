@@ -33,10 +33,12 @@ func NewMaximum[Type number.Number](
 }
 
 func (receiver *Maximum[Type]) Name() string {
+
 	return "Maximum"
 }
 
 func (receiver *Maximum[Type]) Zero() Type {
+
 	return 0
 }
 

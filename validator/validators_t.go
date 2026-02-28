@@ -7,13 +7,13 @@ import (
 
 type ValidatorsT[Type any] []ValidatorT[Type]
 
-func (receiver ValidatorsT[Type]) Name() string {
+func (this ValidatorsT[Type]) Name() string {
 	return "ValidatorsT"
 }
 
-func (receiver ValidatorsT[Type]) Length() int {
+func (this ValidatorsT[Type]) Length() int {
 
-	return len(receiver)
+	return len(this)
 }
 
 //func (this ValidatorsT[Type]) FilterValidators(validators []Validator) []ValidatorT[Type] {
@@ -48,52 +48,28 @@ func (this *ValidatorsT[Type]) AddValidatorsT(convertibles []ValidatorT[Type]) {
 	*this = lo.Uniq(append(*this, convertibles...))
 }
 
-func (receiver ValidatorsT[Type]) Validatable(data any) (ok bool) {
+func (this ValidatorsT[Type]) Validatable(data any) (ok bool) {
 
 	_, ok = data.(Type)
 	return
 }
 
-func (receiver ValidatorsT[Type]) ValidateT(value Type) error {
+func (this ValidatorsT[Type]) ValidateT(value Type) error {
 
-	length := len(receiver)
+	length := len(this)
 	if length == 0 {
 		return nil
 	}
 
-	//errs := make(validator_error.ValidatorsT, 0, length)
 	errs := make(errors.Errors, 0, length)
 
-	for _, validator := range receiver {
+	for _, validator := range this {
 
 		err := validator.ValidateT(value)
 
 		if err != nil {
 			errs = append(errs, err)
 		}
-
-		//
-		//validatorError, ok := errors.As[*validator_error.ValidatorT](Err)
-		//
-		//if ok {
-		//
-		//	errs = append(errs, validatorError)
-		//
-		//} else {
-		//
-		//	errs = append(errs, validator_error.NewValidator(
-		//		validator_error.NewName("error"),
-		//		value,
-		//		nil,
-		//		Err,
-		//	))
-		//
-		//	//errs = append(errs, validator_error.NewValidator(
-		//	//	validator_error.OptValue(value),
-		//	//	validator_error.OptPrevious(Err),
-		//	//))
-		//}
-
 	}
 
 	if len(errs) > 0 {
@@ -103,11 +79,13 @@ func (receiver ValidatorsT[Type]) ValidateT(value Type) error {
 	return nil
 }
 
-func (receiver ValidatorsT[Type]) Validate(value any) error {
+func (this ValidatorsT[Type]) Validate(value any) error {
 
-	if len(receiver) == 0 {
-		return nil
-	}
+	return ValidatorsValidate(this, value)
 
-	return CallValidatorT[Type](receiver, value)
+	//if len(this) == 0 {
+	//	return nil
+	//}
+	//
+	//return CallValidatorT[Type](this, value)
 }

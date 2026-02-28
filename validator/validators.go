@@ -1,19 +1,18 @@
 package validator
 
 import (
-	"github.com/aeralia/errors/errors"
 	"github.com/samber/lo"
 )
 
 type Validators []Validator
 
-func (receiver Validators) Name() string {
+func (this Validators) Name() string {
 	return "Validators"
 }
 
-func (receiver Validators) Length() int {
+func (this Validators) Length() int {
 
-	return len(receiver)
+	return len(this)
 }
 
 func (this *Validators) AddValidators(convertibles []Validator) {
@@ -32,9 +31,9 @@ func (this *Validators) SetValidators(convertibles []Validator) {
 
 }
 
-func (receiver Validators) Validatable(data any) (ok bool) {
+func (this Validators) Validatable(data any) (ok bool) {
 
-	for _, validator := range receiver {
+	for _, validator := range this {
 
 		ok = validator.Validatable(data)
 		if ok {
@@ -47,31 +46,39 @@ func (receiver Validators) Validatable(data any) (ok bool) {
 
 func (this Validators) Validate(value any) error {
 
-	length := len(this)
-	if length == 0 {
-		return nil
-	}
+	return ValidatorsValidate(this, value)
 
-	errs := make(errors.Errors, 0, length)
-
-	for _, validator := range this {
-
-		ok := validator.Validatable(value)
-		if !ok {
-			continue
-		}
-
-		err := validator.Validate(value)
-		if err != nil {
-			errs = append(errs, err)
-		}
-	}
-
-	if len(errs) > 0 {
-		return errs
-	}
-
-	return nil
+	//
+	//length := len(this)
+	//if length == 0 {
+	//	return nil
+	//}
+	//
+	//errs := make(errors.Errors, 0, length)
+	//
+	//for _, validator := range this {
+	//
+	//	ok := validator.Validatable(value)
+	//	if !ok {
+	//		continue
+	//	}
+	//
+	//	err := validator.Validate(value)
+	//	if err != nil {
+	//		errs = append(errs, err)
+	//	}
+	//}
+	//
+	//if len(errs) > 0 {
+	//
+	//	if len(errs) == length {
+	//
+	//	}
+	//
+	//	return errs
+	//}
+	//
+	//return nil
 
 }
 

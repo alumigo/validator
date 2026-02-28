@@ -48,6 +48,15 @@ func (receiver *NotNil[Type]) Validatable(value any) bool {
 
 }
 
+//func (receiver *NotNil[Type]) Validate(value any) error {
+//
+//	//if len(receiver) == 0 {
+//	//	return nil
+//	//}
+//
+//	return CallValidatorT[Type](receiver, value)
+//}
+
 func (receiver *NotNil[Type]) Validate(value any) error {
 
 	if value == nil {
