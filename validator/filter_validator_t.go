@@ -2,20 +2,27 @@ package validator
 
 import "github.com/gookit/goutil/arrutil"
 
-func FilterValidators[Type any](validators []Validator) []ValidatorT[Type] {
+func FiltersT[Type any](
+	validators []Validator,
+	extra func(Validator) (ValidatorT[Type], bool),
+) []ValidatorT[Type] {
 
-	return arrutil.Map(validators, func(input Validator) (ValidatorT[Type], bool) {
-		asserted, ok := input.(ValidatorT[Type])
-		if !ok {
+	return arrutil.Map(validators, func(input Validator) (asserted ValidatorT[Type], ok bool) {
 
-			// handle interface against concrete type
-			_, ok = input.Target().(Type)
-			if ok {
-				asserted, ok = NewWrapAssertTarget[Type](input)
-			}
+		asserted, ok = input.(ValidatorT[Type])
+		if ok {
+			return
+		}
+		asserted, ok = NewWrapAssertTarget[Type](input)
+		if ok {
+			return
 		}
 
-		return asserted, ok
+		if extra != nil {
+			return extra(input)
+		}
+
+		return
 	})
 
 }

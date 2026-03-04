@@ -8,34 +8,34 @@ import (
 
 //const SliceLengthErrorCodeInvalidLength SliceLengthErrorCode = "SLICE_LENGTH:INVALID_LENGTH"
 
-type SliceItem[Type any] struct {
+type SliceItem[S ~[]Type, Type any] struct {
 	Value ValidatorT[Type]
 
-	ComposeValidator[[]Type]
-	ComposeValidatable[[]Type]
+	ComposeValidator[S]
+	ComposeValidatable[S]
 }
 
-func NewSliceItem[Type any](validator ValidatorT[Type]) *SliceItem[Type] {
+func NewSliceItem[S ~[]Type, Type any](validator ValidatorT[Type]) *SliceItem[S, Type] {
 
-	result := &SliceItem[Type]{
+	result := &SliceItem[S, Type]{
 		Value: validator,
 	}
 
-	result.ComposeValidator = ComposeValidator[[]Type]{
+	result.ComposeValidator = ComposeValidator[S]{
 		ComposeValidatorT: result,
 	}
-	result.ComposeValidatable = ComposeValidatable[[]Type]{
+	result.ComposeValidatable = ComposeValidatable[S]{
 		ComposeValidatorT: result,
 	}
 
 	return result
 }
 
-func (receiver *SliceItem[Type]) Name() string {
+func (receiver *SliceItem[S, Type]) Name() string {
 	return "SliceItem"
 }
 
-func (receiver *SliceItem[Type]) ValidateT(data []Type) error {
+func (receiver *SliceItem[S, Type]) ValidateT(data S) error {
 
 	errs := make(errors.Map, len(data))
 

@@ -8,33 +8,33 @@ import (
 
 //const SliceLengthErrorCodeInvalidLength SliceLengthErrorCode = "SLICE_LENGTH:INVALID_LENGTH"
 
-type MapKey[K comparable, V any] struct {
+type MapKey[M ~map[K]V, K comparable, V any] struct {
 	Value ValidatorT[K]
 
-	ComposeValidator[map[K]V]
-	ComposeValidatable[map[K]V]
+	ComposeValidator[M]
+	ComposeValidatable[M]
 }
 
-func NewMapKey[K comparable, V any](validator ValidatorT[K]) *MapKey[K, V] {
+func NewMapKey[M ~map[K]V, K comparable, V any](validator ValidatorT[K]) *MapKey[M, K, V] {
 
-	result := &MapKey[K, V]{
+	result := &MapKey[M, K, V]{
 		Value: validator,
 	}
-	result.ComposeValidator = ComposeValidator[map[K]V]{
+	result.ComposeValidator = ComposeValidator[M]{
 		ComposeValidatorT: result,
 	}
-	result.ComposeValidatable = ComposeValidatable[map[K]V]{
+	result.ComposeValidatable = ComposeValidatable[M]{
 		ComposeValidatorT: result,
 	}
 
 	return result
 }
 
-func (receiver *MapKey[K, V]) Name() string {
+func (receiver *MapKey[M, K, V]) Name() string {
 	return "MapKey"
 }
 
-func (receiver *MapKey[K, V]) ValidateT(data map[K]V) error {
+func (receiver *MapKey[M, K, V]) ValidateT(data M) error {
 
 	errs := make(errors.Map, len(data))
 

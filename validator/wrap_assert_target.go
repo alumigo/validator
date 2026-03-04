@@ -10,7 +10,14 @@ func NewWrapAssertTarget[T any](
 
 	_, ok := conversion.Target().(T)
 	if !ok {
-		return nil, false
+
+		var val T
+		ok = conversion.Validatable(val)
+		if !ok {
+			return nil, false
+		}
+
+		//return nil, false
 	}
 
 	result := &WrapAssertTarget[T]{

@@ -27,7 +27,8 @@ func (this ValidatorsT[Type]) Length() int {
 
 func (this *ValidatorsT[Type]) AddValidators(convertibles []Validator) {
 
-	*this = lo.Uniq(append(*this, FilterValidators[Type](convertibles)...))
+	filtered := FiltersT[Type](convertibles, nil)
+	*this = lo.Uniq(append(*this, filtered...))
 }
 
 func (this ValidatorsT[Type]) Validators() []Validator {
@@ -39,7 +40,8 @@ func (this ValidatorsT[Type]) Validators() []Validator {
 
 func (this *ValidatorsT[Type]) SetValidators(convertibles []Validator) {
 
-	*this = FilterValidators[Type](convertibles)
+	filtered := FiltersT[Type](convertibles, nil)
+	*this = filtered
 
 }
 

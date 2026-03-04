@@ -15,6 +15,10 @@ type Validator interface {
 	Target() any
 }
 
+type Validatorz interface {
+	IsTarget(any2 any) bool
+}
+
 //type Named[Result any] interface {
 //	ValidatorT[Result]
 //}
