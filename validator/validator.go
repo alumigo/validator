@@ -19,10 +19,6 @@ type Validatorz interface {
 	IsTarget(any2 any) bool
 }
 
-//type Named[Result any] interface {
-//	ValidatorT[Result]
-//}
-
 type Assertable interface {
 	Assert() string
 }

@@ -6,8 +6,6 @@ import (
 	"github.com/aeralia/errors/errors"
 )
 
-//const SliceLengthErrorCodeInvalidLength SliceLengthErrorCode = "SLICE_LENGTH:INVALID_LENGTH"
-
 type MapKey[M ~map[K]V, K comparable, V any] struct {
 	Value ValidatorT[K]
 

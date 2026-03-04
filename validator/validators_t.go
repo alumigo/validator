@@ -16,15 +16,6 @@ func (this ValidatorsT[Type]) Length() int {
 	return len(this)
 }
 
-//func (this ValidatorsT[Type]) FilterValidators(validators []Validator) []ValidatorT[Type] {
-//
-//	return arrutil.Map(validators, func(input Validator) (ValidatorT[Type], bool) {
-//		asserted, ok := input.(ValidatorT[Type])
-//		return asserted, ok
-//	})
-//
-//}
-
 func (this *ValidatorsT[Type]) AddValidators(convertibles []Validator) {
 
 	filtered := FiltersT[Type](convertibles, nil)
@@ -85,9 +76,4 @@ func (this ValidatorsT[Type]) Validate(value any) error {
 
 	return ValidatorsValidate(this, value)
 
-	//if len(this) == 0 {
-	//	return nil
-	//}
-	//
-	//return CallValidatorT[Type](this, value)
 }

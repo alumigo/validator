@@ -6,8 +6,6 @@ import (
 
 type MapLengthErrorCode string
 
-//const MapLengthErrorCodeInvalidLength MapLengthErrorCode = "SLICE_LENGTH:INVALID_LENGTH"
-
 type MapLength[M ~map[K]V, K comparable, V any] struct {
 	Length ValidatorT[int]
 
@@ -47,7 +45,6 @@ func (receiver *MapLength[M, K, V]) Validatable(data any) (ok bool) {
 		_, ok = data.(map[K]V)
 	}
 
-	//maps.Clone()
 	return
 }
 
@@ -65,20 +62,5 @@ func (this *MapLength[M, K, V]) ValidateT(data M) (err error) {
 		nil,
 		err,
 	)
-	//return validator_error.NewValidator(
-	//	//validator_error.OptCode(validator_error.CodeMapLength),
-	//	validator_error.OptValidator(this),
-	//	validator_error.OptPrevious(err),
-	//	validator_error.OptValue(data),
-	//)
 
-	//return err2.NewValidator(
-	//	err2.OptCode(err2.CodeMapLength),
-	//	err2.OptValidator(this),
-	//	err2.OptPrevious(err),
-	//)
-
-	//e := &err2.ValidatorT{}
-	//e.PreviousError = []error{err}
-	//return e
 }

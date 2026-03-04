@@ -43,10 +43,5 @@ func (receiver *NotInList[Type]) ValidateT(data Type) error {
 		nil,
 		nil,
 	)
-	//return validator_error.NewValidator(
-	//	//validator_error.OptCode(validator_error.CodeNotInList),
-	//	validator_error.OptValidator(receiver),
-	//	validator_error.OptValue(data),
-	//)
 
 }

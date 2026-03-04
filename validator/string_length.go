@@ -47,9 +47,5 @@ func (receiver *StringLength) ValidateT(data string) (err error) {
 		nil,
 		err,
 	)
-	//return validator_error.NewValidator(
-	//	validator_error.OptValidator(receiver),
-	//	validator_error.OptValue(data),
-	//	validator_error.OptPrevious(err),
-	//)
+
 }

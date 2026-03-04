@@ -6,8 +6,6 @@ import (
 	"github.com/aeralia/errors/errors"
 )
 
-//const SliceLengthErrorCodeInvalidLength SliceLengthErrorCode = "SLICE_LENGTH:INVALID_LENGTH"
-
 type SliceItem[S ~[]Type, Type any] struct {
 	Value ValidatorT[Type]
 
@@ -53,12 +51,6 @@ func (receiver *SliceItem[S, Type]) ValidateT(data S) error {
 
 		return errs
 
-		//err := validator_error.NewValidator(receiver, nil, nil, nil)
-		//
-		//return append(
-		//	validator_error.ValidatorsT{err},
-		//	validator_error.Map(errs),
-		//)
 	}
 
 	return nil

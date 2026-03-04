@@ -42,19 +42,4 @@ func (receiver *FileHeaderLength) ValidateT(data *multipart.FileHeader) (err err
 		err,
 	)
 
-	//return validator_error.NewValidator(
-	//	//validator_error.OptCode(validator_error.CodeFileHeaderLength),
-	//	validator_error.OptValidator(receiver),
-	//	validator_error.OptPrevious(err),
-	//)
-
-	//return err2.NewValidator(
-	//	err2.OptCode(err2.CodeSliceLength),
-	//	err2.OptValidator(receiver),
-	//	err2.OptPrevious(err),
-	//)
-
-	//e := &err2.ValidatorT{}
-	//e.PreviousError = []error{err}
-	//return e
 }

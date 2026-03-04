@@ -17,7 +17,6 @@ func NewWrapAssertTarget[T any](
 			return nil, false
 		}
 
-		//return nil, false
 	}
 
 	result := &WrapAssertTarget[T]{
@@ -26,12 +25,6 @@ func NewWrapAssertTarget[T any](
 	return result, true
 
 }
-
-//func (this *WrapAssertTarget[T]) IsTarget(value any) (ok bool) {
-//
-//	_, ok = value.(T)
-//	return ok || this.Conversion.IsTarget(value)
-//}
 
 func (this *WrapAssertTarget[T]) ValidateT(value T) (err error) {
 
