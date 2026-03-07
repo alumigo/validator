@@ -7,32 +7,32 @@
 
 {{define "Maximum"}}
     {{- "must lower " -}}
-    {{if not .Validator.Exclusive}}
+    {{if not .Error.Validator.Exclusive}}
         {{- "or equal " -}}
     {{end}}
-    {{- "than"}} {{.Validator.Maximum -}} {{- "" -}}
+    {{- "than"}} {{ .Error.Validator.Maximum -}} {{- "" -}}
 {{end}}
 
 
 {{define "Minimum"}}
 	{{- "must greater " -}}
-	{{if not .Validator.Exclusive}}
+	{{if not .Error.Validator.Exclusive}}
 		{{- "or equal " -}}
 	{{end}}
-	{{- "than"}} {{.Validator.Minimum -}} {{- "" -}}
+	{{- "than"}} {{ .Error.Validator.Minimum -}} {{- "" -}}
 {{end}}
 
 
 {{define "InList" -}}
-    must one of {{join .Validator.List ", " -}}
+    must one of {{join .Error.Validator.List ", " -}}
 {{end}}
 
 {{define "NotInList"}}
-    must not one of {{join .Validator.List ", "}}
+    must not one of {{join .Error.Validator.List ", "}}
 {{end}}
 
 {{define "Boolean"}} {{- "" -}}
-    must a {{value .Validator.Boolean -}}
+    must a boolean {{value .Error.Validator.Boolean -}}
 {{end}}
 
 {{define "reflectType"}}
@@ -43,12 +43,12 @@
     list item is invalid
 {{- end}}
 
-{{define "SliceLength"}}  {{- /*gotype: github.com/aeralia/validator/errors.Validator*/ -}}
-    list length is invalid, {{translate .Previous.Validator.Name .Previous -}}
+{{define "SliceLength"}}  {{- /*gotype: github.com/aeralia/validator/translatable.ValidatorParam*/ -}}
+    list length is invalid, {{ call .Translate .Error.Previous -}}
 {{end}}
 
-{{define "StringLength"}} {{- /*gotype: github.com/aeralia/validator/errors.Validator*/ -}}
-    length is invalid, {{translate .Previous.Validator.Name .Previous -}}
+{{define "StringLength"}} {{- /*gotype: github.com/aeralia/validator/translatable.ValidatorParam*/ -}}
+    length is invalid, {{ call .Translate .Error.Previous -}}
 {{end}}
 
 {{define "FileHeaderLength"}}
