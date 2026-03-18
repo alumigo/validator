@@ -4,46 +4,55 @@ import (
 	"testing"
 
 	aerrors "github.com/aeralia/errors/errors"
-	"github.com/aeralia/validator/errors"
+	verrors "github.com/aeralia/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 
 func TestValidatorsT(t *testing.T) {
 
 	v1 := NewNotEmpty[string]()
-	v2 := NewMinimum[int](0, false) // different type, won't be picked up by ValidatorsT[string]
 
-	t.Run("success - all validators pass", func(t *testing.T) {
-		vt := ValidatorsT[string]{v1}
-		err := vt.ValidateT("hello")
-		assert.NoError(t, err)
-	})
+	tests := []struct {
+		name  string
+		vt    ValidatorsT[string]
+		param string
+		error error
+	}{
+		{
+			name:  "success - all validators pass",
+			vt:    ValidatorsT[string]{v1},
+			param: "hello",
+			error: nil,
+		},
+		{
+			name:  "fail - one validator fails",
+			vt:    ValidatorsT[string]{v1},
+			param: "",
+			error: aerrors.Errors{verrors.NewValidator(v1, "", nil, nil)},
+		},
+		{
+			name:  "success - empty ValidatorsT returns nil",
+			vt:    ValidatorsT[string]{},
+			param: "anything",
+			error: nil,
+		},
+		{
+			name:  "fail - multiple validators fail",
+			vt:    ValidatorsT[string]{v1, v1},
+			param: "",
+			error: aerrors.Errors{
+				verrors.NewValidator(v1, "", nil, nil),
+				verrors.NewValidator(v1, "", nil, nil),
+			},
+		},
+	}
 
-	t.Run("fail - one validator fails", func(t *testing.T) {
-		vt := ValidatorsT[string]{v1}
-		err := vt.ValidateT("")
-		assert.Error(t, err)
-		errs, ok := err.(aerrors.Errors)
-		assert.True(t, ok)
-		assert.Len(t, errs, 1)
-	})
-
-	t.Run("success - empty ValidatorsT returns nil", func(t *testing.T) {
-		vt := ValidatorsT[string]{}
-		err := vt.ValidateT("anything")
-		assert.NoError(t, err)
-	})
-
-	t.Run("fail - multiple validators fail", func(t *testing.T) {
-		vt := ValidatorsT[string]{v1, v1}
-		err := vt.ValidateT("")
-		assert.Error(t, err)
-		errs, ok := err.(aerrors.Errors)
-		assert.True(t, ok)
-		assert.Len(t, errs, 2)
-	})
-
-	_ = v2 // silence unused warning
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			err := tc.vt.ValidateT(tc.param)
+			assert.Equal(t, tc.error, err)
+		})
+	}
 }
 
 func TestValidatorsTName(t *testing.T) {
@@ -89,19 +98,32 @@ func TestValidatorsTValidate(t *testing.T) {
 	v1 := NewNotEmpty[string]()
 	vt := ValidatorsT[string]{v1}
 
-	t.Run("success via Validate", func(t *testing.T) {
-		err := vt.Validate("hello")
-		assert.NoError(t, err)
-	})
+	tests := []struct {
+		name  string
+		param any
+		error error
+	}{
+		{
+			name:  "success via Validate",
+			param: "hello",
+			error: nil,
+		},
+		{
+			name:  "success - wrong type skipped",
+			param: 42,
+			error: nil,
+		},
+		{
+			name:  "fail - empty string",
+			param: "",
+			error: aerrors.Errors{verrors.NewValidator(v1, "", nil, nil)},
+		},
+	}
 
-	t.Run("fail via Validate - wrong type skipped", func(t *testing.T) {
-		err := vt.Validate(42)
-		assert.NoError(t, err) // non-string is not validatable, skipped
-	})
-
-	t.Run("fail via Validate - empty string", func(t *testing.T) {
-		err := vt.Validate("")
-		_ = errors.NewValidator(v1, "", nil, nil) // reference to confirm error type
-		assert.Error(t, err)
-	})
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			err := vt.Validate(tc.param)
+			assert.Equal(t, tc.error, err)
+		})
+	}
 }

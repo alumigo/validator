@@ -39,7 +39,7 @@ func (receiver *NotNil[Type]) Validatable(value any) bool {
 		return true
 	}
 
-	_, ok := value.(Type)
+	_, ok := value.(*Type)
 	return ok
 
 }

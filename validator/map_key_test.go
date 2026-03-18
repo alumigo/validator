@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/aeralia/errors/errors"
+	verrors "github.com/aeralia/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -15,38 +16,34 @@ func TestMapKey(t *testing.T) {
 		name      string
 		validator ValidatorT[map[string]int]
 		param     map[string]int
-		wantErr   bool
+		error     error
 	}{
 		{
 			name:      "success - all keys valid",
 			validator: NewMapKey[map[string]int, string, int](notEmpty),
 			param:     map[string]int{"a": 1, "b": 2},
-			wantErr:   false,
+			error:     nil,
 		},
 		{
 			name:      "success - empty map",
 			validator: NewMapKey[map[string]int, string, int](notEmpty),
 			param:     map[string]int{},
-			wantErr:   false,
+			error:     nil,
 		},
 		{
 			name:      "fail - one key invalid (empty string key)",
 			validator: NewMapKey[map[string]int, string, int](notEmpty),
 			param:     map[string]int{"a": 1, "": 2},
-			wantErr:   true,
+			error: errors.Map{
+				"": verrors.NewValidator(notEmpty, "", nil, nil),
+			},
 		},
 	}
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			err := tc.validator.ValidateT(tc.param)
-			if tc.wantErr {
-				errMap, ok := err.(errors.Map)
-				assert.True(t, ok)
-				assert.NotEmpty(t, errMap)
-			} else {
-				assert.NoError(t, err)
-			}
+			assert.Equal(t, tc.error, err)
 		})
 	}
 }

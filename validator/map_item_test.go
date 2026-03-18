@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/aeralia/errors/errors"
+	verrors "github.com/aeralia/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -15,44 +16,43 @@ func TestMapItem(t *testing.T) {
 		name      string
 		validator ValidatorT[map[string]string]
 		param     map[string]string
-		wantErr   bool
+		error     error
 	}{
 		{
 			name:      "success - all values valid",
 			validator: NewMapItem[map[string]string, string, string](notEmpty),
 			param:     map[string]string{"a": "hello", "b": "world"},
-			wantErr:   false,
+			error:     nil,
 		},
 		{
 			name:      "success - empty map",
 			validator: NewMapItem[map[string]string, string, string](notEmpty),
 			param:     map[string]string{},
-			wantErr:   false,
+			error:     nil,
 		},
 		{
 			name:      "fail - one value invalid",
 			validator: NewMapItem[map[string]string, string, string](notEmpty),
 			param:     map[string]string{"a": "hello", "b": ""},
-			wantErr:   true,
+			error: errors.Map{
+				"b": verrors.NewValidator(notEmpty, "", nil, nil),
+			},
 		},
 		{
 			name:      "fail - all values invalid",
 			validator: NewMapItem[map[string]string, string, string](notEmpty),
 			param:     map[string]string{"a": "", "b": ""},
-			wantErr:   true,
+			error: errors.Map{
+				"a": verrors.NewValidator(notEmpty, "", nil, nil),
+				"b": verrors.NewValidator(notEmpty, "", nil, nil),
+			},
 		},
 	}
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			err := tc.validator.ValidateT(tc.param)
-			if tc.wantErr {
-				errMap, ok := err.(errors.Map)
-				assert.True(t, ok)
-				assert.NotEmpty(t, errMap)
-			} else {
-				assert.NoError(t, err)
-			}
+			assert.Equal(t, tc.error, err)
 		})
 	}
 }

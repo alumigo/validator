@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	aerrors "github.com/aeralia/errors/errors"
+	verrors "github.com/aeralia/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -12,38 +13,50 @@ func TestValidators(t *testing.T) {
 	v1 := NewNotEmpty[string]()
 	v2 := NewMinimum[int](0, false)
 
-	t.Run("success - matching validator passes", func(t *testing.T) {
-		vs := Validators{v1}
-		err := vs.Validate("hello")
-		assert.NoError(t, err)
-	})
+	tests := []struct {
+		name  string
+		vs    Validators
+		param any
+		error error
+	}{
+		{
+			name:  "success - matching validator passes",
+			vs:    Validators{v1},
+			param: "hello",
+			error: nil,
+		},
+		{
+			name:  "fail - matching validator fails",
+			vs:    Validators{v1},
+			param: "",
+			error: aerrors.Errors{verrors.NewValidator(v1, "", nil, nil)},
+		},
+		{
+			name:  "success - non-matching type is skipped",
+			vs:    Validators{v1},
+			param: 42,
+			error: nil,
+		},
+		{
+			name:  "success - multiple validators all pass",
+			vs:    Validators{v1, v2},
+			param: "hello",
+			error: nil,
+		},
+		{
+			name:  "success - empty Validators returns nil",
+			vs:    Validators{},
+			param: "anything",
+			error: nil,
+		},
+	}
 
-	t.Run("fail - matching validator fails", func(t *testing.T) {
-		vs := Validators{v1}
-		err := vs.Validate("")
-		assert.Error(t, err)
-		errs, ok := err.(aerrors.Errors)
-		assert.True(t, ok)
-		assert.Len(t, errs, 1)
-	})
-
-	t.Run("success - non-matching type is skipped", func(t *testing.T) {
-		vs := Validators{v1}
-		err := vs.Validate(42) // int is not validatable by NotEmpty[string]
-		assert.NoError(t, err)
-	})
-
-	t.Run("success - multiple validators all pass", func(t *testing.T) {
-		vs := Validators{v1, v2}
-		err := vs.Validate("hello") // only v1 matches string
-		assert.NoError(t, err)
-	})
-
-	t.Run("success - empty Validators returns nil", func(t *testing.T) {
-		vs := Validators{}
-		err := vs.Validate("anything")
-		assert.NoError(t, err)
-	})
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			err := tc.vs.Validate(tc.param)
+			assert.Equal(t, tc.error, err)
+		})
+	}
 }
 
 func TestValidatorsName(t *testing.T) {
