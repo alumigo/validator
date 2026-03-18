@@ -9,8 +9,8 @@ import (
 type MapItem[M ~map[K]V, K comparable, V any] struct {
 	Value ValidatorT[V]
 
-	ComposeValidator[M]
-	ComposeValidatable[M]
+	ComposeMapValidatable[M, K, V]
+	ComposeTargetT[M]
 }
 
 func NewMapItem[M ~map[K]V, K comparable, V any](validator ValidatorT[V]) *MapItem[M, K, V] {
@@ -18,17 +18,16 @@ func NewMapItem[M ~map[K]V, K comparable, V any](validator ValidatorT[V]) *MapIt
 	result := &MapItem[M, K, V]{
 		Value: validator,
 	}
-	result.ComposeValidator = ComposeValidator[M]{
-		ComposeValidatorT: result,
-	}
-	result.ComposeValidatable = ComposeValidatable[M]{
-		ComposeValidatorT: result,
-	}
+	result.ComposeValidatorT = result
+	//result.ComposeValidatable = ComposeValidatable[M]{
+	//	ComposeValidatorT: result,
+	//}
 
 	return result
 }
 
 func (receiver *MapItem[M, K, V]) Name() string {
+
 	return "MapItem"
 }
 

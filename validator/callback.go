@@ -4,8 +4,9 @@ type Callback[T any] struct {
 	callback func(T) error
 	name     string
 
-	ComposeValidator[T]
+	ComposeTargetT[T]
 	ComposeValidatable[T]
+	ComposeValidate[T]
 }
 
 func NewCallback[T any](name string, callback func(T) error) *Callback[T] {
@@ -14,12 +15,10 @@ func NewCallback[T any](name string, callback func(T) error) *Callback[T] {
 		callback: callback,
 		name:     name,
 	}
-	result.ComposeValidator = ComposeValidator[T]{
-		ComposeValidatorT: result,
-	}
-	result.ComposeValidatable = ComposeValidatable[T]{
-		ComposeValidatorT: result,
-	}
+
+	result.ComposeValidatable.ComposeValidatorT = result
+	result.ComposeValidate.ComposeValidatorT = result
+
 	return result
 }
 

@@ -7,7 +7,9 @@ import (
 type NotNil[Type any] struct {
 	Value ValidatorT[Type]
 
-	ComposeValidator[*Type]
+	ComposeTargetT[*Type]
+	ComposeValidatable[*Type]
+	ComposeValidate[*Type]
 }
 
 func NewNotNil[Type any]() *NotNil[Type] {
@@ -21,9 +23,8 @@ func NewNotNilWithValue[Type any](value ValidatorT[Type]) *NotNil[Type] {
 		Value: value,
 	}
 
-	result.ComposeValidator = ComposeValidator[*Type]{
-		ComposeValidatorT: result,
-	}
+	result.ComposeValidatable.ComposeValidatorT = result
+	result.ComposeValidate.ComposeValidatorT = result
 
 	return result
 }

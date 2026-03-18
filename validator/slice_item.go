@@ -8,9 +8,10 @@ import (
 
 type SliceItem[S ~[]Type, Type any] struct {
 	Value ValidatorT[Type]
-
-	ComposeValidator[S]
-	ComposeValidatable[S]
+	ComposeSliceValidatable[S, Type]
+	ComposeTargetT[S]
+	//ComposeValidator[S]
+	//ComposeValidatable[S]
 }
 
 func NewSliceItem[S ~[]Type, Type any](validator ValidatorT[Type]) *SliceItem[S, Type] {
@@ -19,12 +20,13 @@ func NewSliceItem[S ~[]Type, Type any](validator ValidatorT[Type]) *SliceItem[S,
 		Value: validator,
 	}
 
-	result.ComposeValidator = ComposeValidator[S]{
-		ComposeValidatorT: result,
-	}
-	result.ComposeValidatable = ComposeValidatable[S]{
-		ComposeValidatorT: result,
-	}
+	result.ComposeValidatorT = result
+	//result.ComposeValidator = ComposeValidator[S]{
+	//	ComposeValidatorT: result,
+	//}
+	//result.ComposeValidatable = ComposeValidatable[S]{
+	//	ComposeValidatorT: result,
+	//}
 
 	return result
 }

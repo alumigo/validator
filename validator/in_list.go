@@ -1,27 +1,27 @@
 package validator
 
 import (
+	"slices"
+
 	validator_error "github.com/aeralia/validator/errors"
 )
 
-type InList[Type ~string] struct {
+type InList[Type comparable] struct {
 	List []Type
-	ComposeValidator[Type]
+
+	ComposeTargetT[Type]
 	ComposeValidatable[Type]
+	ComposeValidate[Type]
 }
 
-func NewInList[Type ~string](list []Type) *InList[Type] {
+func NewInList[Type comparable](list []Type) *InList[Type] {
 
 	result := &InList[Type]{
-		List: list,
+		List: slices.Clip(list),
 	}
 
-	result.ComposeValidator = ComposeValidator[Type]{
-		ComposeValidatorT: result,
-	}
-	result.ComposeValidatable = ComposeValidatable[Type]{
-		ComposeValidatorT: result,
-	}
+	result.ComposeValidatable.ComposeValidatorT = result
+	result.ComposeValidate.ComposeValidatorT = result
 
 	return result
 }

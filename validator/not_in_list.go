@@ -2,25 +2,22 @@ package validator
 
 import validator_error "github.com/aeralia/validator/errors"
 
-type NotInList[Type ~string] struct {
+type NotInList[Type comparable] struct {
 	List []Type
 
-	ComposeValidator[Type]
+	ComposeTargetT[Type]
 	ComposeValidatable[Type]
+	ComposeValidate[Type]
 }
 
-func NewNotInList[Type ~string](list []Type) *NotInList[Type] {
+func NewNotInList[Type comparable](list []Type) *NotInList[Type] {
 
 	result := &NotInList[Type]{
 		List: list,
 	}
 
-	result.ComposeValidator = ComposeValidator[Type]{
-		ComposeValidatorT: result,
-	}
-	result.ComposeValidatable = ComposeValidatable[Type]{
-		ComposeValidatorT: result,
-	}
+	result.ComposeValidatable.ComposeValidatorT = result
+	result.ComposeValidate.ComposeValidatorT = result
 
 	return result
 }

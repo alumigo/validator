@@ -8,7 +8,12 @@ import (
 
 type FileHeaderLength struct {
 	Length ValidatorT[int64]
-	ComposeValidator[*multipart.FileHeader]
+	//ComposeValidator[*multipart.FileHeader]
+	//ComposeValidatable[*multipart.FileHeader]
+
+	ComposeTargetT[*multipart.FileHeader]
+	ComposeValidatable[*multipart.FileHeader]
+	ComposeValidate[*multipart.FileHeader]
 }
 
 func NewFileHeaderLength(validator ValidatorT[int64]) *FileHeaderLength {
@@ -16,9 +21,9 @@ func NewFileHeaderLength(validator ValidatorT[int64]) *FileHeaderLength {
 	result := &FileHeaderLength{
 		Length: validator,
 	}
-	result.ComposeValidator = ComposeValidator[*multipart.FileHeader]{
-		ComposeValidatorT: result,
-	}
+
+	result.ComposeValidatable.ComposeValidatorT = result
+	result.ComposeValidate.ComposeValidatorT = result
 
 	return result
 }

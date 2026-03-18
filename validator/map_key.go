@@ -9,8 +9,8 @@ import (
 type MapKey[M ~map[K]V, K comparable, V any] struct {
 	Value ValidatorT[K]
 
-	ComposeValidator[M]
-	ComposeValidatable[M]
+	ComposeMapValidatable[M, K, V]
+	ComposeTargetT[M]
 }
 
 func NewMapKey[M ~map[K]V, K comparable, V any](validator ValidatorT[K]) *MapKey[M, K, V] {
@@ -18,12 +18,14 @@ func NewMapKey[M ~map[K]V, K comparable, V any](validator ValidatorT[K]) *MapKey
 	result := &MapKey[M, K, V]{
 		Value: validator,
 	}
-	result.ComposeValidator = ComposeValidator[M]{
-		ComposeValidatorT: result,
-	}
-	result.ComposeValidatable = ComposeValidatable[M]{
-		ComposeValidatorT: result,
-	}
+	result.ComposeValidatorT = result
+
+	//result.ComposeValidator = ComposeValidator[M]{
+	//	ComposeValidatorT: result,
+	//}
+	//result.ComposeValidatable = ComposeValidatable[M]{
+	//	ComposeValidatorT: result,
+	//}
 
 	return result
 }

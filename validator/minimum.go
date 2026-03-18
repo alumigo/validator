@@ -9,8 +9,9 @@ type Minimum[Type number.Number] struct {
 	Minimum   Type
 	Exclusive bool
 
-	ComposeValidator[Type]
+	ComposeTargetT[Type]
 	ComposeValidatable[Type]
+	ComposeValidate[Type]
 }
 
 func NewMinimum[Type number.Number](
@@ -23,22 +24,14 @@ func NewMinimum[Type number.Number](
 		Exclusive: exclusive,
 	}
 
-	result.ComposeValidator = ComposeValidator[Type]{
-		ComposeValidatorT: result,
-	}
-	result.ComposeValidatable = ComposeValidatable[Type]{
-		ComposeValidatorT: result,
-	}
+	result.ComposeValidatable.ComposeValidatorT = result
+	result.ComposeValidate.ComposeValidatorT = result
 
 	return result
 }
 
 func (receiver *Minimum[Type]) Name() string {
 	return "Minimum"
-}
-
-func (receiver *Minimum[Type]) Zero() Type {
-	return 0
 }
 
 func (receiver *Minimum[Type]) ValidateT(value Type) error {

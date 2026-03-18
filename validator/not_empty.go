@@ -7,30 +7,23 @@ import (
 type NotEmpty[Type comparable] struct {
 	Empty Type
 
-	ComposeValidator[Type]
+	ComposeTargetT[Type]
 	ComposeValidatable[Type]
+	ComposeValidate[Type]
 }
 
 func NewNotEmpty[Type comparable]() *NotEmpty[Type] {
 
 	result := &NotEmpty[Type]{}
 
-	result.ComposeValidator = ComposeValidator[Type]{
-		ComposeValidatorT: result,
-	}
-	result.ComposeValidatable = ComposeValidatable[Type]{
-		ComposeValidatorT: result,
-	}
+	result.ComposeValidatable.ComposeValidatorT = result
+	result.ComposeValidate.ComposeValidatorT = result
 
 	return result
 }
 
 func (receiver *NotEmpty[Type]) Name() string {
 	return "NotEmpty"
-}
-
-func (receiver *NotEmpty[Type]) Zero() Type {
-	return receiver.Empty
 }
 
 func (receiver *NotEmpty[Type]) ValidateT(data Type) error {

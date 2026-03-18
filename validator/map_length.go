@@ -9,8 +9,10 @@ type MapLengthErrorCode string
 type MapLength[M ~map[K]V, K comparable, V any] struct {
 	Length ValidatorT[int]
 
-	ComposeValidator[M]
-	ComposeValidatable[M]
+	ComposeMapValidatable[M, K, V]
+	ComposeTargetT[M]
+	//ComposeValidator[M]
+	//ComposeValidatable[M]
 }
 
 func NewMapLength[M ~map[K]V, K comparable, V any](validator ValidatorT[int]) *MapLength[M, K, V] {
@@ -18,12 +20,13 @@ func NewMapLength[M ~map[K]V, K comparable, V any](validator ValidatorT[int]) *M
 	result := &MapLength[M, K, V]{
 		Length: validator,
 	}
-	result.ComposeValidator = ComposeValidator[M]{
-		ComposeValidatorT: result,
-	}
-	result.ComposeValidatable = ComposeValidatable[M]{
-		ComposeValidatorT: result,
-	}
+	result.ComposeValidatorT = result
+	//result.ComposeValidator = ComposeValidator[M]{
+	//	ComposeValidatorT: result,
+	//}
+	//result.ComposeValidatable = ComposeValidatable[M]{
+	//	ComposeValidatorT: result,
+	//}
 	return result
 }
 
@@ -31,22 +34,15 @@ func (this *MapLength[M, K, V]) Name() string {
 	return "MapLength"
 }
 
-func (this *MapLength[M, K, V]) Target() any {
-
-	target := make(M)
-	return target
-
-}
-
-func (receiver *MapLength[M, K, V]) Validatable(data any) (ok bool) {
-
-	_, ok = data.(M)
-	if !ok {
-		_, ok = data.(map[K]V)
-	}
-
-	return
-}
+//func (receiver *MapLength[M, K, V]) Validatable(data any) (ok bool) {
+//
+//	_, ok = data.(M)
+//	if !ok {
+//		_, ok = data.(map[K]V)
+//	}
+//
+//	return
+//}
 
 func (this *MapLength[M, K, V]) ValidateT(data M) (err error) {
 

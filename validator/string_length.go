@@ -9,8 +9,9 @@ type StringLengthErrorCode string
 type StringLength struct {
 	Length ValidatorT[int]
 
-	ComposeValidator[string]
+	ComposeTargetT[string]
 	ComposeValidatable[string]
+	ComposeValidate[string]
 }
 
 func NewStringsLength(validator ValidatorT[int]) *StringLength {
@@ -19,12 +20,8 @@ func NewStringsLength(validator ValidatorT[int]) *StringLength {
 		Length: validator,
 	}
 
-	result.ComposeValidator = ComposeValidator[string]{
-		ComposeValidatorT: result,
-	}
-	result.ComposeValidatable = ComposeValidatable[string]{
-		ComposeValidatorT: result,
-	}
+	result.ComposeValidatable.ComposeValidatorT = result
+	result.ComposeValidate.ComposeValidatorT = result
 
 	return result
 }

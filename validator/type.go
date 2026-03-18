@@ -6,20 +6,21 @@ import (
 )
 
 type Type[GeneralType any, SpecificType any] struct {
-	ComposeValidator[GeneralType]
+	//ComposeValidator[GeneralType]
+	//ComposeValidatable[GeneralType]
+
+	ComposeTargetT[GeneralType]
 	ComposeValidatable[GeneralType]
+	ComposeValidate[GeneralType]
 }
 
 func NewType[GeneralType any, SpecificType any]() *Type[GeneralType, SpecificType] {
 
 	result := &Type[GeneralType, SpecificType]{}
 
-	result.ComposeValidator = ComposeValidator[GeneralType]{
-		ComposeValidatorT: result,
-	}
-	result.ComposeValidatable = ComposeValidatable[GeneralType]{
-		ComposeValidatorT: result,
-	}
+	result.ComposeValidatable.ComposeValidatorT = result
+	result.ComposeValidate.ComposeValidatorT = result
+
 	return result
 }
 
