@@ -19,9 +19,6 @@ func NewMapItem[M ~map[K]V, K comparable, V any](validator ValidatorT[V]) *MapIt
 		Value: validator,
 	}
 	result.ComposeValidatorT = result
-	//result.ComposeValidatable = ComposeValidatable[M]{
-	//	ComposeValidatorT: result,
-	//}
 
 	return result
 }

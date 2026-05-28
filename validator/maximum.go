@@ -35,11 +35,6 @@ func (receiver *Maximum[Type]) Name() string {
 	return "Maximum"
 }
 
-//func (receiver *Maximum[Type]) Zero() Type {
-//
-//	return 0
-//}
-
 func (receiver *Maximum[Type]) ValidateT(value Type) error {
 
 	if value < receiver.Maximum {

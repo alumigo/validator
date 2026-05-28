@@ -25,40 +25,8 @@ func NewValidator(translator *translatable.Map[translatable.TranslatableT[transl
 	return result
 }
 
-//func (this *Validator) HandleT2(err *errors2.Validator, lang language.Tag, h []handler.Handler) (any, bool) {
-//
-//	tmpl := template2.New("")
-//
-//	Types, err1 := translatable.NewTypeTemplateEn()
-//	_ = err1
-//	Values, err1 := translatable.NewValueTemplateEn(Types.Translate)
-//	T, err1 := template.NewEn(
-//		tmpl,
-//		Types.Translate,
-//		Values.Translate,
-//		func(a error) (any, error) {
-//			res, _ := handler.Handlers(h).Handle(a, lang, h)
-//			return res, nil
-//		},
-//	)
-//
-//	buffer := &bytes.Buffer{}
-//	err1 = T.ExecuteTemplate(buffer, err.Validator.Name(), err)
-//
-//	return buffer.String(), true
-//
-//	//translated, e := translator.Translate(err)
-//	//if e != nil {
-//	//	return handler.HandlersExclude(this, h, e, lang)
-//	//	//return handlers.Handlers(h).Handle(e, lang, h)
-//	//}
-//	//return translated, true
-//
-//}
-
 func (this *Validator) HandleT(err *errors2.Validator, lang language.Tag, h []handler.Handler) (any, bool) {
 
-	//name := err.Validator.Name()
 	// TODO FIX
 	translator, ok, e := this.translator.GetItemT(lang)
 	_ = e
@@ -74,7 +42,6 @@ func (this *Validator) HandleT(err *errors2.Validator, lang language.Tag, h []ha
 	})
 	if e != nil {
 		return handler.HandlersExclude(this, h, e, lang)
-		//return handlers.Handlers(h).Handle(e, lang, h)
 	}
 	return translated, true
 

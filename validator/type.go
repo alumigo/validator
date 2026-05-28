@@ -6,9 +6,6 @@ import (
 )
 
 type Type[GeneralType any, SpecificType any] struct {
-	//ComposeValidator[GeneralType]
-	//ComposeValidatable[GeneralType]
-
 	ComposeTargetT[GeneralType]
 	ComposeValidatable[GeneralType]
 	ComposeValidate[GeneralType]

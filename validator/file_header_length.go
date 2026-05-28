@@ -8,8 +8,6 @@ import (
 
 type FileHeaderLength struct {
 	Length ValidatorT[int64]
-	//ComposeValidator[*multipart.FileHeader]
-	//ComposeValidatable[*multipart.FileHeader]
 
 	ComposeTargetT[*multipart.FileHeader]
 	ComposeValidatable[*multipart.FileHeader]

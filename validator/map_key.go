@@ -20,13 +20,6 @@ func NewMapKey[M ~map[K]V, K comparable, V any](validator ValidatorT[K]) *MapKey
 	}
 	result.ComposeValidatorT = result
 
-	//result.ComposeValidator = ComposeValidator[M]{
-	//	ComposeValidatorT: result,
-	//}
-	//result.ComposeValidatable = ComposeValidatable[M]{
-	//	ComposeValidatorT: result,
-	//}
-
 	return result
 }
 
