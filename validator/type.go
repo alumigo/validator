@@ -1,8 +1,8 @@
 package validator
 
 import (
-	"github.com/aeralia/errors/errors"
-	validator_error "github.com/aeralia/validator/errors"
+	"github.com/alumigo/errors"
+	validator_error "github.com/alumigo/validator/errors"
 )
 
 type Type[GeneralType any, SpecificType any] struct {

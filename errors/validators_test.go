@@ -2,7 +2,7 @@ package errors
 
 //
 //import (
-//	"github.com/aeralia/errors/errors"
+//	"github.com/alumigo/errors"
 //	"github.com/stretchr/testify/assert"
 //
 //	"testing"

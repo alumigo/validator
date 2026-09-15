@@ -4,8 +4,8 @@ import (
 	"bytes"
 	"text/template"
 
-	"github.com/aeralia/i18n/translatable"
-	errors2 "github.com/aeralia/validator/errors"
+	"github.com/alumigo/i18n/translatable"
+	errors2 "github.com/alumigo/validator/errors"
 )
 
 type ValidatorParam struct {

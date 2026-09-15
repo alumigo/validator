@@ -1,7 +1,7 @@
 package errors
 
 import (
-	"github.com/aeralia/errors/errors"
+	errors "github.com/alumigo/errors"
 )
 
 type Validator struct {

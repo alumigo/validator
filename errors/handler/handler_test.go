@@ -4,12 +4,12 @@ import (
 	"testing"
 	template2 "text/template"
 
-	"github.com/aeralia/errors/errors"
-	"github.com/aeralia/errors/handler"
-	"github.com/aeralia/i18n/translatable"
-	"github.com/aeralia/validator/i18n/template"
-	translatable2 "github.com/aeralia/validator/i18n/translatable"
-	"github.com/aeralia/validator/validator"
+	"github.com/alumigo/errors"
+	"github.com/alumigo/errors/handler"
+	"github.com/alumigo/i18n/translatable"
+	"github.com/alumigo/validator/i18n/template"
+	translatable2 "github.com/alumigo/validator/i18n/translatable"
+	"github.com/alumigo/validator/validator"
 	"github.com/stretchr/testify/assert"
 	"golang.org/x/text/language"
 )

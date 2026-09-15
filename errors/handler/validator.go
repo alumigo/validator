@@ -1,10 +1,10 @@
 package handler
 
 import (
-	"github.com/aeralia/errors/handler"
-	"github.com/aeralia/i18n/translatable"
-	errors2 "github.com/aeralia/validator/errors"
-	translatable2 "github.com/aeralia/validator/i18n/translatable"
+	"github.com/alumigo/errors/handler"
+	"github.com/alumigo/i18n/translatable"
+	errors2 "github.com/alumigo/validator/errors"
+	translatable2 "github.com/alumigo/validator/i18n/translatable"
 	"golang.org/x/text/language"
 )
 

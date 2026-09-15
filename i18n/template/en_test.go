@@ -3,10 +3,10 @@ package template
 //
 //import (
 //	"embed"
-//	"github.com/aeralia/errors/errors"
-//	"github.com/aeralia/errors/key_message"
-//	string2 "github.com/aeralia/reflection/string"
-//	"github.com/aeralia/validator/validator"
+//	"github.com/alumigo/errors"
+//	"github.com/alumigo/conversion/key_message"
+//	string2 "github.com/alumigo/reflection/string"
+//	"github.com/alumigo/validator/validator"
 //	"github.com/stretchr/testify/assert"
 //	"fmt"
 //	"sort"

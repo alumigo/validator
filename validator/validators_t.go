@@ -1,7 +1,7 @@
 package validator
 
 import (
-	"github.com/aeralia/errors/errors"
+	"github.com/alumigo/errors"
 	"github.com/samber/lo"
 )
 

@@ -3,7 +3,7 @@ package validator
 import (
 	"mime/multipart"
 
-	validator_error "github.com/aeralia/validator/errors"
+	validator_error "github.com/alumigo/validator/errors"
 )
 
 type FileHeaderLength struct {

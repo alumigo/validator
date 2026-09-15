@@ -1,6 +1,6 @@
 package validator
 
-import validator_error "github.com/aeralia/validator/errors"
+import validator_error "github.com/alumigo/validator/errors"
 
 type NotInList[Type comparable] struct {
 	List []Type

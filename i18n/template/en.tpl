@@ -43,11 +43,11 @@
     list item is invalid
 {{- end}}
 
-{{define "SliceLength"}}  {{- /*gotype: github.com/aeralia/validator/translatable.ValidatorParam*/ -}}
+{{define "SliceLength"}}  {{- /*gotype: github.com/alumigo/validator/translatable.ValidatorParam*/ -}}
     list length is invalid, {{ call .Translate .Error.Previous -}}
 {{end}}
 
-{{define "StringLength"}} {{- /*gotype: github.com/aeralia/validator/translatable.ValidatorParam*/ -}}
+{{define "StringLength"}} {{- /*gotype: github.com/alumigo/validator/translatable.ValidatorParam*/ -}}
     length is invalid, {{ call .Translate .Error.Previous -}}
 {{end}}
 

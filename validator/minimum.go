@@ -1,8 +1,8 @@
 package validator
 
 import (
-	"github.com/aeralia/number/number"
-	validator_error "github.com/aeralia/validator/errors"
+	"github.com/alumigo/number"
+	validator_error "github.com/alumigo/validator/errors"
 )
 
 type Minimum[Type number.Number] struct {

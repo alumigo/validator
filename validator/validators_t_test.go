@@ -3,8 +3,8 @@ package validator
 import (
 	"testing"
 
-	aerrors "github.com/aeralia/errors/errors"
-	verrors "github.com/aeralia/validator/errors"
+	aerrors "github.com/alumigo/errors"
+	verrors "github.com/alumigo/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 

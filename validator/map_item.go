@@ -3,7 +3,7 @@ package validator
 import (
 	"fmt"
 
-	"github.com/aeralia/errors/errors"
+	"github.com/alumigo/errors"
 )
 
 type MapItem[M ~map[K]V, K comparable, V any] struct {

@@ -1,6 +1,6 @@
 package validator
 
-import "github.com/aeralia/errors/errors"
+import "github.com/alumigo/errors"
 
 func ValidatorsValidate[V Validator](this []V, value any) error {
 

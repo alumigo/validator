@@ -1,6 +1,6 @@
 package validator
 
-import "github.com/aeralia/errors/errors"
+import "github.com/alumigo/errors"
 
 type ComposeSliceValidatable[S ~[]Type, Type any] struct {
 	ComposeValidatorT[S]

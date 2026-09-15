@@ -1,6 +1,6 @@
 package validator
 
-import "github.com/aeralia/errors/errors"
+import "github.com/alumigo/errors"
 
 type ComposeMapValidatable[M ~map[K]V, K comparable, V any] struct {
 	ComposeValidatorT[M]

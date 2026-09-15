@@ -3,7 +3,7 @@ package validator
 import (
 	"strconv"
 
-	"github.com/aeralia/errors/errors"
+	"github.com/alumigo/errors"
 )
 
 type SliceItem[S ~[]Type, Type any] struct {
