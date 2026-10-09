@@ -22,9 +22,9 @@ func NewValidator(
 		Validator: validator,
 		Value:     value,
 		Expect:    expect,
-		PreviousError: errors.PreviousError{
-			Previous: previous,
-		},
+		//PreviousError: errors.PreviousError{
+		Previous: previous,
+		//},
 	}
 
 	return result

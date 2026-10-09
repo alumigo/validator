@@ -25,10 +25,10 @@ require (
 	github.com/alumigo/errors v0.0.0-00010101000000-000000000000
 	github.com/alumigo/i18n v1.0.0
 	github.com/alumigo/number v1.0.0
-	github.com/gookit/goutil v0.7.1
-	github.com/samber/lo v1.51.0
-	github.com/stretchr/testify v1.11.1
-	golang.org/x/text v0.28.0
+	github.com/gookit/goutil v0.8.1
+	github.com/samber/lo v1.53.0
+	github.com/stretchr/testify v1.12.1
+	golang.org/x/text v0.42.0
 )
 
 require (
