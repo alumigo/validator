@@ -7,13 +7,13 @@ replace (
 	github.com/alumigo/content_type => ../content_type
 	github.com/alumigo/conversion => ../conversion
 	github.com/alumigo/errors => ../errors
-	github.com/alumigo/factory => ../factory
+
 	github.com/alumigo/function => ../function
 	github.com/alumigo/http_binder => ../http_binder
 	github.com/alumigo/http_server => ../http_server
 	github.com/alumigo/i18n => ../i18n
 	github.com/alumigo/number => ../number
-	github.com/alumigo/reflection => ../reflection
+
 	github.com/alumigo/schema => ../schema
 	github.com/alumigo/types => ../types
 	github.com/alumigo/validator => ../validator
