@@ -17,7 +17,6 @@ replace (
 	github.com/alumigo/schema => ../schema
 	github.com/alumigo/types => ../types
 	github.com/alumigo/validator => ../validator
-	github.com/alumigo/value => ../value
 	github.com/alumigo/wrapper => ../wrapper
 )
 
@@ -33,10 +32,6 @@ require (
 
 require (
 	github.com/alumigo/container v0.0.0-00010101000000-000000000000 // indirect
-	github.com/alumigo/conversion v1.0.0 // indirect
 	github.com/alumigo/types v0.0.0-00010101000000-000000000000 // indirect
-	github.com/alumigo/value v1.0.0 // indirect
-	github.com/davecgh/go-spew v1.1.1 // indirect
-	github.com/pmezard/go-difflib v1.0.0 // indirect
-	gopkg.in/yaml.v3 v3.0.1 // indirect
+	go.yaml.in/yaml/v3 v3.0.5 // indirect
 )

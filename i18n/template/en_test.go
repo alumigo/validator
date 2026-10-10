@@ -6,7 +6,7 @@ package template
 //	"github.com/alumigo/errors"
 //	"github.com/alumigo/conversion/key_message"
 //	string2 "github.com/alumigo/reflection/string"
-//	"github.com/alumigo/validator/validator"
+//	"github.com/alumigo/validator"
 //	"github.com/stretchr/testify/assert"
 //	"fmt"
 //	"sort"

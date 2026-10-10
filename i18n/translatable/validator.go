@@ -5,11 +5,11 @@ import (
 	"text/template"
 
 	"github.com/alumigo/i18n/translatable"
-	errors2 "github.com/alumigo/validator/errors"
+	"github.com/alumigo/validator"
 )
 
 type ValidatorParam struct {
-	Error     *errors2.Validator
+	Error     *validator.ErrorValidator
 	Translate func(error) (any, error)
 }
 
