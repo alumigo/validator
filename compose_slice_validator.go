@@ -27,7 +27,7 @@ func (this *ComposeSliceValidatable[S, E]) Validate(value any) error {
 	case []E:
 		return this.ValidateT(asserted)
 	default:
-		return errors.NewTypeFromValue(S{}, value, nil)
+		return errors.NewTypeFromValue(S{}, value)
 	}
 
 }

@@ -1,7 +1,6 @@
 package error_handler
 
 import (
-	"github.com/alumigo/errors/handler"
 	"github.com/alumigo/i18n/translatable"
 	"github.com/alumigo/validator"
 
@@ -11,7 +10,7 @@ import (
 
 type Validator struct {
 	translator *translatable.Map[translatable.TranslatableT[translatable2.ValidatorParam]]
-	handler.ComposeHandler[*validator.ErrorValidator]
+	message.ComposeHandler[*validator.ErrorValidator]
 }
 
 func NewValidator(translator *translatable.Map[translatable.TranslatableT[translatable2.ValidatorParam]]) *Validator {
@@ -19,14 +18,14 @@ func NewValidator(translator *translatable.Map[translatable.TranslatableT[transl
 	result := &Validator{
 		translator: translator,
 	}
-	result.ComposeHandler = handler.ComposeHandler[*validator.ErrorValidator]{
+	result.ComposeHandler = message.ComposeHandler[*validator.ErrorValidator]{
 		HandlerT: result,
 	}
 
 	return result
 }
 
-func (this *Validator) HandleT(err *validator.ErrorValidator, lang language.Tag, h []handler.Handler) (any, bool) {
+func (this *Validator) HandleT(err *validator.ErrorValidator, lang language.Tag, h []message.Handler) (any, bool) {
 
 	// TODO FIX
 	translator, ok, e := this.translator.GetItemT(lang)
@@ -42,7 +41,7 @@ func (this *Validator) HandleT(err *validator.ErrorValidator, lang language.Tag,
 		},
 	})
 	if e != nil {
-		return handler.HandlersExclude(this, h, e, lang)
+		return message.HandlersExclude(this, h, e, lang)
 	}
 	return translated, true
 

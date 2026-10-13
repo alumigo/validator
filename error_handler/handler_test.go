@@ -5,7 +5,6 @@ import (
 	template2 "text/template"
 
 	"github.com/alumigo/errors"
-	"github.com/alumigo/errors/handler"
 	"github.com/alumigo/i18n/translatable"
 	"github.com/alumigo/validator"
 	"github.com/alumigo/validator/i18n/template"
@@ -275,10 +274,10 @@ func TestHandler(t *testing.T) {
 				language.English: translatable2.NewValidator(enTmpl),
 			}, translatable2.NewValidator(enTmpl), nil)
 
-			h := handler.Handlers{
+			h := message.Handlers{
 				/*handler.NewToAny(*/ NewValidator(tMap), /*)*/
-				/*handler.NewToAny(*/ handler.NewMap(), /*)*/
-				/*handler.NewToAny(*/ handler.NewErrors(), /*)*/
+				/*handler.NewToAny(*/ message.NewMap(), /*)*/
+				/*handler.NewToAny(*/ message.NewErrors(), /*)*/
 			}
 
 			res, ok := h.Handle(tc.error, tc.paramLang, nil)

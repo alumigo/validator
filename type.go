@@ -37,7 +37,7 @@ func (receiver *Type[GeneralType, SpecificType]) ValidateT(data GeneralType) err
 		receiver,
 		data,
 		nil,
-		errors.NewTypeFromValue(specific, data, nil),
+		errors.NewTypeFromValue(specific, data),
 	)
 
 }

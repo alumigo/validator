@@ -12,6 +12,6 @@ func CallValidatorT[Type any](validator ComposeValidatorT[Type], value any) erro
 	}
 
 	var t Type
-	return errors.NewTypeFromValue(t, value, nil)
+	return errors.NewTypeFromValue(t, value)
 
 }

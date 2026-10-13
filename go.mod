@@ -3,18 +3,20 @@ module github.com/alumigo/validator
 go 1.27
 
 replace (
+	github.com/alumigo/chi => ../chi
 	github.com/alumigo/container => ../container
 	github.com/alumigo/content_type => ../content_type
 	github.com/alumigo/conversion => ../conversion
 	github.com/alumigo/errors => ../errors
-
 	github.com/alumigo/function => ../function
 	github.com/alumigo/http_binder => ../http_binder
 	github.com/alumigo/http_server => ../http_server
 	github.com/alumigo/i18n => ../i18n
 	github.com/alumigo/number => ../number
-
+	github.com/alumigo/openapi => ../openapi
 	github.com/alumigo/schema => ../schema
+	github.com/alumigo/sonic => ../sonic
+	github.com/alumigo/strings => ../strings
 	github.com/alumigo/types => ../types
 	github.com/alumigo/validator => ../validator
 	github.com/alumigo/wrapper => ../wrapper
@@ -30,8 +32,4 @@ require (
 	golang.org/x/text v0.42.0
 )
 
-require (
-	github.com/alumigo/container v0.0.0-00010101000000-000000000000 // indirect
-	github.com/alumigo/types v0.0.0-00010101000000-000000000000 // indirect
-	go.yaml.in/yaml/v3 v3.0.5 // indirect
-)
+require go.yaml.in/yaml/v3 v3.0.5 // indirect

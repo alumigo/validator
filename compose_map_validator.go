@@ -27,7 +27,7 @@ func (this *ComposeMapValidatable[M, K, V]) Validate(value any) error {
 	case map[K]V:
 		return this.ValidateT(asserted)
 	default:
-		return errors.NewTypeFromValue(M{}, value, nil)
+		return errors.NewTypeFromValue(M{}, value)
 	}
 
 }

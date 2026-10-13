@@ -21,5 +21,5 @@ func NewEn(
 		"value": value,
 	})
 
-	return tmpl.ParseFS(Template, "en.tpl")
+	return tmpl.ParseFS(Template, En)
 }
