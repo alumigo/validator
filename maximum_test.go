@@ -30,7 +30,7 @@ func TestMaximum(t *testing.T) {
 			name:      "fail - value exceeds maximum inclusive",
 			validator: NewMaximum[int](10, false),
 			param:     11,
-			error:     NewErrorValidator(NewMaximum[int](10, false), 11, nil, nil),
+			error:     NewErrorValidator(NewMaximum[int](10, false), 11, nil),
 		},
 		{
 			name:      "success - value below maximum exclusive",
@@ -42,13 +42,13 @@ func TestMaximum(t *testing.T) {
 			name:      "fail - value equals maximum exclusive",
 			validator: NewMaximum[int](10, true),
 			param:     10,
-			error:     NewErrorValidator(NewMaximum[int](10, true), 10, nil, nil),
+			error:     NewErrorValidator(NewMaximum[int](10, true), 10, nil),
 		},
 		{
 			name:      "fail - value exceeds maximum exclusive",
 			validator: NewMaximum[int](10, true),
 			param:     11,
-			error:     NewErrorValidator(NewMaximum[int](10, true), 11, nil, nil),
+			error:     NewErrorValidator(NewMaximum[int](10, true), 11, nil),
 		},
 	}
 

@@ -30,7 +30,7 @@ func TestSliceLength(t *testing.T) {
 			validator:   NewSliceLength[[]string, string](NewMinimum[int](2, false)),
 			param:       SliceOfString{"a", "b"},
 			validatable: false,
-			error:       errors2.NewTypeFromValue([]string{}, SliceOfString{}, nil),
+			error:       errors2.NewTypeFromValue([]string{}, SliceOfString{}),
 		},
 		{
 			name:        "success - length exceeds minimum",
@@ -47,8 +47,7 @@ func TestSliceLength(t *testing.T) {
 			error: NewErrorValidator(
 				NewSliceLength[[]string, string](NewMinimum[int](2, false)),
 				[]string{"a"},
-				nil,
-				NewErrorValidator(NewMinimum[int](2, false), 1, nil, nil),
+				NewErrorValidator(NewMinimum[int](2, false), 1, nil),
 			),
 		},
 		{
@@ -63,7 +62,7 @@ func TestSliceLength(t *testing.T) {
 			validator:   NewSliceLength[[]string, string](NewMinimum[int](0, false)),
 			param:       1,
 			validatable: false,
-			error:       errors2.NewTypeFromValue([]string{}, 1, nil),
+			error:       errors2.NewTypeFromValue([]string{}, 1),
 		},
 	}
 
@@ -129,8 +128,7 @@ func TestSliceLengthSpecific(t *testing.T) {
 			error: NewErrorValidator(
 				NewSliceLength[SliceOfString, string](NewMinimum[int](2, false)),
 				SliceOfString{"a"},
-				nil,
-				NewErrorValidator(NewMinimum[int](2, false), 1, nil, nil),
+				NewErrorValidator(NewMinimum[int](2, false), 1, nil),
 			),
 		},
 		{
@@ -145,7 +143,7 @@ func TestSliceLengthSpecific(t *testing.T) {
 			validator:   NewSliceLength[SliceOfString, string](NewMinimum[int](0, false)),
 			param:       1,
 			validatable: false,
-			error:       errors2.NewTypeFromValue(SliceOfString{}, 1, nil),
+			error:       errors2.NewTypeFromValue(SliceOfString{}, 1),
 		},
 	}
 

@@ -38,7 +38,7 @@ func TestSliceItem(t *testing.T) {
 			param:       []string{"hello", ""},
 			validatable: true,
 			error: errors.Map{
-				"1": NewErrorValidator(notEmpty, "", nil, nil),
+				"1": NewErrorValidator(notEmpty, "", nil),
 			},
 		},
 		{
@@ -47,8 +47,8 @@ func TestSliceItem(t *testing.T) {
 			param:       []string{"", ""},
 			validatable: true,
 			error: errors.Map{
-				"0": NewErrorValidator(notEmpty, "", nil, nil),
-				"1": NewErrorValidator(notEmpty, "", nil, nil),
+				"0": NewErrorValidator(notEmpty, "", nil),
+				"1": NewErrorValidator(notEmpty, "", nil),
 			},
 		},
 	}

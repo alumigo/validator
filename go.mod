@@ -23,13 +23,20 @@ replace (
 )
 
 require (
+	github.com/alumigo/container v0.0.0-00010101000000-000000000000
+	github.com/alumigo/conversion v0.0.0-00010101000000-000000000000
 	github.com/alumigo/errors v0.0.0-00010101000000-000000000000
+	github.com/alumigo/function v0.0.0-00010101000000-000000000000
 	github.com/alumigo/i18n v1.0.0
 	github.com/alumigo/number v1.0.0
-	github.com/gookit/goutil v0.8.1
+	github.com/alumigo/strings v0.0.0-00010101000000-000000000000
+	github.com/gookit/goutil v0.8.3
 	github.com/samber/lo v1.53.0
 	github.com/stretchr/testify v1.12.1
-	golang.org/x/text v0.42.0
+	golang.org/x/text v0.43.0
 )
 
-require go.yaml.in/yaml/v3 v3.0.5 // indirect
+require (
+	github.com/alumigo/types v0.0.0-00010101000000-000000000000 // indirect
+	go.yaml.in/yaml/v3 v3.0.5 // indirect
+)

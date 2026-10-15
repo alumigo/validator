@@ -34,7 +34,7 @@ func (this *MapLength[M, K, V]) ValidateT(data M) (err error) {
 	return NewErrorValidator(
 		this,
 		data,
-		nil,
+
 		err,
 	)
 

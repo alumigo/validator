@@ -32,8 +32,7 @@ func TestType(t *testing.T) {
 			error: NewErrorValidator(
 				NewType[any, *myImpl](),
 				"not a myImpl",
-				nil,
-				errors.NewTypeFromValue((*myImpl)(nil), "not a myImpl", nil),
+				errors.NewTypeFromValue((*myImpl)(nil), "not a myImpl"),
 			),
 		},
 	}

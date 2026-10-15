@@ -33,8 +33,8 @@ func TestMapLength(t *testing.T) {
 			error: NewErrorValidator(
 				NewMapLength[map[string]int, string, int](NewMinimum[int](2, false)),
 				map[string]int{"a": 1},
-				nil,
-				NewErrorValidator(NewMinimum[int](2, false), 1, nil, nil),
+
+				NewErrorValidator(NewMinimum[int](2, false), 1, nil),
 			),
 		},
 		{

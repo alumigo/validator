@@ -31,13 +31,13 @@ func TestBoolean(t *testing.T) {
 			name:      "fail true",
 			validator: NewBoolean(true),
 			param:     false,
-			error:     NewErrorValidator(NewBoolean(true), false, nil, nil),
+			error:     NewErrorValidator(NewBoolean(true), false, nil),
 		},
 		{
 			name:      "fail false",
 			validator: NewBoolean(false),
 			param:     true,
-			error:     NewErrorValidator(NewBoolean(false), true, nil, nil),
+			error:     NewErrorValidator(NewBoolean(false), true, nil),
 		},
 	}
 

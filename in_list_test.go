@@ -30,13 +30,13 @@ func TestInList(t *testing.T) {
 			name:      "fail - value not in list",
 			validator: NewInList([]string{"a", "b", "c"}),
 			param:     "d",
-			error:     NewErrorValidator(NewInList([]string{"a", "b", "c"}), "d", nil, nil),
+			error:     NewErrorValidator(NewInList([]string{"a", "b", "c"}), "d", nil),
 		},
 		{
 			name:      "fail - empty list",
 			validator: NewInList([]string{}),
 			param:     "a",
-			error:     NewErrorValidator(NewInList([]string{}), "a", nil, nil),
+			error:     NewErrorValidator(NewInList([]string{}), "a", nil),
 		},
 	}
 

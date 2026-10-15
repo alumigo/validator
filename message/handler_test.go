@@ -1,17 +1,19 @@
-package error_handler
+package message
 
 import (
 	"testing"
-	template2 "text/template"
 
 	"github.com/alumigo/errors"
-	"github.com/alumigo/i18n/translatable"
+	"github.com/alumigo/errors/message"
+	"github.com/alumigo/function"
 	"github.com/alumigo/validator"
-	"github.com/alumigo/validator/i18n/template"
-	translatable2 "github.com/alumigo/validator/i18n/translatable"
 	"github.com/stretchr/testify/assert"
 	"golang.org/x/text/language"
 )
+
+func TestValidatorCompatibility(t *testing.T) {
+
+}
 
 func TestHandler(t *testing.T) {
 
@@ -29,8 +31,7 @@ func TestHandler(t *testing.T) {
 		resultSerialize any
 	}{
 		{
-			name: "boolean",
-
+			name:            "boolean",
 			error:           validator.NewBoolean(true).ValidateT(false),
 			result:          "must a boolean true",
 			resultSerialize: "must a boolean true",
@@ -251,36 +252,41 @@ func TestHandler(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
+			//
+			//tmpl := template2.New("")
+			//
+			//templatez := translatable.NewTemplate[any](tmpl)
+			//Types, err := translatable.NewTypeTemplateEn()
+			//_ = templatez
+			//_ = err
+			//Values, err := translatable.NewValueTemplateEn(Types.Translate)
+			//
+			//enTmpl, err := template.NewEn(
+			//	tmpl,
+			//	Types.Translate,
+			//	Values.Translate,
+			//	//templatez.Translate,
+			//	//nil,
+			//)
+			//
+			//assert.Nil(t, err)
+			//
+			//tMap := translatable.NewMap[translatable.TranslatableT[translatable2.ValidatorParam]](map[language.Tag]translatable.TranslatableT[translatable2.ValidatorParam]{
+			//	language.English: translatable2.NewValidator(enTmpl),
+			//}, translatable2.NewValidator(enTmpl), nil)
+			//
+			//h := message.Handlers{
+			//	/*handler.NewToAny(*/ NewValidator(tMap), /*)*/
+			//	/*handler.NewToAny(*/ message.NewMap(), /*)*/
+			//	/*handler.NewToAny(*/ message.NewErrors(), /*)*/
+			//}
 
-			tmpl := template2.New("")
+			messages := message.Messages{}
 
-			templatez := translatable.NewTemplate[any](tmpl)
-			Types, err := translatable.NewTypeTemplateEn()
-			_ = templatez
+			messages = append(messages, function.ReturnOrPanic(NewValidatorDefault(&messages, language.English)))
+
+			res, ok, err := messages.Message(tc.error, tc.paramLang)
 			_ = err
-			Values, err := translatable.NewValueTemplateEn(Types.Translate)
-
-			enTmpl, err := template.NewEn(
-				tmpl,
-				Types.Translate,
-				Values.Translate,
-				//templatez.Translate,
-				//nil,
-			)
-
-			assert.Nil(t, err)
-
-			tMap := translatable.NewMap[translatable.TranslatableT[translatable2.ValidatorParam]](map[language.Tag]translatable.TranslatableT[translatable2.ValidatorParam]{
-				language.English: translatable2.NewValidator(enTmpl),
-			}, translatable2.NewValidator(enTmpl), nil)
-
-			h := message.Handlers{
-				/*handler.NewToAny(*/ NewValidator(tMap), /*)*/
-				/*handler.NewToAny(*/ message.NewMap(), /*)*/
-				/*handler.NewToAny(*/ message.NewErrors(), /*)*/
-			}
-
-			res, ok := h.Handle(tc.error, tc.paramLang, nil)
 			assert.Equal(t, ok, true)
 			assert.Equal(t, tc.result, res)
 			//assert.Equal(t, tc.resultError, err)

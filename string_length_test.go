@@ -39,8 +39,7 @@ func TestStringLength(t *testing.T) {
 				NewStringsLength(
 					NewMinimum[int](3, false)),
 				"ab",
-				nil,
-				NewErrorValidator(NewMinimum[int](3, false), 2, nil, nil),
+				NewErrorValidator(NewMinimum[int](3, false), 2, nil),
 			),
 		},
 		{
@@ -66,8 +65,7 @@ func TestStringLength(t *testing.T) {
 				NewStringsLength(
 					NewMaximum[int](5, false)),
 				"toolong",
-				nil,
-				NewErrorValidator(NewMaximum[int](5, false), 7, nil, nil),
+				NewErrorValidator(NewMaximum[int](5, false), 7, nil),
 			),
 		},
 		{
@@ -75,7 +73,7 @@ func TestStringLength(t *testing.T) {
 			validator:   NewStringsLength(NewMaximum[int](5, false)),
 			param:       1,
 			validatable: false,
-			error:       errors2.NewTypeFromValue("", 1, nil),
+			error:       errors2.NewTypeFromValue("", 1),
 		},
 	}
 

@@ -24,7 +24,7 @@ func TestNotEmpty(t *testing.T) {
 			name:      "fail - empty string",
 			validator: NewNotEmpty[string](),
 			param:     "",
-			error:     NewErrorValidator(NewNotEmpty[string](), "", nil, nil),
+			error:     NewErrorValidator(NewNotEmpty[string](), "", nil),
 		},
 	}
 
@@ -54,7 +54,7 @@ func TestNotEmptyInt(t *testing.T) {
 			name:      "fail - zero int",
 			validator: NewNotEmpty[int](),
 			param:     0,
-			error:     NewErrorValidator(NewNotEmpty[int](), 0, nil, nil),
+			error:     NewErrorValidator(NewNotEmpty[int](), 0, nil),
 		},
 	}
 

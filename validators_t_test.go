@@ -27,7 +27,7 @@ func TestValidatorsT(t *testing.T) {
 			name:  "fail - one validator fails",
 			vt:    ValidatorsT[string]{v1},
 			param: "",
-			error: aerrors.Errors{NewErrorValidator(v1, "", nil, nil)},
+			error: aerrors.Errors{NewErrorValidator(v1, "", nil)},
 		},
 		{
 			name:  "success - empty ValidatorsT returns nil",
@@ -40,8 +40,8 @@ func TestValidatorsT(t *testing.T) {
 			vt:    ValidatorsT[string]{v1, v1},
 			param: "",
 			error: aerrors.Errors{
-				NewErrorValidator(v1, "", nil, nil),
-				NewErrorValidator(v1, "", nil, nil),
+				NewErrorValidator(v1, "", nil),
+				NewErrorValidator(v1, "", nil),
 			},
 		},
 	}
@@ -115,7 +115,7 @@ func TestValidatorsTValidate(t *testing.T) {
 		{
 			name:  "fail - empty string",
 			param: "",
-			error: aerrors.Errors{NewErrorValidator(v1, "", nil, nil)},
+			error: aerrors.Errors{NewErrorValidator(v1, "", nil)},
 		},
 	}
 

@@ -47,7 +47,6 @@ func (receiver *Minimum[Type]) ValidateT(value Type) error {
 		receiver,
 		value,
 		nil,
-		nil,
 	)
 
 }

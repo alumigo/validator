@@ -36,7 +36,7 @@ func (receiver *SliceLength[S, E]) ValidateT(data S) (err error) {
 	return NewErrorValidator(
 		receiver,
 		data,
-		nil,
+
 		err,
 	)
 }

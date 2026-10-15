@@ -41,7 +41,7 @@ func (receiver *InList[Type]) ValidateT(data Type) error {
 	return NewErrorValidator(
 		receiver,
 		data,
-		nil,
+
 		nil,
 	)
 

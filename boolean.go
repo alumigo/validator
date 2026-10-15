@@ -34,7 +34,6 @@ func (receiver *Boolean) ValidateT(data bool) error {
 		receiver,
 		data,
 		nil,
-		nil,
 	)
 
 }

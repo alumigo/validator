@@ -32,7 +32,6 @@ func (receiver *NotEmpty[Type]) ValidateT(data Type) error {
 		receiver,
 		data,
 		nil,
-		nil,
 	)
 
 }

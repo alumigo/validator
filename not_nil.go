@@ -58,7 +58,6 @@ func (receiver *NotNil[Type]) ValidateT(data *Type) error {
 			receiver,
 			data,
 			nil,
-			nil,
 		)
 	}
 

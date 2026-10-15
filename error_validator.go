@@ -4,31 +4,29 @@ import (
 	errors "github.com/alumigo/errors"
 )
 
-type ErrorValidator struct {
+type ErrorValidator[V Validator] struct {
 	errors.PreviousError
 	Value     any
-	Expect    any
-	Validator ErrorNamed
+	Validator V
 }
 
-func NewErrorValidator(
-	validator ErrorNamed,
+func NewErrorValidator[V Validator](
+	validator V,
 	value any,
-	expect any,
 	previous error,
 ) error {
 
-	result := &ErrorValidator{
+	result := &ErrorValidator[V]{
 		Validator: validator,
 		Value:     value,
-		Expect:    expect,
 		Previous:  previous,
 	}
 
 	return result
 }
 
-func (receiver *ErrorValidator) Error() string {
+func (receiver *ErrorValidator[V]) Error() string {
 
-	return receiver.Validator.Name()
+	// TODO
+	return "receiver.Validator.Name()"
 }

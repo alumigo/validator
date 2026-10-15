@@ -34,7 +34,7 @@ func TestMapKey(t *testing.T) {
 			validator: NewMapKey[map[string]int, string, int](notEmpty),
 			param:     map[string]int{"a": 1, "": 2},
 			error: errors.Map{
-				"": NewErrorValidator(notEmpty, "", nil, nil),
+				"": NewErrorValidator(notEmpty, "", nil),
 			},
 		},
 	}

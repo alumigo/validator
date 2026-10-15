@@ -48,7 +48,6 @@ func (receiver *Maximum[Type]) ValidateT(value Type) error {
 		receiver,
 		value,
 		nil,
-		nil,
 	)
 
 }

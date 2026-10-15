@@ -36,7 +36,6 @@ func (receiver *NotInList[Type]) ValidateT(data Type) error {
 		receiver,
 		data,
 		nil,
-		nil,
 	)
 
 }

@@ -36,8 +36,7 @@ func TestFileHeaderLength(t *testing.T) {
 			error: NewErrorValidator(
 				NewFileHeaderLength(minValidator),
 				nil,
-				nil,
-				NewErrorValidator(minValidator, int64(0), nil, nil),
+				NewErrorValidator(minValidator, int64(0), nil),
 			),
 		},
 	}

@@ -1,27 +1,26 @@
-
+{{- /*gotype: github.com/alumigo/validator.ErrorValidator*/ -}}
 
 {{define "NotEmpty" -}}
     must not empty
 {{- end}}
-
 
 {{define "Maximum"}}
     {{- "must lower " -}}
     {{if not .Error.Validator.Exclusive}}
         {{- "or equal " -}}
     {{end}}
-    {{- "than"}} {{ .Error.Validator.Maximum -}} {{- "" -}}
+    {{- "than"}} {{ .Error.Validator.Maximum -}}
+    {{- "" -}}
 {{end}}
-
 
 {{define "Minimum"}}
-	{{- "must greater " -}}
-	{{if not .Error.Validator.Exclusive}}
-		{{- "or equal " -}}
-	{{end}}
-	{{- "than"}} {{ .Error.Validator.Minimum -}} {{- "" -}}
+    {{- "must greater " -}}
+    {{if not .Error.Validator.Exclusive}}
+        {{- "or equal " -}}
+    {{end}}
+    {{- "than"}} {{ .Error.Validator.Minimum -}}
+    {{- "" -}}
 {{end}}
-
 
 {{define "InList" -}}
     must one of {{join .Error.Validator.List ", " -}}
@@ -39,18 +38,36 @@
      must a {{type .Get -}}
 {{end}}
 
+{{define "Type"}}
+    must a {{type .Get}}
+{{end}}
+
+{{define "MapItem" -}}
+    map item is invalid
+{{- end}}
+
+{{define "MapKey" -}}
+    map key is invalid
+{{- end}}
+
+{{define "MapLength" -}}
+    map length is invalid
+{{- end}}
+
+{{define "NotNil" -}}
+    must not nil
+{{- end}}
+
 {{define "SliceItem" -}}
     list item is invalid
 {{- end}}
 
 {{define "SliceLength"}}
-{{- /*gotype: github.com/alumigo/validator/translatable.ValidatorParam*/ -}}
-    list length is invalid, {{ call .Translate .Error.Previous -}}
+    list length is invalid
 {{end}}
 
 {{define "StringLength"}}
-{{- /*gotype: github.com/alumigo/validator/translatable.ValidatorParam*/ -}}
-    length is invalid, {{ call .Translate .Error.Previous -}}
+    length is invalid
 {{end}}
 
 {{define "FileHeaderLength"}}
@@ -68,4 +85,3 @@
 {{define "error"}}
     {{.Error}}
 {{end}}
-

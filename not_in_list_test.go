@@ -34,14 +34,14 @@ func TestNotInList(t *testing.T) {
 			validator:   NewNotInList([]string{"a", "b", "c"}),
 			param:       "d",
 			validatable: true,
-			error:       NewErrorValidator(NewNotInList([]string{"a", "b", "c"}), "d", nil, nil),
+			error:       NewErrorValidator(NewNotInList([]string{"a", "b", "c"}), "d", nil),
 		},
 		{
 			name:        "fail - empty list",
 			validator:   NewNotInList([]string{}),
 			param:       "x",
 			validatable: true,
-			error:       NewErrorValidator(NewNotInList([]string{}), "x", nil, nil),
+			error:       NewErrorValidator(NewNotInList([]string{}), "x", nil),
 		},
 	}
 

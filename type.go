@@ -36,7 +36,6 @@ func (receiver *Type[GeneralType, SpecificType]) ValidateT(data GeneralType) err
 	return NewErrorValidator(
 		receiver,
 		data,
-		nil,
 		errors.NewTypeFromValue(specific, data),
 	)
 

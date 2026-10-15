@@ -28,7 +28,7 @@ func TestValidators(t *testing.T) {
 			name:  "fail - matching validator fails",
 			vs:    Validators{v1},
 			param: "",
-			error: aerrors.Errors{NewErrorValidator(v1, "", nil, nil)},
+			error: aerrors.Errors{NewErrorValidator(v1, "", nil)},
 		},
 		{
 			name:  "success - non-matching type is skipped",

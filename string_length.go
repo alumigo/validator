@@ -37,7 +37,7 @@ func (receiver *StringLength) ValidateT(data string) (err error) {
 	return NewErrorValidator(
 		receiver,
 		data,
-		nil,
+
 		err,
 	)
 

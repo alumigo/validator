@@ -34,7 +34,7 @@ func TestMapItem(t *testing.T) {
 			validator: NewMapItem[map[string]string, string, string](notEmpty),
 			param:     map[string]string{"a": "hello", "b": ""},
 			error: errors.Map{
-				"b": NewErrorValidator(notEmpty, "", nil, nil),
+				"b": NewErrorValidator(notEmpty, "", nil),
 			},
 		},
 		{
@@ -42,8 +42,8 @@ func TestMapItem(t *testing.T) {
 			validator: NewMapItem[map[string]string, string, string](notEmpty),
 			param:     map[string]string{"a": "", "b": ""},
 			error: errors.Map{
-				"a": NewErrorValidator(notEmpty, "", nil, nil),
-				"b": NewErrorValidator(notEmpty, "", nil, nil),
+				"a": NewErrorValidator(notEmpty, "", nil),
+				"b": NewErrorValidator(notEmpty, "", nil),
 			},
 		},
 	}

@@ -29,7 +29,7 @@ func TestNotNil(t *testing.T) {
 			validator:   NewNotNil[string](),
 			param:       nil,
 			validatable: true,
-			error:       NewErrorValidator(NewNotNil[string](), (*string)(nil), nil, nil),
+			error:       NewErrorValidator(NewNotNil[string](), (*string)(nil), nil),
 		},
 		{
 			name: "success - non-nil pointer with validation",
@@ -51,8 +51,8 @@ func TestNotNil(t *testing.T) {
 				NewStringsLength(
 					NewMinimum[int](3, false)),
 				"ab",
-				nil,
-				NewErrorValidator(NewMinimum[int](3, false), 2, nil, nil),
+
+				NewErrorValidator(NewMinimum[int](3, false), 2, nil),
 			),
 		},
 		{
@@ -68,7 +68,6 @@ func TestNotNil(t *testing.T) {
 				),
 				(*string)(nil),
 				nil,
-				nil,
 			),
 		},
 		{
@@ -76,7 +75,7 @@ func TestNotNil(t *testing.T) {
 			validator:   NewNotNil[string](),
 			param:       1,
 			validatable: false,
-			error:       errors2.NewTypeFromValue((*string)(nil), 1, nil),
+			error:       errors2.NewTypeFromValue((*string)(nil), 1),
 		},
 	}
 
