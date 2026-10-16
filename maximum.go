@@ -4,6 +4,8 @@ import (
 	"github.com/alumigo/number"
 )
 
+const MaximumName = "Maximum"
+
 type Maximum[Type number.Number] struct {
 	Maximum   Type
 	Exclusive bool
@@ -13,6 +15,16 @@ type Maximum[Type number.Number] struct {
 	ComposeValidate[Type]
 }
 
+// NewMaximum
+// returns a validator that checks whether a number does not exceed
+// the given maximum.
+//
+// maximum: maximum number
+//
+// exclusive: exclusive flag
+// example, with maximum = 10:
+//   - exclusive = true: 9 is valid, 10 is invalid
+//   - exclusive = false: 10 is valid, 11 is invalid
 func NewMaximum[Type number.Number](
 	maximum Type,
 	exclusive bool,
@@ -31,7 +43,7 @@ func NewMaximum[Type number.Number](
 
 func (receiver *Maximum[Type]) Name() string {
 
-	return "Maximum"
+	return MaximumName
 }
 
 func (receiver *Maximum[Type]) ValidateT(value Type) error {

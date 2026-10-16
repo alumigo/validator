@@ -6,6 +6,10 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func TestNotInListProperty(t *testing.T) {
+	assert.Equal(t, "NotInList", NewNotInList([]string{}).Name())
+}
+
 func TestNotInList(t *testing.T) {
 
 	tests := []struct {
@@ -18,30 +22,30 @@ func TestNotInList(t *testing.T) {
 		{
 			name:        "success - value found in list",
 			validator:   NewNotInList([]string{"a", "b", "c"}),
-			param:       "a",
+			param:       "d",
 			validatable: true,
 			error:       nil,
 		},
 		{
 			name:        "success - last value found in list",
 			validator:   NewNotInList([]string{"a", "b", "c"}),
-			param:       "c",
+			param:       "d",
 			validatable: true,
 			error:       nil,
 		},
 		{
 			name:        "fail - value not found in list",
 			validator:   NewNotInList([]string{"a", "b", "c"}),
-			param:       "d",
+			param:       "a",
 			validatable: true,
-			error:       NewErrorValidator(NewNotInList([]string{"a", "b", "c"}), "d", nil),
+			error:       NewErrorValidator(NewNotInList([]string{"a", "b", "c"}), "a", nil),
 		},
 		{
 			name:        "fail - empty list",
 			validator:   NewNotInList([]string{}),
 			param:       "x",
 			validatable: true,
-			error:       NewErrorValidator(NewNotInList([]string{}), "x", nil),
+			error:       nil,
 		},
 	}
 
@@ -66,8 +70,4 @@ func TestNotInList(t *testing.T) {
 			}
 		})
 	}
-}
-
-func TestNotInListProperty(t *testing.T) {
-	assert.Equal(t, "NotInList", NewNotInList([]string{}).Name())
 }

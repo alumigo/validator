@@ -4,6 +4,8 @@ import (
 	"slices"
 )
 
+const InListName = "InList"
+
 type InList[Type comparable] struct {
 	List []Type
 
@@ -25,14 +27,14 @@ func NewInList[Type comparable](list []Type) *InList[Type] {
 }
 
 func (receiver *InList[Type]) Name() string {
-	return "InList"
+	return InListName
 }
 
 func (receiver *InList[Type]) ValidateT(data Type) error {
 
-	for _, list := range receiver.List {
+	for i := range receiver.List {
 
-		if list == data {
+		if receiver.List[i] == data {
 
 			return nil
 		}

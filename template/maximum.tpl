@@ -1,7 +1,9 @@
+{{- /*gotype: github.com/alumigo/validator.Error*/ -}}
 {{define "en" -}}
 	{{- "must lower " -}}
-	{{if not .Error.Validator.Exclusive}}
-		{{- "or equal " -}}
-	{{end}}
-	{{- "than"}} {{ .Error.Validator.Maximum -}}
+	{{- if not .Validator.Exclusive -}}
+		{{"or equal "}}
+	{{- end -}}
+	{{- "than " -}} '{{ value .Validator.Maximum }}'
+	{{- ", actual " -}} '{{ value .Value }}'.
 {{- end}}

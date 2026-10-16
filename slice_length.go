@@ -1,9 +1,7 @@
 package validator
 
-type SliceLengthErrorCode string
-
 type SliceLength[S ~[]E, E any] struct {
-	Length ValidatorT[int]
+	*ComposeLength[*SliceLength[S, E], S, any, E]
 
 	ComposeSliceValidatable[S, E]
 	ComposeTargetT[S]
@@ -11,32 +9,9 @@ type SliceLength[S ~[]E, E any] struct {
 
 func NewSliceLength[S ~[]E, E any](validator ValidatorT[int]) *SliceLength[S, E] {
 
-	result := &SliceLength[S, E]{
-		Length: validator,
-	}
+	result := &SliceLength[S, E]{}
 
-	result.ComposeValidatorT = result
-
+	result.ComposeSliceValidatable.ComposeValidatorT = result
+	result.ComposeLength = NewComposeLength[*SliceLength[S, E], S, any, E](result, validator)
 	return result
-}
-
-func (receiver *SliceLength[S, E]) Name() string {
-
-	return "SliceLength"
-}
-
-func (receiver *SliceLength[S, E]) ValidateT(data S) (err error) {
-
-	err = receiver.Length.ValidateT(len(data))
-	if err == nil {
-
-		return nil
-	}
-
-	return NewErrorValidator(
-		receiver,
-		data,
-
-		err,
-	)
 }

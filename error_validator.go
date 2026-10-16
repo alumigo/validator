@@ -1,13 +1,15 @@
 package validator
 
 import (
+	"fmt"
+
 	errors "github.com/alumigo/errors"
 )
 
 type ErrorValidator[V Validator] struct {
 	errors.PreviousError
-	Value     any
-	Validator V
+	value     any
+	validator V
 }
 
 func NewErrorValidator[V Validator](
@@ -17,8 +19,8 @@ func NewErrorValidator[V Validator](
 ) error {
 
 	result := &ErrorValidator[V]{
-		Validator: validator,
-		Value:     value,
+		validator: validator,
+		value:     value,
 		Previous:  previous,
 	}
 
@@ -27,6 +29,15 @@ func NewErrorValidator[V Validator](
 
 func (receiver *ErrorValidator[V]) Error() string {
 
-	// TODO
-	return "receiver.Validator.Name()"
+	return fmt.Sprintf("Validator error: %T, %v", receiver.validator, receiver.Previous)
+}
+
+func (receiver *ErrorValidator[V]) Validator() Validator {
+
+	return receiver.validator
+}
+
+func (receiver *ErrorValidator[V]) Value() any {
+
+	return receiver.value
 }

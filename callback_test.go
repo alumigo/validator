@@ -7,6 +7,11 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func TestCallbackProperty(t *testing.T) {
+	v := NewCallback[string](func(s string) error { return nil })
+	assert.Equal(t, "Callback", v.Name())
+}
+
 func TestCallback(t *testing.T) {
 
 	errSentinel := errors.New("callback error")
@@ -19,13 +24,13 @@ func TestCallback(t *testing.T) {
 	}{
 		{
 			name:      "success",
-			validator: NewCallback[string]("MyCallback", func(s string) error { return nil }),
+			validator: NewCallback[string](func(s string) error { return nil }),
 			param:     "hello",
 			error:     nil,
 		},
 		{
 			name:      "fail",
-			validator: NewCallback[string]("MyCallback", func(s string) error { return errSentinel }),
+			validator: NewCallback[string](func(s string) error { return errSentinel }),
 			param:     "hello",
 			error:     errSentinel,
 		},
@@ -37,9 +42,4 @@ func TestCallback(t *testing.T) {
 			assert.Equal(t, tc.error, err)
 		})
 	}
-}
-
-func TestCallbackProperty(t *testing.T) {
-	v := NewCallback[string]("MyCallback", func(s string) error { return nil })
-	assert.Equal(t, "MyCallback", v.Name())
 }

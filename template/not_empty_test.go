@@ -1,0 +1,30 @@
+package template
+
+import (
+	"testing"
+
+	"github.com/alumigo/i18n/container"
+	"github.com/alumigo/validator"
+	"github.com/stretchr/testify/assert"
+	"golang.org/x/text/language"
+)
+
+func TestNotEmpty(t *testing.T) {
+
+	tpl, err := NewNotEmpty(nil)
+	assert.NoError(t, err)
+
+	mapped, err := container.NewMapLanguageFromTemplateKey[validator.Error](tpl, language.English, false, nil)
+	assert.NoError(t, err)
+
+	for lang, v := range mapped.IterateT {
+
+		result, ok, err := v.Convert(
+			validator.NewNotEmpty[string]().ValidateT(""),
+		)
+		assert.NoError(t, err, lang)
+		assert.True(t, ok, lang)
+		assert.NotEmpty(t, result, lang)
+	}
+
+}

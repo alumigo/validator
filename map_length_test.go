@@ -55,5 +55,5 @@ func TestMapLength(t *testing.T) {
 
 func TestMapLengthProperty(t *testing.T) {
 	v := NewMapLength[map[string]int, string, int](NewMinimum[int](0, false))
-	assert.Equal(t, "MapLength", v.Name())
+	assert.Equal(t, "Length", v.Name())
 }

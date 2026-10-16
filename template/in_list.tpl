@@ -1,5 +1,5 @@
-{{- /*gotype: github.com/alumigo/validator.ErrorValidator[github.com/alumigo/validator.InList]*/ -}}
+{{- /*gotype: github.com/alumigo/validator.Error*/ -}}
 
 {{define "en" -}}
-	must one of {{join .Error.Validator.List ", "}}
+	must one of {{join .Validator.List ", "}}
 {{- end}}

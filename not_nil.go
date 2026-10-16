@@ -1,5 +1,7 @@
 package validator
 
+const NotNilName = "NotNil"
+
 type NotNil[Type any] struct {
 	Value ValidatorT[Type]
 
@@ -26,7 +28,7 @@ func NewNotNilWithValue[Type any](value ValidatorT[Type]) *NotNil[Type] {
 }
 
 func (receiver *NotNil[Type]) Name() string {
-	return "NotNil"
+	return NotNilName
 }
 
 func (receiver *NotNil[Type]) Validatable(value any) bool {

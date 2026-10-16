@@ -7,6 +7,11 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func TestSliceLengthProperty(t *testing.T) {
+	v := NewSliceLength[[]string, string](NewMinimum[int](0, false))
+	assert.Equal(t, "Length", v.Name())
+}
+
 func TestSliceLength(t *testing.T) {
 
 	type SliceOfString []string
@@ -81,8 +86,8 @@ func TestSliceLength(t *testing.T) {
 
 			param, ok := tc.param.([]string)
 			if ok {
-				err := tc.validator.ValidateT(param)
-				assert.Equal(t, tc.error, err)
+				err2 := tc.validator.ValidateT(param)
+				assert.Equal(t, tc.error, err2)
 			}
 		})
 	}
@@ -167,9 +172,4 @@ func TestSliceLengthSpecific(t *testing.T) {
 			}
 		})
 	}
-}
-
-func TestSliceLengthProperty(t *testing.T) {
-	v := NewSliceLength[[]string, string](NewMinimum[int](0, false))
-	assert.Equal(t, "SliceLength", v.Name())
 }

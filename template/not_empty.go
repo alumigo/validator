@@ -8,16 +8,13 @@ import (
 
 func NewNotEmpty(
 	tmpl template2.Template,
-	valueCallback func(v any) (string, error),
 ) (template2.Template, error) {
 
 	if tmpl == nil {
 		tmpl = template2.NewText(template.New("validator:notEmpty"))
 	}
 
-	tmpl.Funcs(template.FuncMap{
-		"value": valueCallback,
-	})
+	tmpl.Funcs(template.FuncMap{})
 
 	return tmpl.Parse(NotEmpty)
 }

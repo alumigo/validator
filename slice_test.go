@@ -7,6 +7,11 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func TestSliceItemProperty(t *testing.T) {
+	v := NewSlice[[]string, string](NewNotEmpty[string]())
+	assert.Equal(t, "Slice", v.Name())
+}
+
 func TestSliceItem(t *testing.T) {
 
 	notEmpty := NewNotEmpty[string]()
@@ -20,21 +25,21 @@ func TestSliceItem(t *testing.T) {
 	}{
 		{
 			name:        "success - all items valid",
-			validator:   NewSliceItem[[]string, string](notEmpty),
+			validator:   NewSlice[[]string, string](notEmpty),
 			param:       []string{"hello", "world"},
 			validatable: true,
 			error:       nil,
 		},
 		{
 			name:        "success - empty slice",
-			validator:   NewSliceItem[[]string, string](notEmpty),
+			validator:   NewSlice[[]string, string](notEmpty),
 			param:       []string{},
 			validatable: true,
 			error:       nil,
 		},
 		{
 			name:        "fail - one item invalid",
-			validator:   NewSliceItem[[]string, string](notEmpty),
+			validator:   NewSlice[[]string, string](notEmpty),
 			param:       []string{"hello", ""},
 			validatable: true,
 			error: errors.Map{
@@ -43,7 +48,7 @@ func TestSliceItem(t *testing.T) {
 		},
 		{
 			name:        "fail - all items invalid",
-			validator:   NewSliceItem[[]string, string](notEmpty),
+			validator:   NewSlice[[]string, string](notEmpty),
 			param:       []string{"", ""},
 			validatable: true,
 			error: errors.Map{
@@ -73,9 +78,4 @@ func TestSliceItem(t *testing.T) {
 			}
 		})
 	}
-}
-
-func TestSliceItemProperty(t *testing.T) {
-	v := NewSliceItem[[]string, string](NewNotEmpty[string]())
-	assert.Equal(t, "SliceItem", v.Name())
 }

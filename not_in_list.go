@@ -1,5 +1,7 @@
 package validator
 
+const NotInListName = "NotInList"
+
 type NotInList[Type comparable] struct {
 	List []Type
 
@@ -20,22 +22,20 @@ func NewNotInList[Type comparable](list []Type) *NotInList[Type] {
 	return result
 }
 
-func (receiver *NotInList[Type]) Name() string {
-	return "NotInList"
+func (this *NotInList[Type]) Name() string {
+	return NotInListName
 }
 
-func (receiver *NotInList[Type]) ValidateT(data Type) error {
+func (this *NotInList[Type]) ValidateT(data Type) error {
 
-	for _, list := range receiver.List {
-		if list == data {
-			return nil
+	for i := range this.List {
+
+		if this.List[i] == data {
+
+			return NewErrorValidator(this, data, nil)
 		}
 	}
 
-	return NewErrorValidator(
-		receiver,
-		data,
-		nil,
-	)
+	return nil
 
 }

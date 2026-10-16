@@ -6,15 +6,17 @@ import (
 	"github.com/alumigo/errors"
 )
 
-type SliceItem[S ~[]Type, Type any] struct {
+const SliceName = "Slice"
+
+type Slice[S ~[]Type, Type any] struct {
 	Value ValidatorT[Type]
 	ComposeSliceValidatable[S, Type]
 	ComposeTargetT[S]
 }
 
-func NewSliceItem[S ~[]Type, Type any](validator ValidatorT[Type]) *SliceItem[S, Type] {
+func NewSlice[S ~[]Type, Type any](validator ValidatorT[Type]) *Slice[S, Type] {
 
-	result := &SliceItem[S, Type]{
+	result := &Slice[S, Type]{
 		Value: validator,
 	}
 
@@ -23,11 +25,11 @@ func NewSliceItem[S ~[]Type, Type any](validator ValidatorT[Type]) *SliceItem[S,
 	return result
 }
 
-func (receiver *SliceItem[S, Type]) Name() string {
-	return "SliceItem"
+func (receiver *Slice[S, Type]) Name() string {
+	return SliceName
 }
 
-func (receiver *SliceItem[S, Type]) ValidateT(data S) error {
+func (receiver *Slice[S, Type]) ValidateT(data S) error {
 
 	errs := make(errors.Map, len(data))
 

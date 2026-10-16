@@ -13,11 +13,12 @@ type Validator interface {
 	Validate(data any) error
 	Validatable(data any) bool
 	Target() any
+	Name() string
 }
 
-type Validatorz interface {
-	IsTarget(any2 any) bool
-}
+//type Validatorz interface {
+//	IsTarget(any2 any) bool
+//}
 
 type Assertable interface {
 	Assert() string

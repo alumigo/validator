@@ -1,5 +1,7 @@
 package validator
 
+const NotEmptyName = "NotEmpty"
+
 type NotEmpty[Type comparable] struct {
 	Empty Type
 
@@ -19,7 +21,7 @@ func NewNotEmpty[Type comparable]() *NotEmpty[Type] {
 }
 
 func (receiver *NotEmpty[Type]) Name() string {
-	return "NotEmpty"
+	return NotEmptyName
 }
 
 func (receiver *NotEmpty[Type]) ValidateT(data Type) error {

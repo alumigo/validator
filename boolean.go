@@ -1,5 +1,7 @@
 package validator
 
+const BooleanName = "Boolean"
+
 type Boolean struct {
 	Boolean bool
 	ComposeTargetT[bool]
@@ -20,7 +22,7 @@ func NewBoolean(boolean bool) *Boolean {
 }
 
 func (receiver *Boolean) Name() string {
-	return "Boolean"
+	return BooleanName
 }
 
 func (receiver *Boolean) ValidateT(data bool) error {

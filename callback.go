@@ -1,19 +1,19 @@
 package validator
 
+const CallbackName = "Callback"
+
 type Callback[T any] struct {
 	callback func(T) error
-	name     string
 
 	ComposeTargetT[T]
 	ComposeValidatable[T]
 	ComposeValidate[T]
 }
 
-func NewCallback[T any](name string, callback func(T) error) *Callback[T] {
+func NewCallback[T any](callback func(T) error) *Callback[T] {
 
 	result := &Callback[T]{
 		callback: callback,
-		name:     name,
 	}
 
 	result.ComposeValidatable.ComposeValidatorT = result
@@ -23,7 +23,8 @@ func NewCallback[T any](name string, callback func(T) error) *Callback[T] {
 }
 
 func (this *Callback[T]) Name() string {
-	return this.name
+
+	return CallbackName
 }
 
 func (this *Callback[T]) ValidateT(data T) error {

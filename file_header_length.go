@@ -4,6 +4,8 @@ import (
 	"mime/multipart"
 )
 
+const FileHeaderLengthName = "FileHeaderLength"
+
 type FileHeaderLength struct {
 	Length ValidatorT[int64]
 
@@ -25,7 +27,7 @@ func NewFileHeaderLength(validator ValidatorT[int64]) *FileHeaderLength {
 }
 
 func (receiver *FileHeaderLength) Name() string {
-	return "FileHeaderLength"
+	return FileHeaderLengthName
 }
 
 func (receiver *FileHeaderLength) ValidateT(data *multipart.FileHeader) (err error) {

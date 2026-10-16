@@ -4,6 +4,8 @@ import (
 	"github.com/alumigo/errors"
 )
 
+const TypeName = "Type"
+
 type Type[GeneralType any, SpecificType any] struct {
 	ComposeTargetT[GeneralType]
 	ComposeValidatable[GeneralType]
@@ -21,7 +23,7 @@ func NewType[GeneralType any, SpecificType any]() *Type[GeneralType, SpecificTyp
 }
 
 func (receiver *Type[GeneralType, SpecificType]) Name() string {
-	return "Type"
+	return TypeName
 }
 
 func (receiver *Type[GeneralType, SpecificType]) ValidateT(data GeneralType) error {

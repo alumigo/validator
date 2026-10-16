@@ -1,6 +1,7 @@
 package template
 
 import (
+	"strings"
 	"text/template"
 
 	template2 "github.com/alumigo/strings/template"
@@ -8,7 +9,6 @@ import (
 
 func NewNotInList(
 	tmpl template2.Template,
-	valueCallback func(v any) (string, error),
 ) (template2.Template, error) {
 
 	if tmpl == nil {
@@ -16,7 +16,7 @@ func NewNotInList(
 	}
 
 	tmpl.Funcs(template.FuncMap{
-		"value": valueCallback,
+		"join": strings.Join,
 	})
 
 	return tmpl.Parse(NotInList)

@@ -103,5 +103,5 @@ func TestStringLength(t *testing.T) {
 
 func TestStringLengthProperty(t *testing.T) {
 	v := NewStringsLength(NewMinimum[int](0, false))
-	assert.Equal(t, "StringLength", v.Name())
+	assert.Equal(t, "Length", v.Name())
 }

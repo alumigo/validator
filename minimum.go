@@ -4,6 +4,8 @@ import (
 	"github.com/alumigo/number"
 )
 
+const MinimumName = "Minimum"
+
 type Minimum[Type number.Number] struct {
 	Minimum   Type
 	Exclusive bool
@@ -30,7 +32,7 @@ func NewMinimum[Type number.Number](
 }
 
 func (receiver *Minimum[Type]) Name() string {
-	return "Minimum"
+	return MinimumName
 }
 
 func (receiver *Minimum[Type]) ValidateT(value Type) error {
