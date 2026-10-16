@@ -16,10 +16,6 @@ type Validator interface {
 	Name() string
 }
 
-//type Validatorz interface {
-//	IsTarget(any2 any) bool
-//}
-
 type Assertable interface {
 	Assert() string
 }
