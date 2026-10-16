@@ -9,7 +9,7 @@ import (
 
 func TestFileHeaderLength(t *testing.T) {
 
-	minValidator := NewMinimum[int64](1, false)
+	minValidator := NewMinimum[int64](1, true)
 
 	tests := []struct {
 		name      string
@@ -50,6 +50,6 @@ func TestFileHeaderLength(t *testing.T) {
 }
 
 func TestFileHeaderLengthProperty(t *testing.T) {
-	v := NewFileHeaderLength(NewMinimum[int64](0, false))
+	v := NewFileHeaderLength(NewMinimum[int64](0, true))
 	assert.Equal(t, "FileHeaderLength", v.Name())
 }

@@ -23,7 +23,7 @@ func TestLength(t *testing.T) {
 
 		result, ok, err := v.Convert(
 			validator.NewSliceLength[[]string](
-				validator.NewMinimum(0, true),
+				validator.NewMinimum(0, false),
 			).ValidateT([]string{}),
 		)
 		assert.NoError(t, err, lang)

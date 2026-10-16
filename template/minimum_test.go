@@ -22,7 +22,7 @@ func TestMinimum(t *testing.T) {
 	for lang, v := range mapped.IterateT {
 
 		result, ok, err := v.Convert(
-			validator.NewMinimum(0, true).ValidateT(0),
+			validator.NewMinimum(0, false).ValidateT(0),
 		)
 		assert.NoError(t, err, lang)
 		assert.True(t, ok, lang)

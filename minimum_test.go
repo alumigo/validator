@@ -16,39 +16,39 @@ func TestMinimum(t *testing.T) {
 	}{
 		{
 			name:      "success - value above minimum inclusive",
-			validator: NewMinimum[int](5, false),
+			validator: NewMinimum[int](5, true),
 			param:     6,
 			error:     nil,
 		},
 		{
 			name:      "success - value equals minimum inclusive",
-			validator: NewMinimum[int](5, false),
+			validator: NewMinimum[int](5, true),
 			param:     5,
 			error:     nil,
 		},
 		{
 			name:      "fail - value below minimum inclusive",
-			validator: NewMinimum[int](5, false),
+			validator: NewMinimum[int](5, true),
 			param:     4,
-			error:     NewErrorValidator(NewMinimum[int](5, false), 4, nil),
+			error:     NewErrorValidator(NewMinimum[int](5, true), 4, nil),
 		},
 		{
 			name:      "success - value above minimum exclusive",
-			validator: NewMinimum[int](5, true),
+			validator: NewMinimum[int](5, false),
 			param:     6,
 			error:     nil,
 		},
 		{
 			name:      "fail - value equals minimum exclusive",
-			validator: NewMinimum[int](5, true),
+			validator: NewMinimum[int](5, false),
 			param:     5,
-			error:     NewErrorValidator(NewMinimum[int](5, true), 5, nil),
+			error:     NewErrorValidator(NewMinimum[int](5, false), 5, nil),
 		},
 		{
 			name:      "fail - value below minimum exclusive",
-			validator: NewMinimum[int](5, true),
+			validator: NewMinimum[int](5, false),
 			param:     4,
-			error:     NewErrorValidator(NewMinimum[int](5, true), 4, nil),
+			error:     NewErrorValidator(NewMinimum[int](5, false), 4, nil),
 		},
 	}
 

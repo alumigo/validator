@@ -38,7 +38,7 @@ func TestAll(t *testing.T) {
 			name:        "SliceLength",
 			argLanguage: language.English,
 			argError: validator.NewSliceLength[[]string](
-				validator.NewMinimum[int](1, false),
+				validator.NewMinimum[int](1, true),
 			).Validate([]string{}),
 			resultValue: []any{
 				"string[] length is invalid",
@@ -71,14 +71,14 @@ func TestAll(t *testing.T) {
 		{
 			name:        "Maximum",
 			argLanguage: language.English,
-			argError:    validator.NewMaximum[int](5, false).Validate(6),
+			argError:    validator.NewMaximum[int](5, true).Validate(6),
 			resultValue: "must lower or equal than '5', actual '6'.",
 			resultOk:    true,
 		},
 		{
 			name:        "Minimum",
 			argLanguage: language.English,
-			argError:    validator.NewMinimum[int](5, false).Validate(4),
+			argError:    validator.NewMinimum[int](5, true).Validate(4),
 			resultValue: "must greater or equal than '5', actual '4'.",
 			resultOk:    true,
 		},

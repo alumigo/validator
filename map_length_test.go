@@ -16,30 +16,30 @@ func TestMapLength(t *testing.T) {
 	}{
 		{
 			name:      "success - length matches minimum",
-			validator: NewMapLength[map[string]int, string, int](NewMinimum[int](1, false)),
+			validator: NewMapLength[map[string]int, string, int](NewMinimum[int](1, true)),
 			param:     map[string]int{"a": 1},
 			error:     nil,
 		},
 		{
 			name:      "success - length exceeds minimum",
-			validator: NewMapLength[map[string]int, string, int](NewMinimum[int](1, false)),
+			validator: NewMapLength[map[string]int, string, int](NewMinimum[int](1, true)),
 			param:     map[string]int{"a": 1, "b": 2},
 			error:     nil,
 		},
 		{
 			name:      "fail - length below minimum",
-			validator: NewMapLength[map[string]int, string, int](NewMinimum[int](2, false)),
+			validator: NewMapLength[map[string]int, string, int](NewMinimum[int](2, true)),
 			param:     map[string]int{"a": 1},
 			error: NewErrorValidator(
-				NewMapLength[map[string]int, string, int](NewMinimum[int](2, false)),
+				NewMapLength[map[string]int, string, int](NewMinimum[int](2, true)),
 				map[string]int{"a": 1},
 
-				NewErrorValidator(NewMinimum[int](2, false), 1, nil),
+				NewErrorValidator(NewMinimum[int](2, true), 1, nil),
 			),
 		},
 		{
 			name:      "success - empty map with zero minimum",
-			validator: NewMapLength[map[string]int, string, int](NewMinimum[int](0, false)),
+			validator: NewMapLength[map[string]int, string, int](NewMinimum[int](0, true)),
 			param:     map[string]int{},
 			error:     nil,
 		},

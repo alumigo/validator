@@ -8,7 +8,7 @@ const MaximumName = "Maximum"
 
 type Maximum[Type number.Number] struct {
 	Maximum   Type
-	Exclusive bool
+	Inclusive bool
 
 	ComposeTargetT[Type]
 	ComposeValidatable[Type]
@@ -21,18 +21,18 @@ type Maximum[Type number.Number] struct {
 //
 // maximum: maximum number
 //
-// exclusive: exclusive flag
+// inclusive: inclusive flag
 // example, with maximum = 10:
-//   - exclusive = true: 9 is valid, 10 is invalid
-//   - exclusive = false: 10 is valid, 11 is invalid
+//   - inclusive = true: 10 valid
+//   - inclusive = false: 10 invalid
 func NewMaximum[Type number.Number](
 	maximum Type,
-	exclusive bool,
+	inclusive bool,
 ) *Maximum[Type] {
 
 	result := &Maximum[Type]{
 		Maximum:   maximum,
-		Exclusive: exclusive,
+		Inclusive: inclusive,
 	}
 
 	result.ComposeValidatable.ComposeValidatorT = result
@@ -52,7 +52,7 @@ func (receiver *Maximum[Type]) ValidateT(value Type) error {
 		return nil
 	}
 
-	if !receiver.Exclusive && value == receiver.Maximum {
+	if receiver.Inclusive && value == receiver.Maximum {
 		return nil
 	}
 

@@ -8,7 +8,7 @@ const MinimumName = "Minimum"
 
 type Minimum[Type number.Number] struct {
 	Minimum   Type
-	Exclusive bool
+	Inclusive bool
 
 	ComposeTargetT[Type]
 	ComposeValidatable[Type]
@@ -17,12 +17,12 @@ type Minimum[Type number.Number] struct {
 
 func NewMinimum[Type number.Number](
 	minimum Type,
-	exclusive bool,
+	inclusive bool,
 ) *Minimum[Type] {
 
 	result := &Minimum[Type]{
 		Minimum:   minimum,
-		Exclusive: exclusive,
+		Inclusive: inclusive,
 	}
 
 	result.ComposeValidatable.ComposeValidatorT = result
@@ -41,7 +41,7 @@ func (receiver *Minimum[Type]) ValidateT(value Type) error {
 		return nil
 	}
 
-	if !receiver.Exclusive && value == receiver.Minimum {
+	if receiver.Inclusive && value == receiver.Minimum {
 		return nil
 	}
 
