@@ -3,7 +3,7 @@ package template
 import (
 	"testing"
 
-	"github.com/alumigo/i18n/container"
+	"github.com/alumigo/translator/container"
 	"github.com/alumigo/validator"
 	"github.com/stretchr/testify/assert"
 	"golang.org/x/text/language"

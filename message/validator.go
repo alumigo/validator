@@ -3,22 +3,22 @@ package message
 import (
 	"github.com/alumigo/container"
 	"github.com/alumigo/conversion"
-	"github.com/alumigo/errors/message"
+	"github.com/alumigo/errors/translator"
 	"github.com/alumigo/validator"
 	"golang.org/x/text/language"
 )
 
 type Validator struct {
 	translator container.MapContainerT[language.Tag, conversion.Parameter[validator.Error]]
-	message    message.Message
+	message    translator.Translator
 	name       string
-	message.ComposeHandler[validator.Error]
+	translator.ComposeHandler[validator.Error]
 }
 
 func NewValidator(
 	name string,
 	translator container.MapContainerT[language.Tag, conversion.Parameter[validator.Error]],
-	message message.Message,
+	message translator.Translator,
 ) *Validator {
 
 	result := &Validator{
@@ -26,12 +26,12 @@ func NewValidator(
 		message:    message,
 		name:       name,
 	}
-	result.ComposeHandler.MessageT = result
+	result.ComposeHandler.TranslatorT = result
 
 	return result
 }
 
-func (this *Validator) MessageT(value validator.Error, lang language.Tag) (any, bool, error) {
+func (this *Validator) TranslateT(value validator.Error, lang language.Tag) (any, bool, error) {
 
 	if value.Validator().Name() != this.name {
 		return nil, false, nil
@@ -50,7 +50,7 @@ func (this *Validator) MessageT(value validator.Error, lang language.Tag) (any, 
 	prev := value.Unwrap()
 	if prev != nil {
 
-		result2, ok2, err3 := this.message.Message(prev, lang)
+		result2, ok2, err3 := this.message.Translate(prev, lang)
 
 		if !ok2 || err3 != nil {
 			return nil, ok2, err3

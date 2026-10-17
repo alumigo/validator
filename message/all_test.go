@@ -3,8 +3,8 @@ package message
 import (
 	"testing"
 
-	"github.com/alumigo/errors/message"
 	"github.com/alumigo/function"
+	"github.com/alumigo/translator"
 	"github.com/alumigo/validator"
 	"github.com/stretchr/testify/assert"
 	"golang.org/x/text/language"
@@ -120,11 +120,11 @@ func TestAll(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 
-			parents := message.Messages{}
+			parents := translator.Translators{}
 			messages := function.ReturnOrPanic(All(&parents))
 			parents = append(parents, messages...)
 
-			result, ok, err := parents.Message(tc.argError, tc.argLanguage)
+			result, ok, err := parents.Translate(tc.argError, tc.argLanguage)
 			assert.Equal(t, tc.resultError, err)
 			assert.Equal(t, tc.resultOk, ok)
 			assert.Equal(t, tc.resultValue, result)

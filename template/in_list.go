@@ -4,7 +4,7 @@ import (
 	"strings"
 	"text/template"
 
-	template2 "github.com/alumigo/strings/template"
+	template2 "github.com/alumigo/template"
 )
 
 func NewInList(

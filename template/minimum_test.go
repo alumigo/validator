@@ -4,8 +4,8 @@ import (
 	"testing"
 
 	"github.com/alumigo/function"
-	"github.com/alumigo/i18n/container"
-	conversion2 "github.com/alumigo/i18n/conversion"
+	"github.com/alumigo/translator/container"
+	conversion2 "github.com/alumigo/translator/conversion"
 	"github.com/alumigo/validator"
 	"github.com/stretchr/testify/assert"
 	"golang.org/x/text/language"

@@ -1,16 +1,16 @@
 package message
 
 import (
-	"github.com/alumigo/errors/message"
-	container2 "github.com/alumigo/i18n/container"
-	conversion2 "github.com/alumigo/i18n/conversion"
-	template2 "github.com/alumigo/strings/template"
+	"github.com/alumigo/errors/translator"
+	template2 "github.com/alumigo/template"
+	container2 "github.com/alumigo/translator/container"
+	conversion2 "github.com/alumigo/translator/conversion"
 	"github.com/alumigo/validator"
 	"github.com/alumigo/validator/template"
 	"golang.org/x/text/language"
 )
 
-func All(m message.Message) ([]message.Message, error) {
+func All(m translator.Translator) ([]translator.Translator, error) {
 
 	valueCallback, err := conversion2.NewValueEn()
 	if err != nil {
@@ -22,7 +22,7 @@ func All(m message.Message) ([]message.Message, error) {
 		return nil, err
 	}
 
-	messages := message.Messages{}
+	messages := translator.Translators{}
 
 	templates := make(map[string]func() (template2.Template, error))
 	templates[validator.BooleanName] = func() (template2.Template, error) {
@@ -68,7 +68,7 @@ func All(m message.Message) ([]message.Message, error) {
 	}
 
 	{ // value
-		msg, err := message.NewValueDefault(m)
+		msg, err := translator.NewValueDefault(m)
 		if err != nil {
 			return nil, err
 		}
@@ -77,16 +77,16 @@ func All(m message.Message) ([]message.Message, error) {
 	}
 
 	{ // key
-		msg, err := message.NewKeyDefault(m)
+		msg, err := translator.NewKeyDefault(m)
 		if err != nil {
 			return nil, err
 		}
 		messages = append(messages, msg)
 	}
 
-	messages = append(messages, message.NewMap(m))
-	messages = append(messages, message.NewErrors(m))
-	messages = append(messages, message.NewError[error]())
+	messages = append(messages, translator.NewMap(m))
+	messages = append(messages, translator.NewErrors(m))
+	messages = append(messages, translator.NewError[error]())
 
 	return messages, nil
 
