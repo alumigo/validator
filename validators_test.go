@@ -7,44 +7,50 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestValidators(t *testing.T) {
+func TestValidatorsAnyCompatibility(t *testing.T) {
+
+	var _ ValidatorAny = ValidatorsAny{}
+	var _ ListAny = &ValidatorsAny{}
+}
+
+func TestValidatorsAny(t *testing.T) {
 
 	v1 := NewNotEmpty[string]()
 	v2 := NewMinimum[int](0, false)
 
 	tests := []struct {
 		name  string
-		vs    Validators
+		vs    ValidatorsAny
 		param any
 		error error
 	}{
 		{
 			name:  "success - matching validator passes",
-			vs:    Validators{v1},
+			vs:    ValidatorsAny{v1},
 			param: "hello",
 			error: nil,
 		},
 		{
 			name:  "fail - matching validator fails",
-			vs:    Validators{v1},
+			vs:    ValidatorsAny{v1},
 			param: "",
 			error: aerrors.Errors{NewErrorValidator(v1, "", nil)},
 		},
 		{
 			name:  "success - non-matching type is skipped",
-			vs:    Validators{v1},
+			vs:    ValidatorsAny{v1},
 			param: 42,
 			error: nil,
 		},
 		{
 			name:  "success - multiple validators all pass",
-			vs:    Validators{v1, v2},
+			vs:    ValidatorsAny{v1, v2},
 			param: "hello",
 			error: nil,
 		},
 		{
 			name:  "success - empty Validators returns nil",
-			vs:    Validators{},
+			vs:    ValidatorsAny{},
 			param: "anything",
 			error: nil,
 		},
@@ -59,19 +65,19 @@ func TestValidators(t *testing.T) {
 }
 
 func TestValidatorsName(t *testing.T) {
-	vs := Validators{}
+	vs := ValidatorsAny{}
 	assert.Equal(t, "Validators", vs.Name())
 }
 
 func TestValidatorsLength(t *testing.T) {
 	v1 := NewNotEmpty[string]()
-	vs := Validators{v1}
+	vs := ValidatorsAny{v1}
 	assert.Equal(t, 1, vs.Length())
 }
 
 func TestValidatorsAddValidators(t *testing.T) {
 	v1 := NewNotEmpty[string]()
-	vs := Validators{}
+	vs := ValidatorsAny{}
 	vs.AddValidators([]ValidatorAny{v1})
 	assert.Equal(t, 1, vs.Length())
 }
@@ -79,14 +85,14 @@ func TestValidatorsAddValidators(t *testing.T) {
 func TestValidatorsSetValidators(t *testing.T) {
 	v1 := NewNotEmpty[string]()
 	v2 := NewNotEmpty[int]()
-	vs := Validators{v1}
+	vs := ValidatorsAny{v1}
 	vs.SetValidators([]ValidatorAny{v2})
 	assert.Equal(t, 1, vs.Length())
 }
 
 func TestValidatorsValidatable(t *testing.T) {
 	v1 := NewNotEmpty[string]()
-	vs := Validators{v1}
+	vs := ValidatorsAny{v1}
 	assert.True(t, vs.Validatable("hello"))
 	assert.False(t, vs.Validatable(42))
 }

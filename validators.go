@@ -4,34 +4,39 @@ import (
 	"github.com/samber/lo"
 )
 
-type Validators []ValidatorAny
+type ValidatorsAny []ValidatorAny
 
-func (this Validators) Name() string {
-	return "Validators"
+func (this ValidatorsAny) Name() string {
+	return "ValidatorsAny"
 }
 
-func (this Validators) Length() int {
+func (this ValidatorsAny) Length() int {
 
 	return len(this)
 }
 
-func (this *Validators) AddValidators(convertibles []ValidatorAny) {
+func (this ValidatorsAny) Target() any {
+
+	return nil
+
+}
+func (this *ValidatorsAny) AddAny(convertibles []ValidatorAny) {
 
 	*this = lo.Uniq(append(*this, convertibles...))
 }
 
-func (this Validators) Validators() []ValidatorAny {
+func (this ValidatorsAny) Validators() []ValidatorAny {
 
 	return this
 }
 
-func (this *Validators) SetValidators(convertibles []ValidatorAny) {
+func (this *ValidatorsAny) SetAny(convertibles []ValidatorAny) {
 
 	*this = convertibles
 
 }
 
-func (this Validators) Validatable(data any) (ok bool) {
+func (this ValidatorsAny) Validatable(data any) (ok bool) {
 
 	for _, validator := range this {
 
@@ -44,7 +49,7 @@ func (this Validators) Validatable(data any) (ok bool) {
 	return
 }
 
-func (this Validators) Validate(value any) error {
+func (this ValidatorsAny) ValidateAny(value any) error {
 
 	return ValidatorsValidate(this, value)
 

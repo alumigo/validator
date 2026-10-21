@@ -5,49 +5,62 @@ import (
 	"github.com/samber/lo"
 )
 
-type ValidatorsT[Type any] []Validator[Type]
+type Validators[Type any] []Validator[Type]
 
-func (this ValidatorsT[Type]) Name() string {
+func (this Validators[Type]) Name() string {
+
 	return "ValidatorsT"
 }
 
-func (this ValidatorsT[Type]) Length() int {
+func (this Validators[Type]) Target() any {
+
+	var target Type
+	return target
+
+}
+
+func (this Validators[Type]) Length() int {
 
 	return len(this)
 }
 
-func (this *ValidatorsT[Type]) AddValidators(convertibles []ValidatorAny) {
+func (this *Validators[Type]) AddAny(convertibles []ValidatorAny) {
 
 	filtered := FiltersT[Type](convertibles, nil)
 	*this = lo.Uniq(append(*this, filtered...))
 }
 
-func (this ValidatorsT[Type]) Validators() []ValidatorAny {
-
-	return lo.Map(this, func(item Validator[Type], _ int) ValidatorAny {
-		return item
-	})
-}
-
-func (this *ValidatorsT[Type]) SetValidators(convertibles []ValidatorAny) {
+func (this *Validators[Type]) SetAny(convertibles []ValidatorAny) {
 
 	filtered := FiltersT[Type](convertibles, nil)
 	*this = filtered
 
 }
 
-func (this *ValidatorsT[Type]) AddValidatorsT(convertibles []Validator[Type]) {
+func (this *Validators[Type]) Add(convertibles []Validator[Type]) {
 
 	*this = lo.Uniq(append(*this, convertibles...))
 }
 
-func (this ValidatorsT[Type]) Validatable(data any) (ok bool) {
+func (this *Validators[Type]) Set(convertibles []Validator[Type]) {
+
+	*this = lo.Uniq(convertibles)
+}
+
+func (this Validators[Type]) Validators() []ValidatorAny {
+
+	return lo.Map(this, func(item Validator[Type], _ int) ValidatorAny {
+		return item
+	})
+}
+
+func (this Validators[Type]) Validatable(data any) (ok bool) {
 
 	_, ok = data.(Type)
 	return
 }
 
-func (this ValidatorsT[Type]) Validate(value Type) error {
+func (this Validators[Type]) Validate(value Type) error {
 
 	length := len(this)
 	if length == 0 {
@@ -72,7 +85,7 @@ func (this ValidatorsT[Type]) Validate(value Type) error {
 	return nil
 }
 
-func (this ValidatorsT[Type]) ValidateAny(value any) error {
+func (this Validators[Type]) ValidateAny(value any) error {
 
 	return ValidatorsValidate(this, value)
 
