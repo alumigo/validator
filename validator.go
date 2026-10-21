@@ -1,21 +1,21 @@
 package validator
 
-type ValidatorT[Result any] interface {
-	ComposeValidatorT[Result]
-	Validator
+type Validator[Result any] interface {
+	ComposeValidator[Result]
+	ValidatorAny
 }
 
-type ComposeValidatorT[Result any] interface {
-	ValidateT(data Result) error
+type ComposeValidator[Result any] interface {
+	Validate(data Result) error
 }
 
-type Validator interface {
-	Validate(data any) error
+type ValidatorAny interface {
+	ValidateAny(data any) error
 	Validatable(data any) bool
 	Target() any
 	Name() string
 }
 
-type Assertable interface {
-	Assert() string
-}
+//type Assertable interface {
+//	Assert() string
+//}

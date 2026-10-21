@@ -6,13 +6,13 @@ import (
 	errors "github.com/alumigo/errors"
 )
 
-type ErrorValidator[V Validator] struct {
+type ErrorValidator[V ValidatorAny] struct {
 	errors.PreviousError
 	value     any
 	validator V
 }
 
-func NewErrorValidator[V Validator](
+func NewErrorValidator[V ValidatorAny](
 	validator V,
 	value any,
 	previous error,
@@ -32,7 +32,7 @@ func (receiver *ErrorValidator[V]) Error() string {
 	return fmt.Sprintf("Validator error: %T, %v", receiver.validator, receiver.Previous)
 }
 
-func (receiver *ErrorValidator[V]) Validator() Validator {
+func (receiver *ErrorValidator[V]) Validator() ValidatorAny {
 
 	return receiver.validator
 }

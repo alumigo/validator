@@ -16,8 +16,8 @@ func NewType[GeneralType any, SpecificType any]() *Type[GeneralType, SpecificTyp
 
 	result := &Type[GeneralType, SpecificType]{}
 
-	result.ComposeValidatable.ComposeValidatorT = result
-	result.ComposeValidate.ComposeValidatorT = result
+	result.ComposeValidatable.ComposeValidator = result
+	result.ComposeValidate.ComposeValidator = result
 
 	return result
 }
@@ -26,7 +26,7 @@ func (receiver *Type[GeneralType, SpecificType]) Name() string {
 	return TypeName
 }
 
-func (receiver *Type[GeneralType, SpecificType]) ValidateT(data GeneralType) error {
+func (receiver *Type[GeneralType, SpecificType]) Validate(data GeneralType) error {
 
 	_, ok := any(data).(SpecificType)
 	if ok {

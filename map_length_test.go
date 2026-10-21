@@ -10,7 +10,7 @@ func TestMapLength(t *testing.T) {
 
 	tests := []struct {
 		name      string
-		validator ValidatorT[map[string]int]
+		validator Validator[map[string]int]
 		param     map[string]int
 		error     error
 	}{
@@ -47,7 +47,7 @@ func TestMapLength(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			err := tc.validator.ValidateT(tc.param)
+			err := tc.validator.Validate(tc.param)
 			assert.Equal(t, tc.error, err)
 		})
 	}

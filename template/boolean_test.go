@@ -19,10 +19,10 @@ func TestBoolean(t *testing.T) {
 	mapped, err := container.NewMapLanguageFromTemplateKey[validator.Error](tpl, language.English, false, nil)
 	assert.NoError(t, err)
 
-	for lang, v := range mapped.IterateT {
+	for lang, v := range mapped.Iterate {
 
 		result, ok, err := v.Convert(
-			validator.NewBoolean(true).ValidateT(false),
+			validator.NewBoolean(true).Validate(false),
 		)
 		assert.NoError(t, err, lang)
 		assert.True(t, ok, lang)

@@ -2,7 +2,7 @@ package validator
 
 import "github.com/alumigo/errors"
 
-func ValidatorsValidate[V Validator](this []V, value any) error {
+func ValidatorsValidate[V ValidatorAny](this []V, value any) error {
 
 	length := len(this)
 	if length == 0 {
@@ -18,7 +18,7 @@ func ValidatorsValidate[V Validator](this []V, value any) error {
 			continue
 		}
 
-		err := validator.Validate(value)
+		err := validator.ValidateAny(value)
 		if err != nil {
 			errs = append(errs, err)
 		}

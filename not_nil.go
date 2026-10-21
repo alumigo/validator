@@ -3,7 +3,7 @@ package validator
 const NotNilName = "NotNil"
 
 type NotNil[Type any] struct {
-	Value ValidatorT[Type]
+	Value Validator[Type]
 
 	ComposeTargetT[*Type]
 	ComposeValidatable[*Type]
@@ -15,14 +15,14 @@ func NewNotNil[Type any]() *NotNil[Type] {
 	return NewNotNilWithValue[Type](nil)
 }
 
-func NewNotNilWithValue[Type any](value ValidatorT[Type]) *NotNil[Type] {
+func NewNotNilWithValue[Type any](value Validator[Type]) *NotNil[Type] {
 
 	result := &NotNil[Type]{
 		Value: value,
 	}
 
-	result.ComposeValidatable.ComposeValidatorT = result
-	result.ComposeValidate.ComposeValidatorT = result
+	result.ComposeValidatable.ComposeValidator = result
+	result.ComposeValidate.ComposeValidator = result
 
 	return result
 }
@@ -42,17 +42,17 @@ func (receiver *NotNil[Type]) Validatable(value any) bool {
 
 }
 
-func (receiver *NotNil[Type]) Validate(value any) error {
+func (receiver *NotNil[Type]) ValidateAny(value any) error {
 
 	if value == nil {
-		return receiver.ValidateT(nil)
+		return receiver.Validate(nil)
 	}
 
 	return CallValidatorT[*Type](receiver, value)
 
 }
 
-func (receiver *NotNil[Type]) ValidateT(data *Type) error {
+func (receiver *NotNil[Type]) Validate(data *Type) error {
 
 	if data == nil {
 
@@ -65,7 +65,7 @@ func (receiver *NotNil[Type]) ValidateT(data *Type) error {
 
 	if receiver.Value != nil {
 
-		return receiver.Value.ValidateT(*data)
+		return receiver.Value.Validate(*data)
 	}
 
 	return nil

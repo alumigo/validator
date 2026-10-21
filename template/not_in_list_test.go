@@ -17,10 +17,10 @@ func TestNotInList(t *testing.T) {
 	mapped, err := container.NewMapLanguageFromTemplateKey[validator.Error](tpl, language.English, false, nil)
 	assert.NoError(t, err)
 
-	for lang, v := range mapped.IterateT {
+	for lang, v := range mapped.Iterate {
 
 		result, ok, err := v.Convert(
-			validator.NewNotInList([]string{"A", "B"}).ValidateT("B"),
+			validator.NewNotInList([]string{"A", "B"}).Validate("B"),
 		)
 		assert.NoError(t, err, lang)
 		assert.True(t, ok, lang)

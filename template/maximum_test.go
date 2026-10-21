@@ -19,10 +19,10 @@ func TestMaximum(t *testing.T) {
 	mapped, err := container.NewMapLanguageFromTemplateKey[validator.Error](tpl, language.English, false, nil)
 	assert.NoError(t, err)
 
-	for lang, v := range mapped.IterateT {
+	for lang, v := range mapped.Iterate {
 
 		result, ok, err := v.Convert(
-			validator.NewMaximum(10, false).ValidateT(11),
+			validator.NewMaximum(10, false).Validate(11),
 		)
 		assert.NoError(t, err, lang)
 		assert.True(t, ok, lang)

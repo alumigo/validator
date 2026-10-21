@@ -16,8 +16,8 @@ func NewNotInList[Type comparable](list []Type) *NotInList[Type] {
 		List: list,
 	}
 
-	result.ComposeValidatable.ComposeValidatorT = result
-	result.ComposeValidate.ComposeValidatorT = result
+	result.ComposeValidatable.ComposeValidator = result
+	result.ComposeValidate.ComposeValidator = result
 
 	return result
 }
@@ -26,7 +26,7 @@ func (this *NotInList[Type]) Name() string {
 	return NotInListName
 }
 
-func (this *NotInList[Type]) ValidateT(data Type) error {
+func (this *NotInList[Type]) Validate(data Type) error {
 
 	for i := range this.List {
 

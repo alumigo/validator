@@ -9,16 +9,16 @@ import (
 const MapName = "Map"
 
 type Map[M ~map[K]V, K comparable, V any] struct {
-	Key   ValidatorT[K]
-	Value ValidatorT[V]
+	Key   Validator[K]
+	Value Validator[V]
 
 	ComposeMapValidatable[M, K, V]
 	ComposeTargetT[M]
 }
 
 func NewMap[M ~map[K]V, K comparable, V any](
-	key ValidatorT[K],
-	value ValidatorT[V],
+	key Validator[K],
+	value Validator[V],
 
 ) *Map[M, K, V] {
 
@@ -26,20 +26,20 @@ func NewMap[M ~map[K]V, K comparable, V any](
 		Value: value,
 		Key:   key,
 	}
-	result.ComposeValidatorT = result
+	result.ComposeValidator = result
 
 	return result
 }
 
 func NewMapValue[M ~map[K]V, K comparable, V any](
-	value ValidatorT[V],
+	value Validator[V],
 ) *Map[M, K, V] {
 
 	return NewMap[M, K, V](nil, value)
 }
 
 func NewMapKey[M ~map[K]V, K comparable, V any](
-	key ValidatorT[K],
+	key Validator[K],
 ) *Map[M, K, V] {
 
 	return NewMap[M, K, V](key, nil)
@@ -50,7 +50,7 @@ func (receiver *Map[M, K, V]) Name() string {
 	return MapName
 }
 
-func (receiver *Map[M, K, V]) ValidateT(data M) error {
+func (receiver *Map[M, K, V]) Validate(data M) error {
 
 	results := make(errors.Map, len(data))
 
@@ -59,14 +59,14 @@ func (receiver *Map[M, K, V]) ValidateT(data M) error {
 		var Errors errors.Errors
 
 		if receiver.Key != nil {
-			err := receiver.Key.ValidateT(key)
+			err := receiver.Key.Validate(key)
 			if err != nil {
 				Errors = append(Errors, errors.NewKey(key, err))
 			}
 		}
 
 		if receiver.Value != nil {
-			err := receiver.Value.ValidateT(value)
+			err := receiver.Value.Validate(value)
 			if err != nil {
 				Errors = append(Errors, errors.NewValue(value, err))
 			}

@@ -21,7 +21,7 @@ func TestMapValue(t *testing.T) {
 
 	tests := []struct {
 		name      string
-		validator ValidatorT[map[string]string]
+		validator Validator[map[string]string]
 		param     map[string]string
 		error     error
 	}{
@@ -58,7 +58,7 @@ func TestMapValue(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			err := tc.validator.ValidateT(tc.param)
+			err := tc.validator.Validate(tc.param)
 			assert.EqualValues(t, tc.error, err)
 		})
 	}
@@ -70,7 +70,7 @@ func TestMapKey(t *testing.T) {
 
 	tests := []struct {
 		name      string
-		validator ValidatorT[map[string]int]
+		validator Validator[map[string]int]
 		param     map[string]int
 		error     error
 	}{
@@ -98,7 +98,7 @@ func TestMapKey(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			err := tc.validator.ValidateT(tc.param)
+			err := tc.validator.Validate(tc.param)
 			assert.EqualValues(t, tc.error, err)
 		})
 	}
@@ -110,7 +110,7 @@ func TestMap(t *testing.T) {
 
 	tests := []struct {
 		name      string
-		validator ValidatorT[map[string]int]
+		validator Validator[map[string]int]
 		param     map[string]int
 		error     error
 	}{
@@ -138,7 +138,7 @@ func TestMap(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			err := tc.validator.ValidateT(tc.param)
+			err := tc.validator.Validate(tc.param)
 			assert.EqualValues(t, tc.error, err)
 		})
 	}

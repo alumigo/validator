@@ -25,8 +25,8 @@ func NewMinimum[Type number.Number](
 		Inclusive: inclusive,
 	}
 
-	result.ComposeValidatable.ComposeValidatorT = result
-	result.ComposeValidate.ComposeValidatorT = result
+	result.ComposeValidatable.ComposeValidator = result
+	result.ComposeValidate.ComposeValidator = result
 
 	return result
 }
@@ -35,7 +35,7 @@ func (receiver *Minimum[Type]) Name() string {
 	return MinimumName
 }
 
-func (receiver *Minimum[Type]) ValidateT(value Type) error {
+func (receiver *Minimum[Type]) Validate(value Type) error {
 
 	if value > receiver.Minimum {
 		return nil

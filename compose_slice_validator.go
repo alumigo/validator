@@ -3,7 +3,7 @@ package validator
 import "github.com/alumigo/errors"
 
 type ComposeSliceValidatable[S ~[]Type, Type any] struct {
-	ComposeValidatorT[S]
+	ComposeValidator[S]
 }
 
 func (receiver *ComposeSliceValidatable[S, E]) Validatable(data any) (ok bool) {
@@ -19,13 +19,13 @@ func (receiver *ComposeSliceValidatable[S, E]) Validatable(data any) (ok bool) {
 
 }
 
-func (this *ComposeSliceValidatable[S, E]) Validate(value any) error {
+func (this *ComposeSliceValidatable[S, E]) ValidateAny(value any) error {
 
 	switch asserted := value.(type) {
 	case S:
-		return this.ValidateT(asserted)
+		return this.Validate(asserted)
 	case []E:
-		return this.ValidateT(asserted)
+		return this.Validate(asserted)
 	default:
 		return errors.NewTypeFromValue(S{}, value)
 	}

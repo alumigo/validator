@@ -9,7 +9,7 @@ import (
 )
 
 type Validator struct {
-	translator container.MapContainerT[language.Tag, conversion.SourceAny[validator.Error]]
+	translator container.MapContainer[language.Tag, conversion.SourceAny[validator.Error]]
 	message    translator.Translator
 	name       string
 	translator.ComposeTranslator[validator.Error]
@@ -17,7 +17,7 @@ type Validator struct {
 
 func NewValidator(
 	name string,
-	translator container.MapContainerT[language.Tag, conversion.SourceAny[validator.Error]],
+	translator container.MapContainer[language.Tag, conversion.SourceAny[validator.Error]],
 	message translator.Translator,
 ) *Validator {
 
@@ -37,7 +37,7 @@ func (this *Validator) TranslateT(value validator.Error, lang language.Tag) (any
 		return nil, false, nil
 	}
 
-	translator, ok, err := this.translator.GetItemT(lang)
+	translator, ok, err := this.translator.GetItem(lang)
 	if !ok || err != nil {
 		return nil, ok, err
 	}

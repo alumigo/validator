@@ -11,7 +11,7 @@ func TestStringLength(t *testing.T) {
 
 	tests := []struct {
 		name        string
-		validator   ValidatorT[string]
+		validator   Validator[string]
 		param       any
 		validatable bool
 		error       error
@@ -84,7 +84,7 @@ func TestStringLength(t *testing.T) {
 			validatable := tc.validator.Validatable(tc.param)
 			assert.Equal(t, tc.validatable, validatable)
 
-			err := tc.validator.Validate(tc.param)
+			err := tc.validator.ValidateAny(tc.param)
 			assert.Equal(t, tc.error, err)
 
 			if !validatable {
@@ -93,7 +93,7 @@ func TestStringLength(t *testing.T) {
 
 			param, ok := tc.param.(string)
 			if ok {
-				err := tc.validator.ValidateT(param)
+				err := tc.validator.Validate(param)
 				assert.Equal(t, tc.error, err)
 			}
 

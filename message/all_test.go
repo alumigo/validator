@@ -23,14 +23,14 @@ func TestAll(t *testing.T) {
 		{
 			name:        "Boolean( true",
 			argLanguage: language.English,
-			argError:    validator.NewBoolean(true).Validate(false),
+			argError:    validator.NewBoolean(true).ValidateAny(false),
 			resultValue: "must a boolean true",
 			resultOk:    true,
 		},
 		{
 			name:        "InList",
 			argLanguage: language.English,
-			argError:    validator.NewInList([]string{"A", "B"}).Validate("C"),
+			argError:    validator.NewInList([]string{"A", "B"}).ValidateAny("C"),
 			resultValue: "must one of A, B",
 			resultOk:    true,
 		},
@@ -39,7 +39,7 @@ func TestAll(t *testing.T) {
 			argLanguage: language.English,
 			argError: validator.NewSliceLength[[]string](
 				validator.NewMinimum[int](1, true),
-			).Validate([]string{}),
+			).ValidateAny([]string{}),
 			resultValue: []any{
 				"string[] length is invalid",
 				"must greater or equal than '1', actual '0'.",
@@ -52,7 +52,7 @@ func TestAll(t *testing.T) {
 			argError: validator.NewMap[map[string]string](
 				validator.NewInList([]string{"A", "B"}),
 				validator.NewInList([]string{"A", "B"}),
-			).Validate(map[string]string{"1": "2"}),
+			).ValidateAny(map[string]string{"1": "2"}),
 			resultValue: map[string]interface{}{
 				"1": []any{
 					[]any{
@@ -71,35 +71,35 @@ func TestAll(t *testing.T) {
 		{
 			name:        "Maximum",
 			argLanguage: language.English,
-			argError:    validator.NewMaximum[int](5, true).Validate(6),
+			argError:    validator.NewMaximum[int](5, true).ValidateAny(6),
 			resultValue: "must lower or equal than '5', actual '6'.",
 			resultOk:    true,
 		},
 		{
 			name:        "Minimum",
 			argLanguage: language.English,
-			argError:    validator.NewMinimum[int](5, true).Validate(4),
+			argError:    validator.NewMinimum[int](5, true).ValidateAny(4),
 			resultValue: "must greater or equal than '5', actual '4'.",
 			resultOk:    true,
 		},
 		{
 			name:        "NotEmpty",
 			argLanguage: language.English,
-			argError:    validator.NewNotEmpty[int]().Validate(0),
+			argError:    validator.NewNotEmpty[int]().ValidateAny(0),
 			resultValue: "must not empty",
 			resultOk:    true,
 		},
 		{
 			name:        "NotInList",
 			argLanguage: language.English,
-			argError:    validator.NewNotInList([]string{"A", "B"}).Validate("B"),
+			argError:    validator.NewNotInList([]string{"A", "B"}).ValidateAny("B"),
 			resultValue: "must not one of A, B",
 			resultOk:    true,
 		},
 		{
 			name:        "NotNil",
 			argLanguage: language.English,
-			argError:    validator.NewNotNil[*string]().Validate(nil),
+			argError:    validator.NewNotNil[*string]().ValidateAny(nil),
 			resultValue: "must not null",
 			resultOk:    true,
 		},
@@ -108,7 +108,7 @@ func TestAll(t *testing.T) {
 			argLanguage: language.English,
 			argError: validator.NewSlice[[]string](
 				validator.NewInList([]string{"A", "B"}),
-			).Validate([]string{"1"}),
+			).ValidateAny([]string{"1"}),
 			resultValue: map[string]any{
 				"0": "must one of A, B",
 			},

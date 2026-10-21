@@ -4,7 +4,7 @@ import (
 	"github.com/samber/lo"
 )
 
-type Validators []Validator
+type Validators []ValidatorAny
 
 func (this Validators) Name() string {
 	return "Validators"
@@ -15,17 +15,17 @@ func (this Validators) Length() int {
 	return len(this)
 }
 
-func (this *Validators) AddValidators(convertibles []Validator) {
+func (this *Validators) AddValidators(convertibles []ValidatorAny) {
 
 	*this = lo.Uniq(append(*this, convertibles...))
 }
 
-func (this Validators) Validators() []Validator {
+func (this Validators) Validators() []ValidatorAny {
 
 	return this
 }
 
-func (this *Validators) SetValidators(convertibles []Validator) {
+func (this *Validators) SetValidators(convertibles []ValidatorAny) {
 
 	*this = convertibles
 

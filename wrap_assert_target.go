@@ -1,11 +1,11 @@
 package validator
 
 type WrapAssertTarget[T any] struct {
-	Validator
+	ValidatorAny
 }
 
 func NewWrapAssertTarget[T any](
-	conversion Validator,
+	conversion ValidatorAny,
 ) (*WrapAssertTarget[T], bool) {
 
 	_, ok := conversion.Target().(T)
@@ -20,14 +20,14 @@ func NewWrapAssertTarget[T any](
 	}
 
 	result := &WrapAssertTarget[T]{
-		Validator: conversion,
+		ValidatorAny: conversion,
 	}
 	return result, true
 
 }
 
-func (this *WrapAssertTarget[T]) ValidateT(value T) (err error) {
+func (this *WrapAssertTarget[T]) Validate(value T) (err error) {
 
-	return this.Validator.Validate(value)
+	return this.ValidatorAny.ValidateAny(value)
 
 }

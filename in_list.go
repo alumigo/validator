@@ -20,8 +20,8 @@ func NewInList[Type comparable](list []Type) *InList[Type] {
 		List: slices.Clip(list),
 	}
 
-	result.ComposeValidatable.ComposeValidatorT = result
-	result.ComposeValidate.ComposeValidatorT = result
+	result.ComposeValidatable.ComposeValidator = result
+	result.ComposeValidate.ComposeValidator = result
 
 	return result
 }
@@ -30,7 +30,7 @@ func (receiver *InList[Type]) Name() string {
 	return InListName
 }
 
-func (receiver *InList[Type]) ValidateT(data Type) error {
+func (receiver *InList[Type]) Validate(data Type) error {
 
 	for i := range receiver.List {
 

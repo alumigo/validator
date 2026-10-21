@@ -10,7 +10,7 @@ func TestBoolean(t *testing.T) {
 
 	tests := []struct {
 		name      string
-		validator ValidatorT[bool]
+		validator Validator[bool]
 		param     bool
 		error     error
 	}{
@@ -45,7 +45,7 @@ func TestBoolean(t *testing.T) {
 
 		t.Run(tc.name, func(t *testing.T) {
 
-			err := tc.validator.Validate(tc.param)
+			err := tc.validator.ValidateAny(tc.param)
 			assert.Equal(t, tc.error, err)
 
 		})

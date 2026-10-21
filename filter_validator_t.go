@@ -3,13 +3,13 @@ package validator
 import "github.com/gookit/goutil/arrutil"
 
 func FiltersT[Type any](
-	validators []Validator,
-	extra func(Validator) (ValidatorT[Type], bool),
-) []ValidatorT[Type] {
+	validators []ValidatorAny,
+	extra func(ValidatorAny) (Validator[Type], bool),
+) []Validator[Type] {
 
-	return arrutil.Map(validators, func(input Validator) (asserted ValidatorT[Type], ok bool) {
+	return arrutil.Map(validators, func(input ValidatorAny) (asserted Validator[Type], ok bool) {
 
-		asserted, ok = input.(ValidatorT[Type])
+		asserted, ok = input.(Validator[Type])
 		if ok {
 			return
 		}

@@ -13,7 +13,7 @@ func TestFileHeaderLength(t *testing.T) {
 
 	tests := []struct {
 		name      string
-		validator ValidatorT[*multipart.FileHeader]
+		validator Validator[*multipart.FileHeader]
 		param     *multipart.FileHeader
 		error     error
 	}{
@@ -43,7 +43,7 @@ func TestFileHeaderLength(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			err := tc.validator.ValidateT(tc.param)
+			err := tc.validator.Validate(tc.param)
 			assert.Equal(t, tc.error, err)
 		})
 	}

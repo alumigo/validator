@@ -5,7 +5,7 @@ import (
 	"github.com/samber/lo"
 )
 
-type ValidatorsT[Type any] []ValidatorT[Type]
+type ValidatorsT[Type any] []Validator[Type]
 
 func (this ValidatorsT[Type]) Name() string {
 	return "ValidatorsT"
@@ -16,27 +16,27 @@ func (this ValidatorsT[Type]) Length() int {
 	return len(this)
 }
 
-func (this *ValidatorsT[Type]) AddValidators(convertibles []Validator) {
+func (this *ValidatorsT[Type]) AddValidators(convertibles []ValidatorAny) {
 
 	filtered := FiltersT[Type](convertibles, nil)
 	*this = lo.Uniq(append(*this, filtered...))
 }
 
-func (this ValidatorsT[Type]) Validators() []Validator {
+func (this ValidatorsT[Type]) Validators() []ValidatorAny {
 
-	return lo.Map(this, func(item ValidatorT[Type], _ int) Validator {
+	return lo.Map(this, func(item Validator[Type], _ int) ValidatorAny {
 		return item
 	})
 }
 
-func (this *ValidatorsT[Type]) SetValidators(convertibles []Validator) {
+func (this *ValidatorsT[Type]) SetValidators(convertibles []ValidatorAny) {
 
 	filtered := FiltersT[Type](convertibles, nil)
 	*this = filtered
 
 }
 
-func (this *ValidatorsT[Type]) AddValidatorsT(convertibles []ValidatorT[Type]) {
+func (this *ValidatorsT[Type]) AddValidatorsT(convertibles []Validator[Type]) {
 
 	*this = lo.Uniq(append(*this, convertibles...))
 }
@@ -47,7 +47,7 @@ func (this ValidatorsT[Type]) Validatable(data any) (ok bool) {
 	return
 }
 
-func (this ValidatorsT[Type]) ValidateT(value Type) error {
+func (this ValidatorsT[Type]) Validate(value Type) error {
 
 	length := len(this)
 	if length == 0 {
@@ -58,7 +58,7 @@ func (this ValidatorsT[Type]) ValidateT(value Type) error {
 
 	for _, validator := range this {
 
-		err := validator.ValidateT(value)
+		err := validator.Validate(value)
 
 		if err != nil {
 			errs = append(errs, err)
@@ -72,7 +72,7 @@ func (this ValidatorsT[Type]) ValidateT(value Type) error {
 	return nil
 }
 
-func (this ValidatorsT[Type]) Validate(value any) error {
+func (this ValidatorsT[Type]) ValidateAny(value any) error {
 
 	return ValidatorsValidate(this, value)
 

@@ -77,7 +77,7 @@ func TestSliceLength(t *testing.T) {
 			validatable := tc.validator.Validatable(tc.param)
 			assert.Equal(t, tc.validatable, validatable)
 
-			err := tc.validator.Validate(tc.param)
+			err := tc.validator.ValidateAny(tc.param)
 			assert.Equal(t, tc.error, err)
 
 			if !validatable {
@@ -86,7 +86,7 @@ func TestSliceLength(t *testing.T) {
 
 			param, ok := tc.param.([]string)
 			if ok {
-				err2 := tc.validator.ValidateT(param)
+				err2 := tc.validator.Validate(param)
 				assert.Equal(t, tc.error, err2)
 			}
 		})
@@ -158,7 +158,7 @@ func TestSliceLengthSpecific(t *testing.T) {
 			validatable := tc.validator.Validatable(tc.param)
 			assert.Equal(t, tc.validatable, validatable)
 
-			err := tc.validator.Validate(tc.param)
+			err := tc.validator.ValidateAny(tc.param)
 			assert.Equal(t, tc.error, err)
 
 			if !validatable {
@@ -167,7 +167,7 @@ func TestSliceLengthSpecific(t *testing.T) {
 
 			param, ok := tc.param.([]string)
 			if ok {
-				err := tc.validator.ValidateT(param)
+				err := tc.validator.Validate(param)
 				assert.Equal(t, tc.error, err)
 			}
 		})

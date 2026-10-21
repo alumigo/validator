@@ -17,10 +17,10 @@ func TestNotNil(t *testing.T) {
 	mapped, err := container.NewMapLanguageFromTemplateKey[validator.Error](tpl, language.English, false, nil)
 	assert.NoError(t, err)
 
-	for lang, v := range mapped.IterateT {
+	for lang, v := range mapped.Iterate {
 
 		result, ok, err := v.Convert(
-			validator.NewNotNil[string]().ValidateT(nil),
+			validator.NewNotNil[string]().Validate(nil),
 		)
 		assert.NoError(t, err, lang)
 		assert.True(t, ok, lang)

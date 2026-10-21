@@ -15,8 +15,8 @@ func NewBoolean(boolean bool) *Boolean {
 		Boolean: boolean,
 	}
 
-	result.ComposeValidatable.ComposeValidatorT = result
-	result.ComposeValidate.ComposeValidatorT = result
+	result.ComposeValidatable.ComposeValidator = result
+	result.ComposeValidate.ComposeValidator = result
 
 	return result
 }
@@ -25,7 +25,7 @@ func (receiver *Boolean) Name() string {
 	return BooleanName
 }
 
-func (receiver *Boolean) ValidateT(data bool) error {
+func (receiver *Boolean) Validate(data bool) error {
 
 	if receiver.Boolean == data {
 

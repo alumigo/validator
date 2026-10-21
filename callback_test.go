@@ -18,7 +18,7 @@ func TestCallback(t *testing.T) {
 
 	tests := []struct {
 		name      string
-		validator ValidatorT[string]
+		validator Validator[string]
 		param     string
 		error     error
 	}{
@@ -38,7 +38,7 @@ func TestCallback(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			err := tc.validator.ValidateT(tc.param)
+			err := tc.validator.Validate(tc.param)
 			assert.Equal(t, tc.error, err)
 		})
 	}

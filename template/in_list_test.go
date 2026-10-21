@@ -17,10 +17,10 @@ func TestInList(t *testing.T) {
 	mapped, err := container.NewMapLanguageFromTemplateKey[validator.Error](tpl, language.English, false, nil)
 	assert.NoError(t, err)
 
-	for lang, v := range mapped.IterateT {
+	for lang, v := range mapped.Iterate {
 
 		result, ok, err := v.Convert(
-			validator.NewInList([]string{"A", "B"}).ValidateT("C"),
+			validator.NewInList([]string{"A", "B"}).Validate("C"),
 		)
 		assert.NoError(t, err, lang)
 		assert.True(t, ok, lang)

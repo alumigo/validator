@@ -1,10 +1,10 @@
 package validator
 
 type ComposeValidate[Result any] struct {
-	ComposeValidatorT[Result]
+	ComposeValidator[Result]
 }
 
-func (this *ComposeValidate[Type]) Validate(value any) error {
+func (this *ComposeValidate[Type]) ValidateAny(value any) error {
 
 	return CallValidatorT[Type](this, value)
 

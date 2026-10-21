@@ -10,7 +10,7 @@ func TestNotEmpty(t *testing.T) {
 
 	tests := []struct {
 		name      string
-		validator ValidatorT[string]
+		validator Validator[string]
 		param     string
 		error     error
 	}{
@@ -30,7 +30,7 @@ func TestNotEmpty(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			err := tc.validator.ValidateT(tc.param)
+			err := tc.validator.Validate(tc.param)
 			assert.Equal(t, tc.error, err)
 		})
 	}
@@ -40,7 +40,7 @@ func TestNotEmptyInt(t *testing.T) {
 
 	tests := []struct {
 		name      string
-		validator ValidatorT[int]
+		validator Validator[int]
 		param     int
 		error     error
 	}{
@@ -60,7 +60,7 @@ func TestNotEmptyInt(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			err := tc.validator.ValidateT(tc.param)
+			err := tc.validator.Validate(tc.param)
 			assert.Equal(t, tc.error, err)
 		})
 	}

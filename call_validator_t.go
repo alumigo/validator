@@ -4,11 +4,11 @@ import (
 	"github.com/alumigo/errors"
 )
 
-func CallValidatorT[Type any](validator ComposeValidatorT[Type], value any) error {
+func CallValidatorT[Type any](validator ComposeValidator[Type], value any) error {
 
 	asserted, ok := value.(Type)
 	if ok {
-		return validator.ValidateT(asserted)
+		return validator.Validate(asserted)
 	}
 
 	var t Type

@@ -9,18 +9,18 @@ import (
 const SliceName = "Slice"
 
 type Slice[S ~[]Type, Type any] struct {
-	Value ValidatorT[Type]
+	Value Validator[Type]
 	ComposeSliceValidatable[S, Type]
 	ComposeTargetT[S]
 }
 
-func NewSlice[S ~[]Type, Type any](validator ValidatorT[Type]) *Slice[S, Type] {
+func NewSlice[S ~[]Type, Type any](validator Validator[Type]) *Slice[S, Type] {
 
 	result := &Slice[S, Type]{
 		Value: validator,
 	}
 
-	result.ComposeValidatorT = result
+	result.ComposeValidator = result
 
 	return result
 }
@@ -29,13 +29,13 @@ func (receiver *Slice[S, Type]) Name() string {
 	return SliceName
 }
 
-func (receiver *Slice[S, Type]) ValidateT(data S) error {
+func (receiver *Slice[S, Type]) Validate(data S) error {
 
 	errs := make(errors.Map, len(data))
 
 	for i, element := range data {
 
-		e := receiver.Value.ValidateT(element)
+		e := receiver.Value.Validate(element)
 		if e == nil {
 			continue
 		}

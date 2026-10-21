@@ -14,8 +14,8 @@ func NewNotEmpty[Type comparable]() *NotEmpty[Type] {
 
 	result := &NotEmpty[Type]{}
 
-	result.ComposeValidatable.ComposeValidatorT = result
-	result.ComposeValidate.ComposeValidatorT = result
+	result.ComposeValidatable.ComposeValidator = result
+	result.ComposeValidate.ComposeValidator = result
 
 	return result
 }
@@ -24,7 +24,7 @@ func (receiver *NotEmpty[Type]) Name() string {
 	return NotEmptyName
 }
 
-func (receiver *NotEmpty[Type]) ValidateT(data Type) error {
+func (receiver *NotEmpty[Type]) Validate(data Type) error {
 
 	if receiver.Empty != data {
 		return nil
