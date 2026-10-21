@@ -3,6 +3,7 @@ package message
 import (
 	"github.com/alumigo/errors/translator"
 	template2 "github.com/alumigo/template"
+	translator2 "github.com/alumigo/translator"
 	container2 "github.com/alumigo/translator/container"
 	conversion2 "github.com/alumigo/translator/conversion"
 	"github.com/alumigo/validator"
@@ -10,7 +11,7 @@ import (
 	"golang.org/x/text/language"
 )
 
-func All(m translator.Translator) ([]translator.Translator, error) {
+func All(m translator2.TranslatorAny) ([]translator2.TranslatorAny, error) {
 
 	valueCallback, err := conversion2.NewValueEn()
 	if err != nil {
@@ -22,11 +23,11 @@ func All(m translator.Translator) ([]translator.Translator, error) {
 		return nil, err
 	}
 
-	messages := translator.Translators{}
+	messages := translator2.TranslatorsAny{}
 
 	templates := make(map[string]func() (template2.Template, error))
 	templates[validator.BooleanName] = func() (template2.Template, error) {
-		return template.NewBoolean(nil, valueCallback.ConvertParamT)
+		return template.NewBoolean(nil, template2.CallbackFromConversion(valueCallback.Convert))
 	}
 	templates[validator.InListName] = func() (template2.Template, error) {
 		return template.NewInList(nil)
@@ -35,13 +36,13 @@ func All(m translator.Translator) ([]translator.Translator, error) {
 		return template.NewNotInList(nil)
 	}
 	templates[validator.LengthName] = func() (template2.Template, error) {
-		return template.NewLength(nil, typeCallback.ConvertParamT)
+		return template.NewLength(nil, template2.CallbackFromConversion(typeCallback.Convert))
 	}
 	templates[validator.MinimumName] = func() (template2.Template, error) {
-		return template.NewMinimum(nil, valueCallback.ConvertParamT)
+		return template.NewMinimum(nil, template2.CallbackFromConversion(valueCallback.Convert))
 	}
 	templates[validator.MaximumName] = func() (template2.Template, error) {
-		return template.NewMaximum(nil, valueCallback.ConvertParamT)
+		return template.NewMaximum(nil, template2.CallbackFromConversion(valueCallback.Convert))
 	}
 	templates[validator.NotEmptyName] = func() (template2.Template, error) {
 		return template.NewNotEmpty(nil)

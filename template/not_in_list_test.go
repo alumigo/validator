@@ -19,7 +19,7 @@ func TestNotInList(t *testing.T) {
 
 	for lang, v := range mapped.Iterate {
 
-		result, ok, err := v.Convert(
+		result, ok, err := v.ConvertAny(
 			validator.NewNotInList([]string{"A", "B"}).Validate("B"),
 		)
 		assert.NoError(t, err, lang)

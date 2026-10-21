@@ -19,7 +19,7 @@ func TestNotNil(t *testing.T) {
 
 	for lang, v := range mapped.Iterate {
 
-		result, ok, err := v.Convert(
+		result, ok, err := v.ConvertAny(
 			validator.NewNotNil[string]().Validate(nil),
 		)
 		assert.NoError(t, err, lang)

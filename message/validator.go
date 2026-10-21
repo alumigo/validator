@@ -3,22 +3,22 @@ package message
 import (
 	"github.com/alumigo/container"
 	"github.com/alumigo/conversion"
-	"github.com/alumigo/errors/translator"
+	"github.com/alumigo/translator"
 	"github.com/alumigo/validator"
 	"golang.org/x/text/language"
 )
 
 type Validator struct {
-	translator container.MapContainer[language.Tag, conversion.SourceAny[validator.Error]]
-	message    translator.Translator
+	translator container.MapContainer[language.Tag, conversion.Conversion[validator.Error, any]]
+	message    translator.TranslatorAny
 	name       string
-	translator.ComposeTranslator[validator.Error]
+	translator.ComposeFromAny[validator.Error, any]
 }
 
 func NewValidator(
 	name string,
-	translator container.MapContainer[language.Tag, conversion.SourceAny[validator.Error]],
-	message translator.Translator,
+	translator container.MapContainer[language.Tag, conversion.Conversion[validator.Error, any]],
+	message translator.TranslatorAny,
 ) *Validator {
 
 	result := &Validator{
@@ -26,31 +26,31 @@ func NewValidator(
 		message:    message,
 		name:       name,
 	}
-	result.ComposeTranslator.TranslatorT = result
+	result.ComposeFromAny.Translator = result
 
 	return result
 }
 
-func (this *Validator) TranslateT(value validator.Error, lang language.Tag) (any, bool, error) {
+func (this *Validator) Translate(value validator.Error, lang language.Tag) (any, bool, error) {
 
 	if value.Validator().Name() != this.name {
 		return nil, false, nil
 	}
 
-	translator, ok, err := this.translator.GetItem(lang)
+	trans, ok, err := this.translator.GetItem(lang)
 	if !ok || err != nil {
 		return nil, ok, err
 	}
 
-	result, err2 := translator.ConvertFrom(value)
-	if err2 != nil {
-		return nil, false, err2
+	result, ok, err2 := trans.Convert(value)
+	if !ok || err2 != nil {
+		return nil, ok, err2
 	}
 
 	prev := value.Unwrap()
 	if prev != nil {
 
-		result2, ok2, err3 := this.message.TranslateP(prev, lang)
+		result2, ok2, err3 := this.message.TranslateAny(prev, lang)
 
 		if !ok2 || err3 != nil {
 			return nil, ok2, err3

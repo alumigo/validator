@@ -120,11 +120,11 @@ func TestAll(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 
-			parents := translator.Translators{}
+			parents := translator.TranslatorsAny{}
 			messages := function.ReturnOrPanic(All(&parents))
 			parents = append(parents, messages...)
 
-			result, ok, err := parents.TranslateP(tc.argError, tc.argLanguage)
+			result, ok, err := parents.TranslateAny(tc.argError, tc.argLanguage)
 			assert.Equal(t, tc.resultError, err)
 			assert.Equal(t, tc.resultOk, ok)
 			assert.Equal(t, tc.resultValue, result)

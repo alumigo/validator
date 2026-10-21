@@ -76,7 +76,7 @@ func TestValidatorsTLength(t *testing.T) {
 func TestValidatorsTAddValidators(t *testing.T) {
 	v1 := NewNotEmpty[string]()
 	vt := Validators[string]{}
-	vt.AddValidators([]ValidatorAny{v1})
+	vt.AddAny([]ValidatorAny{v1})
 	assert.Equal(t, 1, vt.Length())
 }
 
@@ -84,14 +84,14 @@ func TestValidatorsTSetValidators(t *testing.T) {
 	v1 := NewNotEmpty[string]()
 	v2 := NewNotEmpty[string]()
 	vt := Validators[string]{v1}
-	vt.SetValidators([]ValidatorAny{v2})
+	vt.SetAny([]ValidatorAny{v2})
 	assert.Equal(t, 1, vt.Length())
 }
 
 func TestValidatorsTAddValidatorsT(t *testing.T) {
 	v1 := NewNotEmpty[string]()
 	vt := Validators[string]{}
-	vt.AddValidatorsT([]Validator[string]{v1})
+	vt.Add([]Validator[string]{v1})
 	assert.Equal(t, 1, vt.Length())
 }
 

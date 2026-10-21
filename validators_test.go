@@ -58,7 +58,7 @@ func TestValidatorsAny(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			err := tc.vs.Validate(tc.param)
+			err := tc.vs.ValidateAny(tc.param)
 			assert.Equal(t, tc.error, err)
 		})
 	}
@@ -66,7 +66,7 @@ func TestValidatorsAny(t *testing.T) {
 
 func TestValidatorsName(t *testing.T) {
 	vs := ValidatorsAny{}
-	assert.Equal(t, "Validators", vs.Name())
+	assert.Equal(t, "ValidatorsAny", vs.Name())
 }
 
 func TestValidatorsLength(t *testing.T) {
@@ -78,15 +78,15 @@ func TestValidatorsLength(t *testing.T) {
 func TestValidatorsAddValidators(t *testing.T) {
 	v1 := NewNotEmpty[string]()
 	vs := ValidatorsAny{}
-	vs.AddValidators([]ValidatorAny{v1})
+	vs.AddAny([]ValidatorAny{v1})
 	assert.Equal(t, 1, vs.Length())
 }
 
 func TestValidatorsSetValidators(t *testing.T) {
 	v1 := NewNotEmpty[string]()
 	v2 := NewNotEmpty[int]()
-	vs := ValidatorsAny{v1}
-	vs.SetValidators([]ValidatorAny{v2})
+	vs := Validators[string]{v1}
+	vs.AddAny([]ValidatorAny{v2})
 	assert.Equal(t, 1, vs.Length())
 }
 
