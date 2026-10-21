@@ -124,7 +124,7 @@ func TestAll(t *testing.T) {
 			messages := function.ReturnOrPanic(All(&parents))
 			parents = append(parents, messages...)
 
-			result, ok, err := parents.Translate(tc.argError, tc.argLanguage)
+			result, ok, err := parents.TranslateP(tc.argError, tc.argLanguage)
 			assert.Equal(t, tc.resultError, err)
 			assert.Equal(t, tc.resultOk, ok)
 			assert.Equal(t, tc.resultValue, result)
