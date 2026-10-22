@@ -24,11 +24,12 @@ func ValidatorsValidate[V ValidatorAny](this []V, value any) error {
 		}
 	}
 
-	if len(errs) > 0 {
-
-		return errs
+	switch len(errs) {
+	case 0:
+		return nil
+	case 1:
+		return errs[0]
+	default:
+		return nil
 	}
-
-	return nil
-
 }

@@ -3,8 +3,8 @@ package validator
 const LengthName = "Length"
 
 type ComposeLength[Vr Validator[S], S ~[]V | ~string | ~map[K]V | chan V, K comparable, V any] struct {
-	ValidatorT Vr
-	Length     Validator[int]
+	Validator Vr
+	Length    Validator[int]
 }
 
 func NewComposeLength[Vr Validator[S], S ~[]V | ~string | ~map[K]V | chan V, K comparable, V any](
@@ -13,8 +13,8 @@ func NewComposeLength[Vr Validator[S], S ~[]V | ~string | ~map[K]V | chan V, K c
 ) *ComposeLength[Vr, S, K, V] {
 
 	result := &ComposeLength[Vr, S, K, V]{
-		ValidatorT: validator,
-		Length:     length,
+		Validator: validator,
+		Length:    length,
 	}
 
 	return result
@@ -32,5 +32,5 @@ func (this *ComposeLength[Vr, S, K, V]) Validate(data S) (err error) {
 		return nil
 	}
 
-	return NewErrorValidator[Vr](this.ValidatorT, data, err)
+	return NewErrorValidator[Vr](this.Validator, data, err)
 }
