@@ -123,7 +123,7 @@ func TestValidatorsTValidate(t *testing.T) {
 		{
 			name:  "fail - empty string",
 			param: "",
-			error: aerrors.Errors{NewErrorValidator(v1, "", nil)},
+			error: NewErrorValidator(v1, "", nil),
 		},
 	}
 

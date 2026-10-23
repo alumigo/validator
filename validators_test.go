@@ -3,7 +3,6 @@ package validator
 import (
 	"testing"
 
-	aerrors "github.com/alumigo/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -34,7 +33,7 @@ func TestValidatorsAny(t *testing.T) {
 			name:  "fail - matching validator fails",
 			vs:    ValidatorsAny{v1},
 			param: "",
-			error: aerrors.Errors{NewErrorValidator(v1, "", nil)},
+			error: NewErrorValidator(v1, "", nil),
 		},
 		{
 			name:  "success - non-matching type is skipped",
