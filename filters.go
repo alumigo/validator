@@ -2,7 +2,7 @@ package validator
 
 import "github.com/gookit/goutil/arrutil"
 
-func FiltersT[Type any](
+func Filters[Type any](
 	validators []ValidatorAny,
 	extra func(ValidatorAny) (Validator[Type], bool),
 ) []Validator[Type] {

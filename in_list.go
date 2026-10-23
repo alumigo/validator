@@ -9,7 +9,7 @@ const InListName = "InList"
 type InList[Type comparable] struct {
 	List []Type
 
-	ComposeTargetT[Type]
+	ComposeTarget[Type]
 	ComposeValidatable[Type]
 	ComposeValidate[Type]
 }

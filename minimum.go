@@ -10,7 +10,7 @@ type Minimum[Type number.Number] struct {
 	Minimum   Type
 	Inclusive bool
 
-	ComposeTargetT[Type]
+	ComposeTarget[Type]
 	ComposeValidatable[Type]
 	ComposeValidate[Type]
 }

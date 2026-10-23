@@ -5,7 +5,7 @@ const CallbackName = "Callback"
 type Callback[T any] struct {
 	callback func(T) error
 
-	ComposeTargetT[T]
+	ComposeTarget[T]
 	ComposeValidatable[T]
 	ComposeValidate[T]
 }

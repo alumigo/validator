@@ -13,7 +13,7 @@ type Map[M ~map[K]V, K comparable, V any] struct {
 	Value Validator[V]
 
 	ComposeMapValidatable[M, K, V]
-	ComposeTargetT[M]
+	ComposeTarget[M]
 }
 
 func NewMap[M ~map[K]V, K comparable, V any](

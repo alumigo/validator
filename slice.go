@@ -11,7 +11,7 @@ const SliceName = "Slice"
 type Slice[S ~[]Type, Type any] struct {
 	Value Validator[Type]
 	ComposeSliceValidatable[S, Type]
-	ComposeTargetT[S]
+	ComposeTarget[S]
 }
 
 func NewSlice[S ~[]Type, Type any](validator Validator[Type]) *Slice[S, Type] {

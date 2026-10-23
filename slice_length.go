@@ -4,7 +4,7 @@ type SliceLength[S ~[]E, E any] struct {
 	*ComposeLength[*SliceLength[S, E], S, any, E]
 
 	ComposeSliceValidatable[S, E]
-	ComposeTargetT[S]
+	ComposeTarget[S]
 }
 
 func NewSliceLength[S ~[]E, E any](validator Validator[int]) *SliceLength[S, E] {

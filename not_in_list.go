@@ -5,7 +5,7 @@ const NotInListName = "NotInList"
 type NotInList[Type comparable] struct {
 	List []Type
 
-	ComposeTargetT[Type]
+	ComposeTarget[Type]
 	ComposeValidatable[Type]
 	ComposeValidate[Type]
 }

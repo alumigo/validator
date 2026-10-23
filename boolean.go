@@ -4,7 +4,7 @@ const BooleanName = "Boolean"
 
 type Boolean struct {
 	Boolean bool
-	ComposeTargetT[bool]
+	ComposeTarget[bool]
 	ComposeValidatable[bool]
 	ComposeValidate[bool]
 }

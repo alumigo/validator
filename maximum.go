@@ -10,7 +10,7 @@ type Maximum[Type number.Number] struct {
 	Maximum   Type
 	Inclusive bool
 
-	ComposeTargetT[Type]
+	ComposeTarget[Type]
 	ComposeValidatable[Type]
 	ComposeValidate[Type]
 }

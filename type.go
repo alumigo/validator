@@ -7,7 +7,7 @@ import (
 const TypeName = "Type"
 
 type Type[GeneralType any, SpecificType any] struct {
-	ComposeTargetT[GeneralType]
+	ComposeTarget[GeneralType]
 	ComposeValidatable[GeneralType]
 	ComposeValidate[GeneralType]
 }

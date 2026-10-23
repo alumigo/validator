@@ -4,7 +4,7 @@ import (
 	"github.com/alumigo/errors"
 )
 
-func CallValidatorT[Type any](validator ComposeValidator[Type], value any) error {
+func CallValidator[Type any](validator ComposeValidator[Type], value any) error {
 
 	asserted, ok := value.(Type)
 	if ok {

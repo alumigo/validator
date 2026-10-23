@@ -5,7 +5,7 @@ const NotNilName = "NotNil"
 type NotNil[Type any] struct {
 	Value Validator[Type]
 
-	ComposeTargetT[*Type]
+	ComposeTarget[*Type]
 	ComposeValidatable[*Type]
 	ComposeValidate[*Type]
 }
@@ -48,7 +48,7 @@ func (receiver *NotNil[Type]) ValidateAny(value any) error {
 		return receiver.Validate(nil)
 	}
 
-	return CallValidatorT[*Type](receiver, value)
+	return CallValidator[*Type](receiver, value)
 
 }
 

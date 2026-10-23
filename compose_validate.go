@@ -6,6 +6,6 @@ type ComposeValidate[Result any] struct {
 
 func (this *ComposeValidate[Type]) ValidateAny(value any) error {
 
-	return CallValidatorT[Type](this, value)
+	return CallValidator[Type](this, value)
 
 }

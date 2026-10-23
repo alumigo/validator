@@ -9,7 +9,7 @@ const FileHeaderLengthName = "FileHeaderLength"
 type FileHeaderLength struct {
 	Length Validator[int64]
 
-	ComposeTargetT[*multipart.FileHeader]
+	ComposeTarget[*multipart.FileHeader]
 	ComposeValidatable[*multipart.FileHeader]
 	ComposeValidate[*multipart.FileHeader]
 }

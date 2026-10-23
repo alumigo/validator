@@ -3,7 +3,7 @@ package validator
 type StringLengths struct {
 	*ComposeLength[*StringLengths, string, any, any]
 
-	ComposeTargetT[string]
+	ComposeTarget[string]
 	ComposeValidatable[string]
 	ComposeValidate[string]
 }

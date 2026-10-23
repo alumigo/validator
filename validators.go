@@ -1,56 +1,91 @@
 package validator
 
 import (
+	"github.com/alumigo/errors"
 	"github.com/samber/lo"
 )
 
-type ValidatorsAny []ValidatorAny
+type Validators[Type any] []Validator[Type]
 
-func (this ValidatorsAny) Name() string {
-	return "ValidatorsAny"
+func (this Validators[Type]) Name() string {
+
+	return "ValidatorsT"
 }
 
-func (this ValidatorsAny) Length() int {
+func (this Validators[Type]) Target() any {
+
+	var target Type
+	return target
+
+}
+
+func (this Validators[Type]) Length() int {
 
 	return len(this)
 }
 
-func (this ValidatorsAny) Target() any {
+func (this *Validators[Type]) AddAny(convertibles []ValidatorAny) {
 
-	return nil
+	filtered := Filters[Type](convertibles, nil)
+	*this = lo.Uniq(append(*this, filtered...))
+}
+
+func (this *Validators[Type]) SetAny(convertibles []ValidatorAny) {
+
+	filtered := Filters[Type](convertibles, nil)
+	*this = filtered
 
 }
 
-func (this *ValidatorsAny) AddAny(convertibles []ValidatorAny) {
+func (this *Validators[Type]) Add(convertibles []Validator[Type]) {
 
 	*this = lo.Uniq(append(*this, convertibles...))
 }
 
-func (this ValidatorsAny) Validators() []ValidatorAny {
+func (this *Validators[Type]) Set(convertibles []Validator[Type]) {
 
-	return this
+	*this = lo.Uniq(convertibles)
 }
 
-func (this *ValidatorsAny) SetAny(convertibles []ValidatorAny) {
+func (this Validators[Type]) Validators() []ValidatorAny {
 
-	*this = convertibles
-
+	return lo.Map(this, func(item Validator[Type], _ int) ValidatorAny {
+		return item
+	})
 }
 
-func (this ValidatorsAny) Validatable(data any) (ok bool) {
+func (this Validators[Type]) Validatable(data any) (ok bool) {
 
-	for _, validator := range this {
-
-		ok = validator.Validatable(data)
-		if ok {
-			return
-		}
-	}
-
+	_, ok = data.(Type)
 	return
 }
 
-func (this ValidatorsAny) ValidateAny(value any) error {
+func (this Validators[Type]) Validate(value Type) error {
+
+	length := len(this)
+	if length == 0 {
+		return nil
+	}
+
+	errs := make(errors.Errors, 0, length)
+
+	for _, validator := range this {
+
+		err := validator.Validate(value)
+
+		if err != nil {
+			errs = append(errs, err)
+		}
+	}
+
+	if len(errs) > 0 {
+		return errs
+	}
+
+	return nil
+}
+
+func (this Validators[Type]) ValidateAny(value any) error {
 
 	return ValidatorsValidate(this, value)
 

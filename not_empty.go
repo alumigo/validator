@@ -5,7 +5,7 @@ const NotEmptyName = "NotEmpty"
 type NotEmpty[Type comparable] struct {
 	Empty Type
 
-	ComposeTargetT[Type]
+	ComposeTarget[Type]
 	ComposeValidatable[Type]
 	ComposeValidate[Type]
 }
