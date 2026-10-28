@@ -1,31 +1,40 @@
 package template
 
-//
-//import (
-//	"testing"
-//
-//	"github.com/alumigo/translator/container"
-//	"github.com/alumigo/validator"
-//	"github.com/stretchr/testify/assert"
-//	"golang.org/x/text/language"
-//)
-//
-//func TestNotNil(t *testing.T) {
-//
-//	tpl, err := NewNotNil(nil)
-//	assert.NoError(t, err)
-//
-//	mapped, err := container.NewMapLanguageFromTemplateKey[validator.Error](tpl, language.English, false, nil)
-//	assert.NoError(t, err)
-//
-//	for lang, v := range mapped.Iterate {
-//
-//		result, ok, err := v.ConvertAny(
-//			validator.NewNotNil[string]().Validate(nil),
-//		)
-//		assert.NoError(t, err, lang)
-//		assert.True(t, ok, lang)
-//		assert.NotEmpty(t, result, lang)
-//	}
-//
-//}
+import (
+	"testing"
+
+	"github.com/alumigo/template"
+	"github.com/alumigo/translator/container"
+	"github.com/alumigo/validator"
+	"github.com/stretchr/testify/assert"
+	"golang.org/x/text/language"
+)
+
+func TestNotNil(t *testing.T) {
+
+	tpl, err := NewNotNil(nil)
+	assert.NoError(t, err)
+
+	mapped, err := template.SplitLanguage(tpl, false)
+	assert.NoError(t, err)
+
+	tm := container.NewMapLanguageWithDefaultLanguage[template.Template](mapped, language.English, nil)
+
+	c := container.NewMapLanguageWrapConversion[validator.Error](tm)
+
+	for _, lang := range c.Languages() {
+
+		converter, ok, err := c.Convert([]language.Tag{lang})
+		assert.NoError(t, err, lang)
+		assert.True(t, ok, lang)
+		assert.NotEmpty(t, converter, lang)
+
+		result, ok, err := converter.ConvertAny(
+			validator.NewNotNil[string]().Validate(nil),
+		)
+		assert.NoError(t, err, lang)
+		assert.True(t, ok, lang)
+		assert.NotEmpty(t, result, lang)
+	}
+
+}

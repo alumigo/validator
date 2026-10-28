@@ -24,9 +24,6 @@ func TestBoolean(t *testing.T) {
 
 	c := container.NewMapLanguageWrapConversion[validator.Error](tm)
 
-	//mapped, err := container.NewMapLanguageFromTemplateKey[validator.Error](tpl, language.English, false, nil)
-	//assert.NoError(t, err)
-
 	for _, lang := range c.Languages() {
 
 		converter, ok, err := c.Convert([]language.Tag{lang})
