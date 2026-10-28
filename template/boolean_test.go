@@ -17,12 +17,24 @@ func TestBoolean(t *testing.T) {
 	tpl, err := NewBoolean(nil, template.CallbackFromConversion(function.ReturnOrPanic(conversion2.NewValueEn()).Convert))
 	assert.NoError(t, err)
 
-	mapped, err := container.NewMapLanguageFromTemplateKey[validator.Error](tpl, language.English, false, nil)
+	mapped, err := template.SplitLanguage(tpl, false)
 	assert.NoError(t, err)
 
-	for lang, v := range mapped.Iterate {
+	tm := container.NewMapLanguageWithDefaultLanguage[template.Template](mapped, language.English, nil)
 
-		result, ok, err := v.ConvertAny(
+	c := container.NewMapLanguageWrapConversion[validator.Error](tm)
+
+	//mapped, err := container.NewMapLanguageFromTemplateKey[validator.Error](tpl, language.English, false, nil)
+	//assert.NoError(t, err)
+
+	for _, lang := range c.Languages() {
+
+		converter, ok, err := c.Convert([]language.Tag{lang})
+		assert.NoError(t, err, lang)
+		assert.True(t, ok, lang)
+		assert.NotEmpty(t, converter, lang)
+
+		result, ok, err := converter.ConvertAny(
 			validator.NewBoolean(true).Validate(false),
 		)
 		assert.NoError(t, err, lang)

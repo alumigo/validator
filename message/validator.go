@@ -1,7 +1,6 @@
 package message
 
 import (
-	"github.com/alumigo/container"
 	"github.com/alumigo/conversion"
 	"github.com/alumigo/translator"
 	"github.com/alumigo/validator"
@@ -9,15 +8,16 @@ import (
 )
 
 type Validator struct {
-	translator container.MapContainer[language.Tag, conversion.Conversion[validator.Error, any]]
-	message    translator.TranslatorAny
-	name       string
+	translator conversion.Conversion[[]language.Tag, conversion.Conversion[validator.Error, any]]
+
+	message translator.TranslatorAny
+	name    string
 	translator.ComposeFromAny[validator.Error, any]
 }
 
 func NewValidator(
 	name string,
-	translator container.MapContainer[language.Tag, conversion.Conversion[validator.Error, any]],
+	translator conversion.Conversion[[]language.Tag, conversion.Conversion[validator.Error, any]],
 	message translator.TranslatorAny,
 ) *Validator {
 
@@ -31,13 +31,18 @@ func NewValidator(
 	return result
 }
 
-func (this *Validator) Translate(value validator.Error, lang language.Tag) (any, bool, error) {
+//func (this *Validator) Languages() []language.Tag {
+//
+//	return this.translator.Languages()
+//}
+
+func (this *Validator) Translate(value validator.Error, lang []language.Tag) (any, bool, error) {
 
 	if value.Validator().Name() != this.name {
 		return nil, false, nil
 	}
 
-	trans, ok, err := this.translator.GetItem(lang)
+	trans, ok, err := this.translator.Convert(lang)
 	if !ok || err != nil {
 		return nil, ok, err
 	}

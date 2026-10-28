@@ -14,7 +14,7 @@ func TestAll(t *testing.T) {
 
 	tests := []struct {
 		name        string
-		argLanguage language.Tag
+		argLanguage []language.Tag
 		argError    error
 		resultValue any
 		resultOk    any
@@ -22,21 +22,21 @@ func TestAll(t *testing.T) {
 	}{
 		{
 			name:        "Boolean( true",
-			argLanguage: language.English,
+			argLanguage: []language.Tag{language.English},
 			argError:    validator.NewBoolean(true).ValidateAny(false),
 			resultValue: "must a boolean true",
 			resultOk:    true,
 		},
 		{
 			name:        "InList",
-			argLanguage: language.English,
+			argLanguage: []language.Tag{language.English},
 			argError:    validator.NewInList([]string{"A", "B"}).ValidateAny("C"),
 			resultValue: "must one of A, B",
 			resultOk:    true,
 		},
 		{
 			name:        "SliceLength",
-			argLanguage: language.English,
+			argLanguage: []language.Tag{language.English},
 			argError: validator.NewSliceLength[[]string](
 				validator.NewMinimum[int](1, true),
 			).ValidateAny([]string{}),
@@ -48,7 +48,7 @@ func TestAll(t *testing.T) {
 		},
 		{
 			name:        "Map",
-			argLanguage: language.English,
+			argLanguage: []language.Tag{language.English},
 			argError: validator.NewMap[map[string]string](
 				validator.NewInList([]string{"A", "B"}),
 				validator.NewInList([]string{"A", "B"}),
@@ -70,42 +70,42 @@ func TestAll(t *testing.T) {
 		},
 		{
 			name:        "Maximum",
-			argLanguage: language.English,
+			argLanguage: []language.Tag{language.English},
 			argError:    validator.NewMaximum[int](5, true).ValidateAny(6),
 			resultValue: "must lower or equal than '5', actual '6'.",
 			resultOk:    true,
 		},
 		{
 			name:        "Minimum",
-			argLanguage: language.English,
+			argLanguage: []language.Tag{language.English},
 			argError:    validator.NewMinimum[int](5, true).ValidateAny(4),
 			resultValue: "must greater or equal than '5', actual '4'.",
 			resultOk:    true,
 		},
 		{
 			name:        "NotEmpty",
-			argLanguage: language.English,
+			argLanguage: []language.Tag{language.English},
 			argError:    validator.NewNotEmpty[int]().ValidateAny(0),
 			resultValue: "must not empty",
 			resultOk:    true,
 		},
 		{
 			name:        "NotInList",
-			argLanguage: language.English,
+			argLanguage: []language.Tag{language.English},
 			argError:    validator.NewNotInList([]string{"A", "B"}).ValidateAny("B"),
 			resultValue: "must not one of A, B",
 			resultOk:    true,
 		},
 		{
 			name:        "NotNil",
-			argLanguage: language.English,
+			argLanguage: []language.Tag{language.English},
 			argError:    validator.NewNotNil[*string]().ValidateAny(nil),
 			resultValue: "must not null",
 			resultOk:    true,
 		},
 		{
 			name:        "Slice",
-			argLanguage: language.English,
+			argLanguage: []language.Tag{language.English},
 			argError: validator.NewSlice[[]string](
 				validator.NewInList([]string{"A", "B"}),
 			).ValidateAny([]string{"1"}),

@@ -59,11 +59,20 @@ func All(m translator2.TranslatorAny) ([]translator2.TranslatorAny, error) {
 				return nil, err
 			}
 
-			mapped, err := container2.NewMapLanguageFromTemplateKey[validator.Error](tml, language.English, false, nil)
+			mapped, err := template2.SplitLanguage(tml, false)
 			if err != nil {
 				return nil, err
 			}
-			ms := NewValidator(name, mapped, m)
+
+			t := container2.NewMapLanguageWithDefaultLanguage[template2.Template](mapped, language.English, nil)
+
+			conversions := container2.NewMapLanguageWrapConversion[validator.Error](t)
+
+			//mapped, err := container2.NewMapLanguageFromTemplateKey[validator.Error](tml, language.English, false, nil)
+			//if err != nil {
+			//	return nil, err
+			//}
+			ms := NewValidator(name, conversions, m)
 			messages = append(messages, ms)
 		}
 	}
