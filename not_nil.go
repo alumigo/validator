@@ -3,11 +3,11 @@ package validator
 const NotNilName = "NotNil"
 
 type NotNil[Type any] struct {
-	Value Validator[Type]
-
 	ComposeTarget[*Type]
-	ComposeValidatable[*Type]
-	ComposeValidate[*Type]
+	//ComposeValidatable[*Type]
+	//ComposeValidate[*Type]
+
+	Value Validator[Type]
 }
 
 func NewNotNil[Type any]() *NotNil[Type] {
@@ -21,8 +21,8 @@ func NewNotNilWithValue[Type any](value Validator[Type]) *NotNil[Type] {
 		Value: value,
 	}
 
-	result.ComposeValidatable.ComposeValidator = result
-	result.ComposeValidate.ComposeValidator = result
+	//result.ComposeValidatable.ComposeValidator = result
+	//result.ComposeValidate.ComposeValidator = result
 
 	return result
 }

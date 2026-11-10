@@ -6,6 +6,11 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func TestMinimumCompatibility(t *testing.T) {
+
+	var _ Validator[int] = NewMinimum[int](0, false)
+}
+
 func TestMinimum(t *testing.T) {
 
 	tests := []struct {
