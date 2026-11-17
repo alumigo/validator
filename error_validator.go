@@ -29,7 +29,7 @@ func NewErrorValidator[V ValidatorAny](
 
 func (receiver *ErrorValidator[V]) Error() string {
 
-	return fmt.Sprintf("Validator error: %T, %v", receiver.validator, receiver.Previous)
+	return fmt.Sprintf("Validator error: %T, %s", receiver.validator, receiver.PreviousError.Error())
 }
 
 func (receiver *ErrorValidator[V]) Validator() ValidatorAny {
