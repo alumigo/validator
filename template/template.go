@@ -25,3 +25,6 @@ var Maximum string
 
 //go:embed minimum.tpl
 var Minimum string
+
+//go:embed file_header_length.tpl
+var FileHeaderLength string

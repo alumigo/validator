@@ -27,22 +27,16 @@ func NewFileHeaderLength(validator Validator[int64]) *FileHeaderLength {
 }
 
 func (receiver *FileHeaderLength) Name() string {
+
 	return FileHeaderLengthName
 }
 
 func (receiver *FileHeaderLength) Validate(data *multipart.FileHeader) (err error) {
 
 	err = receiver.Length.Validate(data.Size)
-	if err == nil {
-
-		return nil
+	if err != nil {
+		return NewErrorValidator(receiver, data, err)
 	}
 
-	return NewErrorValidator(
-		receiver,
-		nil,
-
-		err,
-	)
-
+	return nil
 }
