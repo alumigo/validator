@@ -1,3 +1,3 @@
 {{define "en" -}}
-    must not null
+    must not empty
 {{- end}}

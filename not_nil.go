@@ -56,11 +56,7 @@ func (receiver *NotNil[Type]) Validate(data *Type) error {
 
 	if data == nil {
 
-		return NewErrorValidator(
-			receiver,
-			data,
-			nil,
-		)
+		return NewErrorValidator(receiver, data, nil)
 	}
 
 	if receiver.Value != nil {
