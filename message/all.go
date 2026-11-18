@@ -53,6 +53,9 @@ func All(m translator2.TranslatorAny) ([]translator2.TranslatorAny, error) {
 	templates[validator.FileHeaderLengthName] = func() (template2.Template, error) {
 		return template.NewFileHeaderLength(nil)
 	}
+	templates[validator.FileHeaderTypeName] = func() (template2.Template, error) {
+		return template.NewFileHeaderType(nil)
+	}
 
 	{ // templated
 		for name, tmpFn := range templates {

@@ -28,3 +28,6 @@ var Minimum string
 
 //go:embed file_header_length.tpl
 var FileHeaderLength string
+
+//go:embed file_header_type.tpl
+var FileHeaderType string
