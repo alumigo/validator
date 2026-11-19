@@ -100,7 +100,7 @@ func TestAll(t *testing.T) {
 			name:        "NotNil",
 			argLanguage: []language.Tag{language.English},
 			argError:    validator.NewNotNil[*string]().ValidateAny(nil),
-			resultValue: "must not null",
+			resultValue: "must not empty",
 			resultOk:    true,
 		},
 		{

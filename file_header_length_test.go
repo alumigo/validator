@@ -35,7 +35,7 @@ func TestFileHeaderLength(t *testing.T) {
 			param:     &multipart.FileHeader{Size: 0},
 			error: NewErrorValidator(
 				NewFileHeaderLength(minValidator),
-				nil,
+				&multipart.FileHeader{Size: 0},
 				NewErrorValidator(minValidator, int64(0), nil),
 			),
 		},
