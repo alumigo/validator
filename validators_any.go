@@ -21,7 +21,7 @@ func (this ValidatorsAny) Target() any {
 
 }
 
-func (this *ValidatorsAny) AddAny(convertibles []ValidatorAny) {
+func (this *ValidatorsAny) AddAny(convertibles ...ValidatorAny) {
 
 	*this = lo.Uniq(append(*this, convertibles...))
 }
@@ -31,7 +31,7 @@ func (this ValidatorsAny) Validators() []ValidatorAny {
 	return this
 }
 
-func (this *ValidatorsAny) SetAny(convertibles []ValidatorAny) {
+func (this *ValidatorsAny) SetAny(convertibles ...ValidatorAny) {
 
 	*this = convertibles
 

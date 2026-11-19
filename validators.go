@@ -24,25 +24,25 @@ func (this Validators[Type]) Length() int {
 	return len(this)
 }
 
-func (this *Validators[Type]) AddAny(convertibles []ValidatorAny) {
+func (this *Validators[Type]) AddAny(convertibles ...ValidatorAny) {
 
 	filtered := Filters[Type](convertibles, nil)
 	*this = lo.Uniq(append(*this, filtered...))
 }
 
-func (this *Validators[Type]) SetAny(convertibles []ValidatorAny) {
+func (this *Validators[Type]) SetAny(convertibles ...ValidatorAny) {
 
 	filtered := Filters[Type](convertibles, nil)
 	*this = filtered
 
 }
 
-func (this *Validators[Type]) Add(convertibles []Validator[Type]) {
+func (this *Validators[Type]) Add(convertibles ...Validator[Type]) {
 
 	*this = lo.Uniq(append(*this, convertibles...))
 }
 
-func (this *Validators[Type]) Set(convertibles []Validator[Type]) {
+func (this *Validators[Type]) Set(convertibles ...Validator[Type]) {
 
 	*this = lo.Uniq(convertibles)
 }

@@ -18,15 +18,15 @@ type ValidatorAny interface {
 
 type ListAny interface {
 	ValidatorAny
-	AddAny(convertibles []ValidatorAny)
-	SetAny(convertibles []ValidatorAny)
+	AddAny(convertibles ...ValidatorAny)
+	SetAny(convertibles ...ValidatorAny)
 }
 
 type List[S any] interface {
 	ListAny
 	Validator[S]
-	Add(convertibles []Validator[S])
-	Set(convertibles []Validator[S])
+	Add(convertibles ...Validator[S])
+	Set(convertibles ...Validator[S])
 }
 
 //type Assertable interface {
