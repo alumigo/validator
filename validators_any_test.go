@@ -9,7 +9,6 @@ import (
 
 func TestValidatorsAnyCompatibility(t *testing.T) {
 
-	//var _ ValidatorAny = ValidatorsAny{}
 	var _ ListAny = &ValidatorsAny{}
 }
 
@@ -63,11 +62,6 @@ func TestValidatorsAny(t *testing.T) {
 		})
 	}
 }
-
-//func TestValidatorsName(t *testing.T) {
-//	vs := ValidatorsAny{}
-//	assert.Equal(t, "ValidatorsAny", vs.Name())
-//}
 
 func TestValidatorsLength(t *testing.T) {
 	v1 := NewNotEmpty[string]()

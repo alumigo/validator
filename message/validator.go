@@ -31,11 +31,6 @@ func NewValidator(
 	return result
 }
 
-//func (this *Validator) Languages() []language.Tag {
-//
-//	return this.translator.Languages()
-//}
-
 func (this *Validator) Translate(value errors.Error, lang []language.Tag) (any, bool, error) {
 
 	if value.Validator().Name() != this.name {
