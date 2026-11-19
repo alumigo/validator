@@ -1,5 +1,7 @@
 package validator
 
+import "github.com/alumigo/validator/errors"
+
 const BooleanName = "Boolean"
 
 type Boolean struct {
@@ -32,7 +34,7 @@ func (receiver *Boolean) Validate(data bool) error {
 		return nil
 	}
 
-	return NewErrorValidator(
+	return errors.NewValidator(
 		receiver,
 		data,
 		nil,

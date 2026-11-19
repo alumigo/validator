@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/alumigo/errors"
+	errors2 "github.com/alumigo/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -29,7 +30,7 @@ func TestType(t *testing.T) {
 			name:      "fail - value does not implement specific type",
 			validator: NewType[any, *myImpl](),
 			param:     "not a myImpl",
-			error: NewErrorValidator(
+			error: errors2.NewValidator(
 				NewType[any, *myImpl](),
 				"not a myImpl",
 				errors.NewTypeFromValue((*myImpl)(nil), "not a myImpl"),

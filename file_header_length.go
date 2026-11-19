@@ -2,6 +2,8 @@ package validator
 
 import (
 	"mime/multipart"
+
+	"github.com/alumigo/validator/errors"
 )
 
 const FileHeaderLengthName = "FileHeaderLength"
@@ -35,7 +37,7 @@ func (receiver *FileHeaderLength) Validate(data *multipart.FileHeader) (err erro
 
 	err = receiver.Length.Validate(data.Size)
 	if err != nil {
-		return NewErrorValidator(receiver, data, err)
+		return errors.NewValidator(receiver, data, err)
 	}
 
 	return nil

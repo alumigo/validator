@@ -4,6 +4,7 @@ import (
 	"mime/multipart"
 	"testing"
 
+	"github.com/alumigo/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -33,10 +34,10 @@ func TestFileHeaderLength(t *testing.T) {
 			name:      "fail - size below minimum",
 			validator: NewFileHeaderLength(minValidator),
 			param:     &multipart.FileHeader{Size: 0},
-			error: NewErrorValidator(
+			error: errors.NewValidator(
 				NewFileHeaderLength(minValidator),
 				&multipart.FileHeader{Size: 0},
-				NewErrorValidator(minValidator, int64(0), nil),
+				errors.NewValidator(minValidator, int64(0), nil),
 			),
 		},
 	}

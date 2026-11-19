@@ -3,12 +3,13 @@ package validator
 import (
 	"testing"
 
+	"github.com/alumigo/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 
 func TestValidatorsAnyCompatibility(t *testing.T) {
 
-	var _ ValidatorAny = ValidatorsAny{}
+	//var _ ValidatorAny = ValidatorsAny{}
 	var _ ListAny = &ValidatorsAny{}
 }
 
@@ -33,7 +34,7 @@ func TestValidatorsAny(t *testing.T) {
 			name:  "fail - matching validator fails",
 			vs:    ValidatorsAny{v1},
 			param: "",
-			error: NewErrorValidator(v1, "", nil),
+			error: errors.NewValidator(v1, "", nil),
 		},
 		{
 			name:  "success - non-matching type is skipped",
@@ -63,30 +64,30 @@ func TestValidatorsAny(t *testing.T) {
 	}
 }
 
-func TestValidatorsName(t *testing.T) {
-	vs := ValidatorsAny{}
-	assert.Equal(t, "ValidatorsAny", vs.Name())
-}
+//func TestValidatorsName(t *testing.T) {
+//	vs := ValidatorsAny{}
+//	assert.Equal(t, "ValidatorsAny", vs.Name())
+//}
 
 func TestValidatorsLength(t *testing.T) {
 	v1 := NewNotEmpty[string]()
 	vs := ValidatorsAny{v1}
-	assert.Equal(t, 1, vs.Length())
+	assert.Equal(t, 1, len(vs))
 }
 
 func TestValidatorsAddValidators(t *testing.T) {
 	v1 := NewNotEmpty[string]()
 	vs := ValidatorsAny{}
-	vs.AddAny([]ValidatorAny{v1})
-	assert.Equal(t, 1, vs.Length())
+	vs.AddAny(v1)
+	assert.Equal(t, 1, len(vs))
 }
 
 func TestValidatorsSetValidators(t *testing.T) {
 	v1 := NewNotEmpty[string]()
 	v2 := NewNotEmpty[int]()
 	vs := Validators[string]{v1}
-	vs.AddAny([]ValidatorAny{v2})
-	assert.Equal(t, 1, vs.Length())
+	vs.AddAny(v2)
+	assert.Equal(t, 1, len(vs))
 }
 
 func TestValidatorsValidatable(t *testing.T) {

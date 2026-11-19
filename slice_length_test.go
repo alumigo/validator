@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	errors2 "github.com/alumigo/errors"
+	"github.com/alumigo/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -49,10 +50,10 @@ func TestSliceLength(t *testing.T) {
 			validator:   NewSliceLength[[]string, string](NewMinimum[int](2, true)),
 			param:       []string{"a"},
 			validatable: true,
-			error: NewErrorValidator(
+			error: errors.NewValidator(
 				NewSliceLength[[]string, string](NewMinimum[int](2, true)),
 				[]string{"a"},
-				NewErrorValidator(NewMinimum[int](2, true), 1, nil),
+				errors.NewValidator(NewMinimum[int](2, true), 1, nil),
 			),
 		},
 		{
@@ -130,10 +131,10 @@ func TestSliceLengthSpecific(t *testing.T) {
 			validator:   NewSliceLength[SliceOfString, string](NewMinimum[int](2, true)),
 			param:       SliceOfString{"a"},
 			validatable: true,
-			error: NewErrorValidator(
+			error: errors.NewValidator(
 				NewSliceLength[SliceOfString, string](NewMinimum[int](2, true)),
 				SliceOfString{"a"},
-				NewErrorValidator(NewMinimum[int](2, true), 1, nil),
+				errors.NewValidator(NewMinimum[int](2, true), 1, nil),
 			),
 		},
 		{

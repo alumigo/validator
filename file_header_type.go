@@ -6,6 +6,8 @@ import (
 	"mime/multipart"
 	"net/http"
 	"reflect"
+
+	"github.com/alumigo/validator/errors"
 )
 
 const FileHeaderTypeName = "FileHeaderType"
@@ -39,7 +41,7 @@ func (receiver *FileHeaderType) Validate(fh *multipart.FileHeader) error {
 
 	f, err := fh.Open()
 	if err != nil {
-		return NewErrorValidator(receiver, fh, err)
+		return errors.NewValidator(receiver, fh, err)
 	}
 	defer func() {
 		closeErr := f.Close()
@@ -52,13 +54,13 @@ func (receiver *FileHeaderType) Validate(fh *multipart.FileHeader) error {
 	buf := make([]byte, 512)
 	_, err = f.Read(buf)
 	if err != nil && err != io.EOF {
-		return NewErrorValidator(receiver, fh, err)
+		return errors.NewValidator(receiver, fh, err)
 	}
 
 	contentType := http.DetectContentType(buf)
 	err = receiver.ContentType.Validate(contentType)
 	if err != nil {
-		return NewErrorValidator(receiver, fh, err)
+		return errors.NewValidator(receiver, fh, err)
 	}
 
 	return nil

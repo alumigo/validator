@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/alumigo/errors"
+	errors2 "github.com/alumigo/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -42,7 +43,7 @@ func TestMapValue(t *testing.T) {
 			validator: NewMapValue[map[string]string, string, string](notEmpty),
 			param:     map[string]string{"a": "hello", "b": ""},
 			error: errors.Map{
-				"b": errors.NewValue("", NewErrorValidator(notEmpty, "", nil)),
+				"b": errors.NewValue("", errors2.NewValidator(notEmpty, "", nil)),
 			},
 		},
 		{
@@ -50,8 +51,8 @@ func TestMapValue(t *testing.T) {
 			validator: NewMapValue[map[string]string, string, string](notEmpty),
 			param:     map[string]string{"a": "", "b": ""},
 			error: errors.Map{
-				"a": errors.NewValue("", NewErrorValidator(notEmpty, "", nil)),
-				"b": errors.NewValue("", NewErrorValidator(notEmpty, "", nil)),
+				"a": errors.NewValue("", errors2.NewValidator(notEmpty, "", nil)),
+				"b": errors.NewValue("", errors2.NewValidator(notEmpty, "", nil)),
 			},
 		},
 	}
@@ -91,7 +92,7 @@ func TestMapKey(t *testing.T) {
 			validator: NewMapKey[map[string]int, string, int](notEmpty),
 			param:     map[string]int{"a": 1, "": 2},
 			error: errors.Map{
-				"": errors.NewKey("", NewErrorValidator(notEmpty, "", nil)),
+				"": errors.NewKey("", errors2.NewValidator(notEmpty, "", nil)),
 			},
 		},
 	}
@@ -131,7 +132,7 @@ func TestMap(t *testing.T) {
 			validator: NewMapKey[map[string]int, string, int](notEmpty),
 			param:     map[string]int{"a": 1, "": 2},
 			error: errors.Map{
-				"": errors.NewKey("", NewErrorValidator(notEmpty, "", nil)),
+				"": errors.NewKey("", errors2.NewValidator(notEmpty, "", nil)),
 			},
 		},
 	}

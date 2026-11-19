@@ -7,6 +7,7 @@ import (
 	container2 "github.com/alumigo/translator/container"
 	conversion2 "github.com/alumigo/translator/conversion"
 	"github.com/alumigo/validator"
+	"github.com/alumigo/validator/errors"
 	"github.com/alumigo/validator/template"
 	"golang.org/x/text/language"
 )
@@ -72,7 +73,7 @@ func All(m translator2.TranslatorAny) ([]translator2.TranslatorAny, error) {
 
 			t := container2.NewMapLanguageWithDefaultLanguage[template2.Template](mapped, language.English, nil)
 
-			conversions := container2.NewMapLanguageWrapConversion[validator.Error](t)
+			conversions := container2.NewMapLanguageWrapConversion[errors.Error](t)
 
 			//mapped, err := container2.NewMapLanguageFromTemplateKey[validator.Error](tml, language.English, false, nil)
 			//if err != nil {

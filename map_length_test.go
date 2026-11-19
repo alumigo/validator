@@ -3,6 +3,7 @@ package validator
 import (
 	"testing"
 
+	"github.com/alumigo/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -30,11 +31,11 @@ func TestMapLength(t *testing.T) {
 			name:      "fail - length below minimum",
 			validator: NewMapLength[map[string]int, string, int](NewMinimum[int](2, true)),
 			param:     map[string]int{"a": 1},
-			error: NewErrorValidator(
+			error: errors.NewValidator(
 				NewMapLength[map[string]int, string, int](NewMinimum[int](2, true)),
 				map[string]int{"a": 1},
 
-				NewErrorValidator(NewMinimum[int](2, true), 1, nil),
+				errors.NewValidator(NewMinimum[int](2, true), 1, nil),
 			),
 		},
 		{

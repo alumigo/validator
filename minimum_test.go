@@ -3,6 +3,7 @@ package validator
 import (
 	"testing"
 
+	"github.com/alumigo/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -35,7 +36,7 @@ func TestMinimum(t *testing.T) {
 			name:      "fail - value below minimum inclusive",
 			validator: NewMinimum[int](5, true),
 			param:     4,
-			error:     NewErrorValidator(NewMinimum[int](5, true), 4, nil),
+			error:     errors.NewValidator(NewMinimum[int](5, true), 4, nil),
 		},
 		{
 			name:      "success - value above minimum exclusive",
@@ -47,13 +48,13 @@ func TestMinimum(t *testing.T) {
 			name:      "fail - value equals minimum exclusive",
 			validator: NewMinimum[int](5, false),
 			param:     5,
-			error:     NewErrorValidator(NewMinimum[int](5, false), 5, nil),
+			error:     errors.NewValidator(NewMinimum[int](5, false), 5, nil),
 		},
 		{
 			name:      "fail - value below minimum exclusive",
 			validator: NewMinimum[int](5, false),
 			param:     4,
-			error:     NewErrorValidator(NewMinimum[int](5, false), 4, nil),
+			error:     errors.NewValidator(NewMinimum[int](5, false), 4, nil),
 		},
 	}
 

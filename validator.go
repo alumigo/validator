@@ -10,25 +10,25 @@ type ComposeValidator[Result any] interface {
 }
 
 type ValidatorAny interface {
-	ValidateAny(data any) error
-	Validatable(data any) bool
+	ComposeValidatorAny
 	Target() any
 	Name() string
 }
 
+type ComposeValidatorAny interface {
+	ValidateAny(data any) error
+	Validatable(data any) bool
+}
+
 type ListAny interface {
-	ValidatorAny
+	ComposeValidatorAny
 	AddAny(convertibles ...ValidatorAny)
 	SetAny(convertibles ...ValidatorAny)
 }
 
 type List[S any] interface {
-	ListAny
-	Validator[S]
+	ComposeValidatorAny
+	ComposeValidator[S]
 	Add(convertibles ...Validator[S])
 	Set(convertibles ...Validator[S])
 }
-
-//type Assertable interface {
-//	Assert() string
-//}

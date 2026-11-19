@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	errors2 "github.com/alumigo/errors"
+	"github.com/alumigo/validator/errors"
 	"github.com/samber/lo"
 	"github.com/stretchr/testify/assert"
 )
@@ -29,7 +30,7 @@ func TestNotNil(t *testing.T) {
 			validator:   NewNotNil[string](),
 			param:       nil,
 			validatable: true,
-			error:       NewErrorValidator(NewNotNil[string](), (*string)(nil), nil),
+			error:       errors.NewValidator(NewNotNil[string](), (*string)(nil), nil),
 		},
 		{
 			name: "success - non-nil pointer with validation",
@@ -47,12 +48,12 @@ func TestNotNil(t *testing.T) {
 			),
 			param:       lo.ToPtr("ab"),
 			validatable: true,
-			error: NewErrorValidator(
+			error: errors.NewValidator(
 				NewStringsLength(
 					NewMinimum[int](3, false)),
 				"ab",
 
-				NewErrorValidator(NewMinimum[int](3, false), 2, nil),
+				errors.NewValidator(NewMinimum[int](3, false), 2, nil),
 			),
 		},
 		{
@@ -62,7 +63,7 @@ func TestNotNil(t *testing.T) {
 			),
 			param:       nil,
 			validatable: true,
-			error: NewErrorValidator(
+			error: errors.NewValidator(
 				NewNotNilWithValue[string](
 					NewStringsLength(NewMinimum[int](3, false)),
 				),

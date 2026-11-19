@@ -3,6 +3,7 @@ package validator
 import (
 	"testing"
 
+	"github.com/alumigo/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -24,7 +25,7 @@ func TestNotEmpty(t *testing.T) {
 			name:      "fail - empty string",
 			validator: NewNotEmpty[string](),
 			param:     "",
-			error:     NewErrorValidator(NewNotEmpty[string](), "", nil),
+			error:     errors.NewValidator(NewNotEmpty[string](), "", nil),
 		},
 	}
 
@@ -54,7 +55,7 @@ func TestNotEmptyInt(t *testing.T) {
 			name:      "fail - zero int",
 			validator: NewNotEmpty[int](),
 			param:     0,
-			error:     NewErrorValidator(NewNotEmpty[int](), 0, nil),
+			error:     errors.NewValidator(NewNotEmpty[int](), 0, nil),
 		},
 	}
 

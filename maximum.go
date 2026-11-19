@@ -2,6 +2,7 @@ package validator
 
 import (
 	"github.com/alumigo/number"
+	"github.com/alumigo/validator/errors"
 )
 
 const MaximumName = "Maximum"
@@ -56,7 +57,7 @@ func (receiver *Maximum[Type]) Validate(value Type) error {
 		return nil
 	}
 
-	return NewErrorValidator(
+	return errors.NewValidator(
 		receiver,
 		value,
 		nil,

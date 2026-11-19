@@ -2,6 +2,7 @@ package validator
 
 import (
 	"github.com/alumigo/number"
+	"github.com/alumigo/validator/errors"
 )
 
 const MinimumName = "Minimum"
@@ -45,7 +46,7 @@ func (receiver *Minimum[Type]) Validate(value Type) error {
 		return nil
 	}
 
-	return NewErrorValidator(
+	return errors.NewValidator(
 		receiver,
 		value,
 		nil,

@@ -4,13 +4,14 @@ import (
 	"testing"
 
 	aerrors "github.com/alumigo/errors"
+	"github.com/alumigo/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 
 func TestValidatorsCompatibility(t *testing.T) {
 
-	var _ ValidatorAny = Validators[string]{}
-	var _ Validator[string] = Validators[string]{}
+	//var _ ValidatorAny = Validators[string]{}
+	//var _ Validator[string] = Validators[string]{}
 	var _ ListAny = &Validators[string]{}
 	var _ List[string] = &Validators[string]{}
 }
@@ -35,7 +36,7 @@ func TestValidators(t *testing.T) {
 			name:  "fail - one validator fails",
 			vt:    Validators[string]{v1},
 			param: "",
-			error: aerrors.Errors{NewErrorValidator(v1, "", nil)},
+			error: aerrors.Errors{errors.NewValidator(v1, "", nil)},
 		},
 		{
 			name:  "success - empty ValidatorsT returns nil",
@@ -48,8 +49,8 @@ func TestValidators(t *testing.T) {
 			vt:    Validators[string]{v1, v1},
 			param: "",
 			error: aerrors.Errors{
-				NewErrorValidator(v1, "", nil),
-				NewErrorValidator(v1, "", nil),
+				errors.NewValidator(v1, "", nil),
+				errors.NewValidator(v1, "", nil),
 			},
 		},
 	}
@@ -62,37 +63,37 @@ func TestValidators(t *testing.T) {
 	}
 }
 
-func TestValidatorsTName(t *testing.T) {
-	vt := Validators[string]{}
-	assert.Equal(t, "ValidatorsT", vt.Name())
-}
+//func TestValidatorsTName(t *testing.T) {
+//	vt := Validators[string]{}
+//	assert.Equal(t, "ValidatorsT", vt.Name())
+//}
 
 func TestValidatorsTLength(t *testing.T) {
 	v1 := NewNotEmpty[string]()
 	vt := Validators[string]{v1, v1}
-	assert.Equal(t, 2, vt.Length())
+	assert.Equal(t, 2, len(vt))
 }
 
 func TestValidatorsTAddValidators(t *testing.T) {
 	v1 := NewNotEmpty[string]()
 	vt := Validators[string]{}
-	vt.AddAny([]ValidatorAny{v1})
-	assert.Equal(t, 1, vt.Length())
+	vt.AddAny(v1)
+	assert.Equal(t, 1, len(vt))
 }
 
 func TestValidatorsTSetValidators(t *testing.T) {
 	v1 := NewNotEmpty[string]()
 	v2 := NewNotEmpty[string]()
 	vt := Validators[string]{v1}
-	vt.SetAny([]ValidatorAny{v2})
-	assert.Equal(t, 1, vt.Length())
+	vt.SetAny(v2)
+	assert.Equal(t, 1, len(vt))
 }
 
 func TestValidatorsTAddValidatorsT(t *testing.T) {
 	v1 := NewNotEmpty[string]()
 	vt := Validators[string]{}
-	vt.Add([]Validator[string]{v1})
-	assert.Equal(t, 1, vt.Length())
+	vt.Add(v1)
+	assert.Equal(t, 1, len(vt))
 }
 
 func TestValidatorsTValidatable(t *testing.T) {
@@ -123,7 +124,7 @@ func TestValidatorsTValidate(t *testing.T) {
 		{
 			name:  "fail - empty string",
 			param: "",
-			error: NewErrorValidator(v1, "", nil),
+			error: errors.NewValidator(v1, "", nil),
 		},
 	}
 

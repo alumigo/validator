@@ -3,6 +3,7 @@ package validator
 import (
 	"testing"
 
+	"github.com/alumigo/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -30,7 +31,7 @@ func TestMaximum(t *testing.T) {
 			name:      "fail - value exceeds maximum inclusive",
 			validator: NewMaximum[int](10, true),
 			param:     11,
-			error:     NewErrorValidator(NewMaximum[int](10, true), 11, nil),
+			error:     errors.NewValidator(NewMaximum[int](10, true), 11, nil),
 		},
 		{
 			name:      "success - value below maximum exclusive",
@@ -42,13 +43,13 @@ func TestMaximum(t *testing.T) {
 			name:      "fail - value equals maximum exclusive",
 			validator: NewMaximum[int](10, false),
 			param:     10,
-			error:     NewErrorValidator(NewMaximum[int](10, false), 10, nil),
+			error:     errors.NewValidator(NewMaximum[int](10, false), 10, nil),
 		},
 		{
 			name:      "fail - value exceeds maximum exclusive",
 			validator: NewMaximum[int](10, false),
 			param:     11,
-			error:     NewErrorValidator(NewMaximum[int](10, false), 11, nil),
+			error:     errors.NewValidator(NewMaximum[int](10, false), 11, nil),
 		},
 	}
 

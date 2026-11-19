@@ -1,5 +1,7 @@
 package validator
 
+import "github.com/alumigo/validator/errors"
+
 const NotNilName = "NotNil"
 
 type NotNil[Type any] struct {
@@ -56,7 +58,7 @@ func (receiver *NotNil[Type]) Validate(data *Type) error {
 
 	if data == nil {
 
-		return NewErrorValidator(receiver, data, nil)
+		return errors.NewValidator(receiver, data, nil)
 	}
 
 	if receiver.Value != nil {

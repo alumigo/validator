@@ -1,5 +1,7 @@
 package validator
 
+import "github.com/alumigo/validator/errors"
+
 const NotEmptyName = "NotEmpty"
 
 type NotEmpty[Type comparable] struct {
@@ -30,7 +32,7 @@ func (receiver *NotEmpty[Type]) Validate(data Type) error {
 		return nil
 	}
 
-	return NewErrorValidator(
+	return errors.NewValidator(
 		receiver,
 		data,
 		nil,

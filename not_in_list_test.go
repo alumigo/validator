@@ -3,6 +3,7 @@ package validator
 import (
 	"testing"
 
+	"github.com/alumigo/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -38,7 +39,7 @@ func TestNotInList(t *testing.T) {
 			validator:   NewNotInList([]string{"a", "b", "c"}),
 			param:       "a",
 			validatable: true,
-			error:       NewErrorValidator(NewNotInList([]string{"a", "b", "c"}), "a", nil),
+			error:       errors.NewValidator(NewNotInList([]string{"a", "b", "c"}), "a", nil),
 		},
 		{
 			name:        "fail - empty list",

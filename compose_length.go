@@ -1,5 +1,7 @@
 package validator
 
+import "github.com/alumigo/validator/errors"
+
 const LengthName = "Length"
 
 type ComposeLength[Vr Validator[S], S ~[]V | ~string | ~map[K]V | chan V, K comparable, V any] struct {
@@ -32,5 +34,5 @@ func (this *ComposeLength[Vr, S, K, V]) Validate(data S) (err error) {
 		return nil
 	}
 
-	return NewErrorValidator[Vr](this.Validator, data, err)
+	return errors.NewValidator(this.Validator, data, err)
 }

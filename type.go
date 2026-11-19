@@ -2,6 +2,7 @@ package validator
 
 import (
 	"github.com/alumigo/errors"
+	errors2 "github.com/alumigo/validator/errors"
 )
 
 const TypeName = "Type"
@@ -35,7 +36,7 @@ func (receiver *Type[GeneralType, SpecificType]) Validate(data GeneralType) erro
 
 	var specific SpecificType
 
-	return NewErrorValidator(
+	return errors2.NewValidator(
 		receiver,
 		data,
 		errors.NewTypeFromValue(specific, data),

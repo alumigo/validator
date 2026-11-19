@@ -1,5 +1,7 @@
 package validator
 
+import "github.com/alumigo/validator/errors"
+
 const NotInListName = "NotInList"
 
 type NotInList[Type comparable] struct {
@@ -32,7 +34,7 @@ func (this *NotInList[Type]) Validate(data Type) error {
 
 		if this.List[i] == data {
 
-			return NewErrorValidator(this, data, nil)
+			return errors.NewValidator(this, data, nil)
 		}
 	}
 

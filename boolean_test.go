@@ -3,6 +3,7 @@ package validator
 import (
 	"testing"
 
+	"github.com/alumigo/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -31,13 +32,13 @@ func TestBoolean(t *testing.T) {
 			name:      "fail true",
 			validator: NewBoolean(true),
 			param:     false,
-			error:     NewErrorValidator(NewBoolean(true), false, nil),
+			error:     errors.NewValidator(NewBoolean(true), false, nil),
 		},
 		{
 			name:      "fail false",
 			validator: NewBoolean(false),
 			param:     true,
-			error:     NewErrorValidator(NewBoolean(false), true, nil),
+			error:     errors.NewValidator(NewBoolean(false), true, nil),
 		},
 	}
 

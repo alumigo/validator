@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/alumigo/errors"
+	errors2 "github.com/alumigo/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -43,7 +44,7 @@ func TestSliceItem(t *testing.T) {
 			param:       []string{"hello", ""},
 			validatable: true,
 			error: errors.Map{
-				"1": NewErrorValidator(notEmpty, "", nil),
+				"1": errors2.NewValidator(notEmpty, "", nil),
 			},
 		},
 		{
@@ -52,8 +53,8 @@ func TestSliceItem(t *testing.T) {
 			param:       []string{"", ""},
 			validatable: true,
 			error: errors.Map{
-				"0": NewErrorValidator(notEmpty, "", nil),
-				"1": NewErrorValidator(notEmpty, "", nil),
+				"0": errors2.NewValidator(notEmpty, "", nil),
+				"1": errors2.NewValidator(notEmpty, "", nil),
 			},
 		},
 	}

@@ -2,6 +2,8 @@ package validator
 
 import (
 	"slices"
+
+	"github.com/alumigo/validator/errors"
 )
 
 const InListName = "InList"
@@ -40,7 +42,7 @@ func (receiver *InList[Type]) Validate(data Type) error {
 		}
 	}
 
-	return NewErrorValidator(
+	return errors.NewValidator(
 		receiver,
 		data,
 

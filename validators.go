@@ -7,23 +7,6 @@ import (
 
 type Validators[Type any] []Validator[Type]
 
-func (this Validators[Type]) Name() string {
-
-	return "ValidatorsT"
-}
-
-func (this Validators[Type]) Target() any {
-
-	var target Type
-	return target
-
-}
-
-func (this Validators[Type]) Length() int {
-
-	return len(this)
-}
-
 func (this *Validators[Type]) AddAny(convertibles ...ValidatorAny) {
 
 	filtered := Filters[Type](convertibles, nil)

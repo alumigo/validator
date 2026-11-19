@@ -3,21 +3,21 @@ package message
 import (
 	"github.com/alumigo/conversion"
 	"github.com/alumigo/translator"
-	"github.com/alumigo/validator"
+	"github.com/alumigo/validator/errors"
 	"golang.org/x/text/language"
 )
 
 type Validator struct {
-	translator conversion.Conversion[[]language.Tag, conversion.Conversion[validator.Error, any]]
+	translator conversion.Conversion[[]language.Tag, conversion.Conversion[errors.Error, any]]
 
 	message translator.TranslatorAny
 	name    string
-	translator.ComposeFromAny[validator.Error, any]
+	translator.ComposeFromAny[errors.Error, any]
 }
 
 func NewValidator(
 	name string,
-	translator conversion.Conversion[[]language.Tag, conversion.Conversion[validator.Error, any]],
+	translator conversion.Conversion[[]language.Tag, conversion.Conversion[errors.Error, any]],
 	message translator.TranslatorAny,
 ) *Validator {
 
@@ -36,7 +36,7 @@ func NewValidator(
 //	return this.translator.Languages()
 //}
 
-func (this *Validator) Translate(value validator.Error, lang []language.Tag) (any, bool, error) {
+func (this *Validator) Translate(value errors.Error, lang []language.Tag) (any, bool, error) {
 
 	if value.Validator().Name() != this.name {
 		return nil, false, nil

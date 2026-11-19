@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	errors2 "github.com/alumigo/errors"
+	"github.com/alumigo/validator/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -35,11 +36,11 @@ func TestStringLength(t *testing.T) {
 			validator:   NewStringsLength(NewMinimum[int](3, true)),
 			param:       "ab",
 			validatable: true,
-			error: NewErrorValidator(
+			error: errors.NewValidator(
 				NewStringsLength(
 					NewMinimum[int](3, true)),
 				"ab",
-				NewErrorValidator(NewMinimum[int](3, true), 2, nil),
+				errors.NewValidator(NewMinimum[int](3, true), 2, nil),
 			),
 		},
 		{
@@ -61,11 +62,11 @@ func TestStringLength(t *testing.T) {
 			validator:   NewStringsLength(NewMaximum[int](5, true)),
 			param:       "toolong",
 			validatable: true,
-			error: NewErrorValidator(
+			error: errors.NewValidator(
 				NewStringsLength(
 					NewMaximum[int](5, true)),
 				"toolong",
-				NewErrorValidator(NewMaximum[int](5, true), 7, nil),
+				errors.NewValidator(NewMaximum[int](5, true), 7, nil),
 			),
 		},
 		{
