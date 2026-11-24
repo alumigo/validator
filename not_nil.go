@@ -6,8 +6,6 @@ const NotNilName = "NotNil"
 
 type NotNil[Type any] struct {
 	ComposeTarget[*Type]
-	//ComposeValidatable[*Type]
-	//ComposeValidate[*Type]
 
 	Value Validator[Type]
 }
@@ -23,13 +21,11 @@ func NewNotNilWithValue[Type any](value Validator[Type]) *NotNil[Type] {
 		Value: value,
 	}
 
-	//result.ComposeValidatable.ComposeValidator = result
-	//result.ComposeValidate.ComposeValidator = result
-
 	return result
 }
 
 func (receiver *NotNil[Type]) Name() string {
+
 	return NotNilName
 }
 

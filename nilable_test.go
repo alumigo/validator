@@ -26,7 +26,6 @@ func TestNilable(t *testing.T) {
 			validator:   NewNilable[int](NewMinimum(0, false)),
 			param:       new(1),
 			validatable: true,
-			//error:       errors2.NewTypeFromValue((*string)(nil), 1),
 		},
 	}
 

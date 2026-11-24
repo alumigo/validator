@@ -8,16 +8,16 @@ import (
 )
 
 type Validator struct {
-	translator conversion.Conversion[[]language.Tag, conversion.Conversion[errors.Error, any]]
+	translator conversion.Conversion[[]language.Tag, conversion.Conversion[*errors.Validator, any]]
 
 	message translator.TranslatorAny
 	name    string
-	translator.ComposeFromAny[errors.Error, any]
+	translator.ComposeFromAny[*errors.Validator, any]
 }
 
 func NewValidator(
 	name string,
-	translator conversion.Conversion[[]language.Tag, conversion.Conversion[errors.Error, any]],
+	translator conversion.Conversion[[]language.Tag, conversion.Conversion[*errors.Validator, any]],
 	message translator.TranslatorAny,
 ) *Validator {
 
@@ -31,7 +31,7 @@ func NewValidator(
 	return result
 }
 
-func (this *Validator) Translate(value errors.Error, lang []language.Tag) (any, bool, error) {
+func (this *Validator) Translate(value *errors.Validator, lang []language.Tag) (any, bool, error) {
 
 	if value.Validator().Name() != this.name {
 		return nil, false, nil

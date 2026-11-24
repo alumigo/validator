@@ -73,12 +73,8 @@ func All(m translator2.TranslatorAny) ([]translator2.TranslatorAny, error) {
 
 			t := container2.NewMapLanguageWithDefaultLanguage[template2.Template](mapped, language.English, nil)
 
-			conversions := container2.NewMapLanguageWrapConversion[errors.Error](t)
+			conversions := container2.NewMapLanguageWrapConversion[*errors.Validator](t)
 
-			//mapped, err := container2.NewMapLanguageFromTemplateKey[validator.Error](tml, language.English, false, nil)
-			//if err != nil {
-			//	return nil, err
-			//}
 			ms := NewValidator(name, conversions, m)
 			messages = append(messages, ms)
 		}

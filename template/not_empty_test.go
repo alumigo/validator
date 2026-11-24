@@ -6,6 +6,7 @@ import (
 	"github.com/alumigo/template"
 	"github.com/alumigo/translator/container"
 	"github.com/alumigo/validator"
+	"github.com/alumigo/validator/errors"
 	"github.com/stretchr/testify/assert"
 	"golang.org/x/text/language"
 )
@@ -20,7 +21,7 @@ func TestNotEmpty(t *testing.T) {
 
 	tm := container.NewMapLanguageWithDefaultLanguage[template.Template](mapped, language.English, nil)
 
-	c := container.NewMapLanguageWrapConversion[validator.Error](tm)
+	c := container.NewMapLanguageWrapConversion[*errors.Validator](tm)
 
 	for _, lang := range c.Languages() {
 
