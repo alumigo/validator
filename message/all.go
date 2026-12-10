@@ -57,6 +57,9 @@ func All(m translator2.TranslatorAny) ([]translator2.TranslatorAny, error) {
 	templates[validator.FileHeaderTypeName] = func() (template2.Template, error) {
 		return template.NewFileHeaderType(nil)
 	}
+	templates[validator.EmailName] = func() (template2.Template, error) {
+		return template.NewEmail(nil, template2.CallbackFromConversion(valueCallback.Convert))
+	}
 
 	{ // templated
 		for name, tmpFn := range templates {
