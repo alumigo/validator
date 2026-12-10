@@ -31,3 +31,6 @@ var FileHeaderLength string
 
 //go:embed file_header_type.tpl
 var FileHeaderType string
+
+//go:embed email.tpl
+var Email string

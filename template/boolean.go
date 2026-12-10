@@ -4,6 +4,7 @@ import (
 	"text/template"
 
 	template2 "github.com/alumigo/template"
+	"github.com/alumigo/validator"
 )
 
 func NewBoolean(
@@ -12,7 +13,7 @@ func NewBoolean(
 ) (template2.Template, error) {
 
 	if tmpl == nil {
-		tmpl = template2.NewText(template.New("validator:boolean"))
+		tmpl = template2.NewText(template.New(validator.BooleanName))
 	}
 
 	tmpl.Funcs(template.FuncMap{

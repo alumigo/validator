@@ -5,6 +5,7 @@ import (
 	"text/template"
 
 	template2 "github.com/alumigo/template"
+	"github.com/alumigo/validator"
 )
 
 func NewNotInList(
@@ -12,7 +13,7 @@ func NewNotInList(
 ) (template2.Template, error) {
 
 	if tmpl == nil {
-		tmpl = template2.NewText(template.New("validator:notInList"))
+		tmpl = template2.NewText(template.New(validator.NotInListName))
 	}
 
 	tmpl.Funcs(template.FuncMap{

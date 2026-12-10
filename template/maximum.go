@@ -4,6 +4,7 @@ import (
 	"text/template"
 
 	template2 "github.com/alumigo/template"
+	"github.com/alumigo/validator"
 )
 
 func NewMaximum(
@@ -12,7 +13,7 @@ func NewMaximum(
 ) (template2.Template, error) {
 
 	if tmpl == nil {
-		tmpl = template2.NewText(template.New("validator:maximum"))
+		tmpl = template2.NewText(template.New(validator.MaximumName))
 	}
 
 	tmpl.Funcs(template.FuncMap{

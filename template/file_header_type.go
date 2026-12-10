@@ -5,6 +5,7 @@ import (
 	"text/template"
 
 	template2 "github.com/alumigo/template"
+	"github.com/alumigo/validator"
 )
 
 func NewFileHeaderType(
@@ -12,7 +13,7 @@ func NewFileHeaderType(
 ) (template2.Template, error) {
 
 	if tmpl == nil {
-		tmpl = template2.NewText(template.New("validator:FileHeaderType"))
+		tmpl = template2.NewText(template.New(validator.FileHeaderTypeName))
 	}
 
 	tmpl.Funcs(template.FuncMap{

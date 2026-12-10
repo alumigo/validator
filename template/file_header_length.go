@@ -5,6 +5,7 @@ import (
 	"text/template"
 
 	template2 "github.com/alumigo/template"
+	"github.com/alumigo/validator"
 )
 
 func NewFileHeaderLength(
@@ -12,7 +13,7 @@ func NewFileHeaderLength(
 ) (template2.Template, error) {
 
 	if tmpl == nil {
-		tmpl = template2.NewText(template.New("validator:fileHeaderLength"))
+		tmpl = template2.NewText(template.New(validator.FileHeaderLengthName))
 	}
 
 	tmpl.Funcs(template.FuncMap{

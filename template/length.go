@@ -13,7 +13,7 @@ func NewLength(
 ) (template2.Template, error) {
 
 	if tmpl == nil {
-		tmpl = template2.NewText(template.New("validator:" + validator.LengthName))
+		tmpl = template2.NewText(template.New(validator.LengthName))
 	}
 
 	tmpl.Funcs(template.FuncMap{

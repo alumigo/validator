@@ -12,7 +12,7 @@ func NewNotNil(
 ) (template2.Template, error) {
 
 	if tmpl == nil {
-		tmpl = template2.NewText(template.New("validator:" + validator.NotNilName))
+		tmpl = template2.NewText(template.New(validator.NotNilName))
 	}
 
 	tmpl.Funcs(template.FuncMap{})

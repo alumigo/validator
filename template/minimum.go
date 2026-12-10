@@ -4,6 +4,7 @@ import (
 	"text/template"
 
 	template2 "github.com/alumigo/template"
+	"github.com/alumigo/validator"
 )
 
 func NewMinimum(
@@ -12,7 +13,7 @@ func NewMinimum(
 ) (template2.Template, error) {
 
 	if tmpl == nil {
-		tmpl = template2.NewText(template.New("validator:minimum"))
+		tmpl = template2.NewText(template.New(validator.MinimumName))
 	}
 
 	tmpl.Funcs(template.FuncMap{
