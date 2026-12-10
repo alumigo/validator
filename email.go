@@ -2,7 +2,7 @@ package validator
 
 import (
 	"github.com/alumigo/validator/errors"
-	"github.com/asaskevich/govalidator"
+	"github.com/asaskevich/govalidator/v12"
 )
 
 const EmailName = "Email"
