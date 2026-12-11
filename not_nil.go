@@ -7,15 +7,15 @@ const NotNilName = "NotNil"
 type NotNil[Type any] struct {
 	ComposeTarget[*Type]
 
-	Value Validator[Type]
+	Value Validators[Type]
 }
 
 func NewNotNil[Type any]() *NotNil[Type] {
 
-	return NewNotNilWithValue[Type](nil)
+	return NewNotNilWithValue[Type]()
 }
 
-func NewNotNilWithValue[Type any](value Validator[Type]) *NotNil[Type] {
+func NewNotNilWithValue[Type any](value ...Validator[Type]) *NotNil[Type] {
 
 	result := &NotNil[Type]{
 		Value: value,
@@ -57,7 +57,7 @@ func (receiver *NotNil[Type]) Validate(data *Type) error {
 		return errors.NewValidator(receiver, data, nil)
 	}
 
-	if receiver.Value != nil {
+	if len(receiver.Value) > 0 {
 
 		return receiver.Value.Validate(*data)
 	}

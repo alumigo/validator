@@ -13,14 +13,14 @@ import (
 const FileHeaderTypeName = "FileHeaderType"
 
 type FileHeaderType struct {
-	ContentType Validator[string]
+	ContentType Validators[string]
 
 	ComposeTarget[*multipart.FileHeader]
 	ComposeValidatable[*multipart.FileHeader]
 	ComposeValidate[*multipart.FileHeader]
 }
 
-func NewFileHeaderType(validator Validator[string]) *FileHeaderType {
+func NewFileHeaderType(validator ...Validator[string]) *FileHeaderType {
 
 	result := &FileHeaderType{
 		ContentType: validator,

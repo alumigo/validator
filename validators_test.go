@@ -34,7 +34,7 @@ func TestValidators(t *testing.T) {
 			name:  "fail - one validator fails",
 			vt:    Validators[string]{v1},
 			param: "",
-			error: aerrors.Errors{errors.NewValidator(v1, "", nil)},
+			error: errors.NewValidator(v1, "", nil),
 		},
 		{
 			name:  "success - empty ValidatorsT returns nil",

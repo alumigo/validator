@@ -8,12 +8,12 @@ type StringLengths struct {
 	ComposeValidate[string]
 }
 
-func NewStringsLength(validator Validator[int]) *StringLengths {
+func NewStringsLength(validator ...Validator[int]) *StringLengths {
 
 	result := &StringLengths{}
 	result.ComposeValidatable.ComposeValidator = result
 	result.ComposeValidate.ComposeValidator = result
 
-	result.ComposeLength = NewComposeLength[*StringLengths, string, any, any](result, validator)
+	result.ComposeLength = NewComposeLength[*StringLengths, string, any, any](result, validator...)
 	return result
 }

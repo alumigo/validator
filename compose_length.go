@@ -6,12 +6,12 @@ const LengthName = "Length"
 
 type ComposeLength[Vr Validator[S], S ~[]V | ~string | ~map[K]V | chan V, K comparable, V any] struct {
 	Validator Vr
-	Length    Validator[int]
+	Length    Validators[int]
 }
 
 func NewComposeLength[Vr Validator[S], S ~[]V | ~string | ~map[K]V | chan V, K comparable, V any](
 	validator Vr,
-	length Validator[int],
+	length ...Validator[int],
 ) *ComposeLength[Vr, S, K, V] {
 
 	result := &ComposeLength[Vr, S, K, V]{

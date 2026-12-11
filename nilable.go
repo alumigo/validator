@@ -6,10 +6,10 @@ type Nilable[Type any] struct {
 	ComposeTarget[*Type]
 	ComposeValidatable[*Type]
 
-	Value Validator[Type]
+	Value Validators[Type]
 }
 
-func NewNilable[Type any](value Validator[Type]) *Nilable[Type] {
+func NewNilable[Type any](value ...Validator[Type]) *Nilable[Type] {
 
 	result := &Nilable[Type]{
 		Value: value,

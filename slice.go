@@ -9,12 +9,12 @@ import (
 const SliceName = "Slice"
 
 type Slice[S ~[]Type, Type any] struct {
-	Value Validator[Type]
+	Value Validators[Type]
 	ComposeSliceValidatable[S, Type]
 	ComposeTarget[S]
 }
 
-func NewSlice[S ~[]Type, Type any](validator Validator[Type]) *Slice[S, Type] {
+func NewSlice[S ~[]Type, Type any](validator ...Validator[Type]) *Slice[S, Type] {
 
 	result := &Slice[S, Type]{
 		Value: validator,

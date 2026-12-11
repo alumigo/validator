@@ -62,6 +62,11 @@ func (this Validators[Type]) Validate(value Type) error {
 	}
 
 	if len(errs) > 0 {
+
+		if len(this) == 1 {
+			return errs[0]
+		}
+
 		return errs
 	}
 
