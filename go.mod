@@ -9,6 +9,7 @@ require (
 	github.com/alumigo/number v0.0.2
 	github.com/alumigo/template v0.0.2
 	github.com/alumigo/translator v0.0.2
+	github.com/asaskevich/govalidator/v12 v12.0.0
 	github.com/gookit/goutil v0.10.0
 	github.com/samber/lo v1.53.0
 	github.com/stretchr/testify v1.12.1
@@ -18,7 +19,6 @@ require (
 require (
 	github.com/alumigo/container v0.0.2 // indirect
 	github.com/alumigo/types v0.0.2 // indirect
-	github.com/asaskevich/govalidator/v12 v12.0.0 // indirect
 	github.com/xhit/go-str2duration/v2 v2.2.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
 )
