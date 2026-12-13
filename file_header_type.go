@@ -26,7 +26,6 @@ func NewFileHeaderType(validator ...Validator[string]) *FileHeaderType {
 		ContentType: validator,
 	}
 
-	result.ComposeValidatable.ComposeValidator = result
 	result.ComposeValidate.ComposeValidator = result
 
 	return result

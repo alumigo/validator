@@ -17,7 +17,6 @@ func NewBoolean(boolean bool) *Boolean {
 		Boolean: boolean,
 	}
 
-	result.ComposeValidatable.ComposeValidator = result
 	result.ComposeValidate.ComposeValidator = result
 
 	return result

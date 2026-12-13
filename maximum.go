@@ -36,7 +36,6 @@ func NewMaximum[Type number.Number](
 		Inclusive: inclusive,
 	}
 
-	result.ComposeValidatable.ComposeValidator = result
 	result.ComposeValidate.ComposeValidator = result
 
 	return result

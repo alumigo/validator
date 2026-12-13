@@ -16,7 +16,6 @@ func NewNotEmpty[Type comparable]() *NotEmpty[Type] {
 
 	result := &NotEmpty[Type]{}
 
-	result.ComposeValidatable.ComposeValidator = result
 	result.ComposeValidate.ComposeValidator = result
 
 	return result

@@ -17,7 +17,6 @@ func NewEmail() *Email {
 
 	result := &Email{}
 
-	result.ComposeValidatable.ComposeValidator = result
 	result.ComposeValidate.ComposeValidator = result
 
 	return result

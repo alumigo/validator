@@ -22,7 +22,6 @@ func NewFileHeaderLength(validator ...Validator[int64]) *FileHeaderLength {
 		Length: validator,
 	}
 
-	result.ComposeValidatable.ComposeValidator = result
 	result.ComposeValidate.ComposeValidator = result
 
 	return result

@@ -17,7 +17,6 @@ func NewType[GeneralType any, SpecificType any]() *Type[GeneralType, SpecificTyp
 
 	result := &Type[GeneralType, SpecificType]{}
 
-	result.ComposeValidatable.ComposeValidator = result
 	result.ComposeValidate.ComposeValidator = result
 
 	return result

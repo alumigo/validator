@@ -18,7 +18,6 @@ func NewNotInList[Type comparable](list []Type) *NotInList[Type] {
 		List: list,
 	}
 
-	result.ComposeValidatable.ComposeValidator = result
 	result.ComposeValidate.ComposeValidator = result
 
 	return result

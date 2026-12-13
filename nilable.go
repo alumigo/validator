@@ -15,8 +15,6 @@ func NewNilable[Type any](value ...Validator[Type]) *Nilable[Type] {
 		Value: value,
 	}
 
-	result.ComposeValidatable.ComposeValidator = result
-
 	return result
 }
 

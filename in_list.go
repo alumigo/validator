@@ -22,7 +22,6 @@ func NewInList[Type comparable](list []Type) *InList[Type] {
 		List: slices.Clip(list),
 	}
 
-	result.ComposeValidatable.ComposeValidator = result
 	result.ComposeValidate.ComposeValidator = result
 
 	return result

@@ -16,7 +16,6 @@ func NewCallback[T any](callback func(T) error) *Callback[T] {
 		callback: callback,
 	}
 
-	result.ComposeValidatable.ComposeValidator = result
 	result.ComposeValidate.ComposeValidator = result
 
 	return result
