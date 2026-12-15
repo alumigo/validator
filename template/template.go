@@ -34,3 +34,18 @@ var FileHeaderType string
 
 //go:embed email.tpl
 var Email string
+
+//go:embed white_space.tpl
+var WhiteSpace string
+
+//go:embed upper_case.tpl
+var UpperCase string
+
+//go:embed lower_case.tpl
+var LowerCase string
+
+//go:embed numeric.tpl
+var Numeric string
+
+//go:embed symbol.tpl
+var Symbol string

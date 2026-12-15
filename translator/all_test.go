@@ -3,6 +3,7 @@ package message
 import (
 	"testing"
 
+	translator2 "github.com/alumigo/errors/translator"
 	"github.com/alumigo/function"
 	"github.com/alumigo/translator"
 	"github.com/alumigo/validator"
@@ -21,21 +22,21 @@ func TestAll(t *testing.T) {
 		resultError any
 	}{
 		{
-			name:        "Boolean( true",
+			name:        validator.BooleanName,
 			argLanguage: []language.Tag{language.English},
 			argError:    validator.NewBoolean(true).ValidateAny(false),
 			resultValue: "must a boolean true",
 			resultOk:    true,
 		},
 		{
-			name:        "InList",
+			name:        validator.InListName,
 			argLanguage: []language.Tag{language.English},
 			argError:    validator.NewInList([]string{"A", "B"}).ValidateAny("C"),
 			resultValue: "must one of A, B",
 			resultOk:    true,
 		},
 		{
-			name:        "SliceLength",
+			name:        validator.LengthName,
 			argLanguage: []language.Tag{language.English},
 			argError: validator.NewSliceLength[[]string](
 				validator.NewMinimum[int](1, true),
@@ -47,7 +48,7 @@ func TestAll(t *testing.T) {
 			resultOk: true,
 		},
 		{
-			name:        "Map",
+			name:        validator.MapName,
 			argLanguage: []language.Tag{language.English},
 			argError: validator.NewMap[map[string]string](
 				validator.NewInList([]string{"A", "B"}),
@@ -69,42 +70,42 @@ func TestAll(t *testing.T) {
 			resultError: nil,
 		},
 		{
-			name:        "Maximum",
+			name:        validator.MaximumName,
 			argLanguage: []language.Tag{language.English},
 			argError:    validator.NewMaximum[int](5, true).ValidateAny(6),
 			resultValue: "must lower or equal than '5', actual '6'.",
 			resultOk:    true,
 		},
 		{
-			name:        "Minimum",
+			name:        validator.MinimumName,
 			argLanguage: []language.Tag{language.English},
 			argError:    validator.NewMinimum[int](5, true).ValidateAny(4),
 			resultValue: "must greater or equal than '5', actual '4'.",
 			resultOk:    true,
 		},
 		{
-			name:        "NotEmpty",
+			name:        validator.NotEmptyName,
 			argLanguage: []language.Tag{language.English},
 			argError:    validator.NewNotEmpty[int]().ValidateAny(0),
 			resultValue: "must not empty",
 			resultOk:    true,
 		},
 		{
-			name:        "NotInList",
+			name:        validator.NotInListName,
 			argLanguage: []language.Tag{language.English},
 			argError:    validator.NewNotInList([]string{"A", "B"}).ValidateAny("B"),
 			resultValue: "must not one of A, B",
 			resultOk:    true,
 		},
 		{
-			name:        "NotNil",
+			name:        validator.NotNilName,
 			argLanguage: []language.Tag{language.English},
 			argError:    validator.NewNotNil[*string]().ValidateAny(nil),
 			resultValue: "must not empty",
 			resultOk:    true,
 		},
 		{
-			name:        "Slice",
+			name:        validator.SliceName,
 			argLanguage: []language.Tag{language.English},
 			argError: validator.NewSlice[[]string](
 				validator.NewInList([]string{"A", "B"}),
@@ -115,14 +116,50 @@ func TestAll(t *testing.T) {
 			resultOk:    true,
 			resultError: nil,
 		},
+		{
+			name:        validator.LowerCaseName,
+			argLanguage: []language.Tag{language.English},
+			argError:    validator.NewLowerCase(true, true).ValidateAny("A"),
+			resultValue: "must contain at least one lowercase letter",
+			resultOk:    true,
+		},
+		{
+			name:        validator.UpperCaseName,
+			argLanguage: []language.Tag{language.English},
+			argError:    validator.NewUpperCase(true, true).ValidateAny("a"),
+			resultValue: "must contain at least one uppercase letter",
+			resultOk:    true,
+		},
+		{
+			name:        validator.NumericName,
+			argLanguage: []language.Tag{language.English},
+			argError:    validator.NewNumeric(true, true).ValidateAny("a"),
+			resultValue: "must contain at least one numbers",
+			resultOk:    true,
+		},
+		{
+			name:        validator.WhiteSpaceName,
+			argLanguage: []language.Tag{language.English},
+			argError:    validator.NewWhiteSpace(true, true).ValidateAny("a"),
+			resultValue: "must contain at least one white space",
+			resultOk:    true,
+		},
 	}
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 
 			parents := translator.TranslatorsAny{}
-			messages := function.ReturnOrPanic(All(&parents))
-			parents = append(parents, messages...)
+
+			parents = append(parents, function.ReturnOrPanic(All(&parents)))
+
+			parents = append(parents, function.ReturnOrPanic(translator2.NewValueDefault(&parents)))
+			parents = append(parents, function.ReturnOrPanic(translator2.NewKeyDefault(&parents)))
+			parents = append(parents, function.ReturnOrPanic(translator2.NewValueDefault(&parents)))
+
+			parents = append(parents, translator2.NewMap(&parents))
+			parents = append(parents, translator2.NewErrors(&parents))
+			parents = append(parents, translator2.NewError[error]())
 
 			result, ok, err := parents.TranslateAny(tc.argError, tc.argLanguage)
 			assert.Equal(t, tc.resultError, err)

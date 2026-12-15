@@ -1,4 +1,4 @@
-{{- /*gotype: github.com/alumigo/validator.Error*/ -}}
+{{- /*gotype: github.com/alumigo/validator/errors.Validator*/ -}}
 
 {{define "en" -}}
     must a boolean {{value .Validator.Boolean}}

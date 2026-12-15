@@ -1,6 +1,7 @@
 package message
 
 import (
+	"github.com/alumigo/conversion"
 	template2 "github.com/alumigo/template"
 	translator2 "github.com/alumigo/translator"
 	container2 "github.com/alumigo/translator/container"
@@ -11,19 +12,18 @@ import (
 	"golang.org/x/text/language"
 )
 
-func All(m translator2.TranslatorAny) ([]translator2.TranslatorAny, error) {
+func All(m translator2.TranslatorAny) (translator2.TranslatorAny, error) {
 
 	valueCallback, err := conversion2.NewValueEn()
 	if err != nil {
 		return nil, err
 	}
 
-	typeCallback, err := conversion2.NewTypeEn()
+	var typeCallback *conversion2.Type
+	typeCallback, err = conversion2.NewTypeEn()
 	if err != nil {
 		return nil, err
 	}
-
-	messages := translator2.TranslatorsAny{}
 
 	templates := make(map[string]func() (template2.Template, error))
 	templates[validator.BooleanName] = func() (template2.Template, error) {
@@ -59,29 +59,46 @@ func All(m translator2.TranslatorAny) ([]translator2.TranslatorAny, error) {
 	templates[validator.EmailName] = func() (template2.Template, error) {
 		return template.NewEmail(nil, template2.CallbackFromConversion(valueCallback.Convert))
 	}
-
-	{ // templated
-		for name, tmpFn := range templates {
-
-			tml, err := tmpFn()
-			if err != nil {
-				return nil, err
-			}
-
-			mapped, err := template2.SplitLanguage(tml, false)
-			if err != nil {
-				return nil, err
-			}
-
-			t := container2.NewMapLanguageWithDefaultLanguage[template2.Template](mapped, language.English, nil)
-
-			conversions := container2.NewMapLanguageWrapConversion[*errors.Validator](t)
-
-			ms := NewValidator(name, conversions, m)
-			messages = append(messages, ms)
-		}
+	templates[validator.LowerCaseName] = func() (template2.Template, error) {
+		return template.NewLowerCase(nil)
+	}
+	templates[validator.NumericName] = func() (template2.Template, error) {
+		return template.NewNumeric(nil)
+	}
+	templates[validator.SymbolName] = func() (template2.Template, error) {
+		return template.NewSymbol(nil)
+	}
+	templates[validator.UpperCaseName] = func() (template2.Template, error) {
+		return template.NewUpperCase(nil)
+	}
+	templates[validator.WhiteSpaceName] = func() (template2.Template, error) {
+		return template.NewWhiteSpace(nil)
 	}
 
-	return messages, nil
+	translators := make(map[string]conversion.Conversion[[]language.Tag, conversion.Conversion[*errors.Validator, any]], len(templates))
+
+	for name, tmpFn := range templates {
+
+		var tml template2.Template
+		tml, err = tmpFn()
+		if err != nil {
+			return nil, err
+		}
+
+		var mapped map[language.Tag]template2.Template
+		mapped, err = template2.SplitLanguage(tml, false)
+		if err != nil {
+			return nil, err
+		}
+
+		t := container2.NewMapLanguageWithDefaultLanguage[template2.Template](mapped, language.English, nil)
+
+		conversions := container2.NewMapLanguageWrapConversion[*errors.Validator](t)
+
+		translators[name] = conversions
+
+	}
+
+	return NewValidator(translators, m), nil
 
 }

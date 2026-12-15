@@ -2,6 +2,7 @@ package errors
 
 import (
 	"fmt"
+	"strings"
 
 	errors "github.com/alumigo/errors"
 )
@@ -29,7 +30,15 @@ func NewValidator(
 
 func (receiver *Validator) Error() string {
 
-	return fmt.Sprintf("Validator error: %T, %s", receiver.validator, receiver.PreviousError.Error())
+	messages := make([]string, 0, 2)
+	messages = append(messages, fmt.Sprintf("Validator error: %T", receiver.validator))
+
+	prev := receiver.PreviousError.Error()
+	if prev != "" {
+		messages = append(messages, prev)
+	}
+
+	return strings.Join(messages, ", ") + "."
 }
 
 func (receiver *Validator) Validator() ValidatorAny {
