@@ -14,8 +14,6 @@ github.com/alumigo/translator v0.0.2 h1:z+duv7DUg72gxbzxxWBjBpE4g6I6dTmHkCOSBW1C
 github.com/alumigo/translator v0.0.2/go.mod h1:n7XSECMj/PbDOAWavcbiDgeksr3Viu8a6XnHWIMdIZg=
 github.com/alumigo/types v0.0.2 h1:jUnooZB4G92pA/N4kDesmcucYy/Hs0YngkzJBH8bnJc=
 github.com/alumigo/types v0.0.2/go.mod h1:f99D8tjbL48SFQs0W1jDc6glcNDnUQRdPcS2LV6Ndas=
-github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 h1:DklsrG3dyBCFEj5IhUbnKptjxatkF07cF2ak3yi77so=
-github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2/go.mod h1:WaHUgvxTVq04UNunO+XhnAqY/wQc+bxr74GqbsZ/Jqw=
 github.com/asaskevich/govalidator/v12 v12.0.0 h1:AiTFC1ZWG/16bcgVZ8zXDJmMQhMovYztWFlj4I9iyUQ=
 github.com/asaskevich/govalidator/v12 v12.0.0/go.mod h1:Rly4eyDYE9One4VdXKFelwC93WbOMTTjl5gSwwP2F8o=
 github.com/gookit/goutil v0.10.0 h1:B4dwxNyPE/dfwqaGSiAbZ0sfgc61GAtxZMx1UPEjwNM=

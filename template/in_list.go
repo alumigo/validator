@@ -1,12 +1,26 @@
 package template
 
 import (
+	"fmt"
+	"reflect"
 	"strings"
 	"text/template"
 
 	template2 "github.com/alumigo/template"
 	"github.com/alumigo/validator"
 )
+
+func NewInListJoin(val any, sep string) string {
+
+	rv := reflect.ValueOf(val)
+	l := rv.Len()
+	results := []string{}
+	for i := range l {
+		results = append(results, fmt.Sprint(rv.Index(i).Interface()))
+	}
+
+	return strings.Join(results, sep)
+}
 
 func NewInList(
 	tmpl template2.Template,
@@ -17,7 +31,7 @@ func NewInList(
 	}
 
 	tmpl.Funcs(template.FuncMap{
-		"join": strings.Join,
+		"join": NewInListJoin,
 	})
 
 	return tmpl.Parse(InList)
