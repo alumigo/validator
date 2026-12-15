@@ -2,6 +2,8 @@ github.com/alumigo/container v0.0.2 h1:fdWAMmSPSaIm/EGmZNvs4HC2YN1TqgfjdY3vZSYxQ
 github.com/alumigo/container v0.0.2/go.mod h1:5FPHib0vDeTfLE9AR0ycMxx85MKdw5TGFl71oHC9xm4=
 github.com/alumigo/conversion v0.0.2 h1:9eL33DF5I+iUV6Aw/po/dQ0b16zzBYfrBJIjaPiUHxE=
 github.com/alumigo/conversion v0.0.2/go.mod h1:rV6KkZNLlJ+esQy6XkawGjytyvpXxX4l1SiOK9ZZ/GI=
+github.com/alumigo/conversion v0.0.3 h1:nPrECRQXjYhrIcFDRzL26glRpGBBmqscQCq/hnFrAzc=
+github.com/alumigo/conversion v0.0.3/go.mod h1:IU15GohodRzkK01LSaebKvg6phMNmZzxzy80LuZ9c1s=
 github.com/alumigo/errors v0.0.2 h1:A2afvWOk0JP7uY2jpDV8XTcKcpgto4kNC3KtHCoP0Nc=
 github.com/alumigo/errors v0.0.2/go.mod h1:UTQcceZMlPZpy4TazZLHn8hFw7YjH7nNzsE36WBq2ms=
 github.com/alumigo/function v0.0.2 h1:p9myV+Sh1u6ZJI/MUZHNkDTxXoOy07Cxy+AJY7e08sQ=

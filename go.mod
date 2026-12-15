@@ -3,7 +3,7 @@ module github.com/alumigo/validator
 go 1.27
 
 require (
-	github.com/alumigo/conversion v0.0.2
+	github.com/alumigo/conversion v0.0.3
 	github.com/alumigo/errors v0.0.2
 	github.com/alumigo/function v0.0.2
 	github.com/alumigo/number v0.0.2
