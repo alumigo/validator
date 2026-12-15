@@ -1,7 +1,6 @@
 package message
 
 import (
-	"github.com/alumigo/errors/translator"
 	template2 "github.com/alumigo/template"
 	translator2 "github.com/alumigo/translator"
 	container2 "github.com/alumigo/translator/container"
@@ -82,27 +81,6 @@ func All(m translator2.TranslatorAny) ([]translator2.TranslatorAny, error) {
 			messages = append(messages, ms)
 		}
 	}
-
-	{ // value
-		msg, err := translator.NewValueDefault(m)
-		if err != nil {
-			return nil, err
-		}
-		messages = append(messages, msg)
-
-	}
-
-	{ // key
-		msg, err := translator.NewKeyDefault(m)
-		if err != nil {
-			return nil, err
-		}
-		messages = append(messages, msg)
-	}
-
-	messages = append(messages, translator.NewMap(m))
-	messages = append(messages, translator.NewErrors(m))
-	messages = append(messages, translator.NewError[error]())
 
 	return messages, nil
 
