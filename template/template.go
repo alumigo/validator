@@ -49,3 +49,9 @@ var Numeric string
 
 //go:embed symbol.tpl
 var Symbol string
+
+//go:embed time_after.tpl
+var TimeAfter string
+
+//go:embed time_before.tpl
+var TimeBefore string

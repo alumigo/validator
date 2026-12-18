@@ -2,6 +2,7 @@ package message
 
 import (
 	"testing"
+	"time"
 
 	translator2 "github.com/alumigo/errors/translator"
 	"github.com/alumigo/function"
@@ -12,6 +13,8 @@ import (
 )
 
 func TestAll(t *testing.T) {
+
+	frozenTime := time.Date(2023, 1, 1, 0, 0, 0, 0, time.UTC)
 
 	tests := []struct {
 		name        string
@@ -142,6 +145,20 @@ func TestAll(t *testing.T) {
 			argLanguage: []language.Tag{language.English},
 			argError:    validator.NewWhiteSpace(true, true).ValidateAny("a"),
 			resultValue: "must contain at least one white space",
+			resultOk:    true,
+		},
+		{
+			name:        validator.TimeBeforeName,
+			argLanguage: []language.Tag{language.English},
+			argError:    validator.NewTimeBefore(frozenTime, true).ValidateAny(frozenTime.Add(-time.Second)),
+			resultValue: "must before or equal2023-01-01T00:00:00Z, actual2022-12-31T23:59:59Z.",
+			resultOk:    true,
+		},
+		{
+			name:        validator.TimeAfterName,
+			argLanguage: []language.Tag{language.English},
+			argError:    validator.NewTimeAfter(frozenTime, true).ValidateAny(frozenTime.Add(time.Second)),
+			resultValue: "must after or equal2023-01-01T00:00:00Z, actual2023-01-01T00:00:01Z.",
 			resultOk:    true,
 		},
 	}

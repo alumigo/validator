@@ -1,6 +1,8 @@
 package message
 
 import (
+	"time"
+
 	"github.com/alumigo/conversion"
 	template2 "github.com/alumigo/template"
 	translator2 "github.com/alumigo/translator"
@@ -73,6 +75,12 @@ func All(m translator2.TranslatorAny) (translator2.TranslatorAny, error) {
 	}
 	templates[validator.WhiteSpaceName] = func() (template2.Template, error) {
 		return template.NewWhiteSpace(nil)
+	}
+	templates[validator.TimeBeforeName] = func() (template2.Template, error) {
+		return template.NewTimeBefore(nil, time.RFC3339)
+	}
+	templates[validator.TimeAfterName] = func() (template2.Template, error) {
+		return template.NewTimeAfter(nil, time.RFC3339)
 	}
 
 	translators := make(map[string]conversion.Conversion[[]language.Tag, conversion.Conversion[*errors.Validator, any]], len(templates))
