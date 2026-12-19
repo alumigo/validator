@@ -82,6 +82,12 @@ func All(m translator2.TranslatorAny) (translator2.TranslatorAny, error) {
 	templates[validator.TimeAfterName] = func() (template2.Template, error) {
 		return template.NewTimeAfter(nil, time.RFC3339)
 	}
+	templates[validator.EqualName] = func() (template2.Template, error) {
+		return template.NewEqual(nil, template2.CallbackFromConversion(valueCallback.Convert))
+	}
+	templates[validator.NotEqualName] = func() (template2.Template, error) {
+		return template.NewNotEqual(nil, template2.CallbackFromConversion(valueCallback.Convert))
+	}
 
 	translators := make(map[string]conversion.Conversion[[]language.Tag, conversion.Conversion[*errors.Validator, any]], len(templates))
 
