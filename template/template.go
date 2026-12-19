@@ -55,3 +55,9 @@ var TimeAfter string
 
 //go:embed time_before.tpl
 var TimeBefore string
+
+//go:embed equal.tpl
+var Equal string
+
+//go:embed not_equal.tpl
+var NotEqual string

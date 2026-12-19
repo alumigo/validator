@@ -1,3 +1,3 @@
 {{define "en" -}}
-    invalid file type
+    invalid file type.
 {{- end}}

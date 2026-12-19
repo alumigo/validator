@@ -1,3 +1,3 @@
 {{define "en" -}}
-    invalid file size
+    invalid file size.
 {{- end}}

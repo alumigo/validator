@@ -1,9 +1,10 @@
 {{- /*gotype: github.com/alumigo/validator/errors.Validator*/ -}}
 {{define "en" -}}
-	{{- "must lower " -}}
-	{{- if .Validator.Inclusive -}}
-		{{"or equal "}}
-	{{- end -}}
-	{{- "than " -}} '{{ value .Validator.Maximum }}'
-	{{- ", actual " -}} '{{ value .Value }}'.
+
+    {{- if .Validator.Inclusive -}}
+        must lower or equal than {{ value .Validator.Maximum }}, actual {{ value .Value }}.
+    {{- else -}}
+        must lower than {{ value .Validator.Maximum }}, actual {{ value .Value }}.
+    {{- end -}}
+
 {{- end}}

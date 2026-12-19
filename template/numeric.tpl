@@ -3,19 +3,19 @@
 
 	{{- if and .Validator.Contain .Validator.Match -}}
 
-		must contain at least one numbers
+		must contain at least one numbers.
 
 	{{- else if .Validator.Contain -}}
 
-		must not contain any numbers
+		must not contain any numbers.
 
 	{{- else if .Validator.Match -}}
 
-		must consist only of numbers
+		must consist only of numbers.
 
 	{{- else -}}
 
-		must not consist only of numbers
+		must not consist only of numbers.
 
 	{{- end -}}
 

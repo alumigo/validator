@@ -3,19 +3,19 @@
 
 	{{- if and .Validator.Contain .Validator.Match -}}
 
-		must contain at least one uppercase letter
+		must contain at least one uppercase letter.
 
 	{{- else if .Validator.Contain -}}
 
-		must not contain any uppercase letters
+		must not contain any uppercase letters.
 
 	{{- else if .Validator.Match -}}
 
-		must consist only of uppercase letters
+		must consist only of uppercase letters.
 
 	{{- else -}}
 
-		must not consist only of uppercase letters
+		must not consist only of uppercase letters.
 
 	{{- end -}}
 
